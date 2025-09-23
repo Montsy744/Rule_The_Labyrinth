@@ -61,7 +61,7 @@ labyrinthe/
 
 ```
 
-✅ Fonctionnalités principales
+### Fonctionnalités principales
 
 - Génération aléatoire de labyrinthes avec :
   - Taille personnalisée
@@ -76,7 +76,7 @@ labyrinthe/
 
 ---
 
-## 🧪 Tests
+## Tests
 
 Des tests sont fournis pour valider :
 
@@ -88,7 +88,7 @@ Des tests sont fournis pour valider :
 
 ---
 
-## 👥 Équipe projet
+## Équipe projet
 
 | Nom               | 
 |-------------------|
@@ -101,7 +101,7 @@ Des tests sont fournis pour valider :
 
 ---
 
-## 🛠️ Technologies
+## Technologies
 
 - **Langage :** Java
 - **Librairies utilisées :**
@@ -111,7 +111,7 @@ Des tests sont fournis pour valider :
 
 ---
 
-## 🗂️ Livrables
+## Livrables
 
 🔹 **Jalon 1**  
 - Implémentation du mode libre  
@@ -132,7 +132,7 @@ Des tests sont fournis pour valider :
 
 ---
 
-## 🧠 Notes pédagogiques
+## Notes pédagogiques
 
 Ce projet vise à mettre en œuvre :
 
@@ -144,6 +144,6 @@ Il s'inscrit dans une logique de travail en équipe agile, avec deux jalons de r
 
 ---
 
-## 📄 Licence
+## Licence
 
 Projet réalisé dans un cadre universitaire – non destiné à une utilisation commerciale.
