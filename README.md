@@ -1,93 +1,149 @@
-# I6_SAE3.3
+# I6_SAE3.3 - Labyrinthe – Projet SAE 3.03
 
+## Projet universitaire – BUT Informatique – Université de Lille
+> UE concernées :  
+> - R3.02 Développement efficace (UE2)  
+> - R3.03 Analyse (UE5 et UE6)  
+> - R3.04 Qualité de développement (UE1, UE2, UE6)
 
+---
 
-## Getting started
+## Présentation
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Ce projet consiste à développer un **jeu de labyrinthe** dans lequel un joueur doit atteindre la sortie en fonction de différents paramètres. Le jeu propose deux **modes de jeu** (mode libre et mode progression) avec des **défis variés** et une **difficulté évolutive**.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Le labyrinthe est représenté sous forme de **grille rectangulaire** composée de cellules séparées par des murs. Il est généré aléatoirement tout en garantissant qu’un **chemin entre l’entrée et la sortie existe toujours**.
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Modes de jeu
+
+### Mode libre
+- Le joueur choisit :
+  - La **taille** du labyrinthe (Largeur, Hauteur)
+  - Le **pourcentage de murs**
+- L’objectif est de sortir du labyrinthe sans condition particulière.
+
+### Mode progression
+- Le joueur est identifié par un **nom** et une **étape maximale atteinte**.
+- Chaque étape contient **3 défis** (facile, moyen, difficile) avec des contraintes croissantes :
+  - Pourcentage de murs (ex : 20%, 30%, 50%)
+  - Taille du labyrinthe
+  - Visibilité limitée (à partir de l’étape 3)
+- Le joueur doit réussir **au moins un défi par étape** pour débloquer la suivante.
+- Un **score** est calculé selon les réussites, les essais et l’efficacité du parcours.
+
+---
+
+## Structure du projet
+
+```bash
+labyrinthe/
+├── Analyse/                 # Documents d'analyse
+│   ├── rapport.pdf          # Rapport principal
+│   └── markdown/            # Dossier contenant les notes et fichiers .md
+│
+├── dev/                     # Partie développement
+│   ├── src/                 # Code source principal
+│   │   ├── game/            # Logique du jeu
+│   │   ├── maze/            # Génération de labyrinthes
+│   │   ├── player/          # Gestion des joueurs et progression
+│   │   ├── utils/           # Outils auxiliaires
+│   │   └── main.java        # Lancement du programme
+│   │
+│   ├── tests/               # Tests unitaires
+│   ├── docs/                # Documentation technique et fonctionnelle
+│   ├── assets/              # Éventuels fichiers visuels ou de configuration
+│   ├── README.md            # Documentation du projet dev
+│   └── suivi.md             # Fichier de suivi du projet
+│
+└── README.md                # README principal (vue d'ensemble projet)
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.univ-lille.fr/sae302/2025/i6_sae3.3.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+✅ Fonctionnalités principales
 
-- [ ] [Set up project integrations](https://gitlab.univ-lille.fr/sae302/2025/i6_sae3.3/-/settings/integrations)
+- Génération aléatoire de labyrinthes avec :
+  - Taille personnalisée
+  - Pourcentage de murs défini
+  - Chemin garanti entre l’entrée et la sortie
+- Affichage du labyrinthe en console ou interface (selon avancement)
+- Deux modes de jeu complets
+- Suivi et sauvegarde de la progression du joueur
+- Calcul et affichage de statistiques et scores
+- Mode à vision limitée (étape 3)
+- [À venir] Autres défis dans le jalon 2
 
-## Collaborate with your team
+---
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## 🧪 Tests
 
-## Test and Deploy
+Des tests sont fournis pour valider :
 
-Use the built-in continuous integration in GitLab.
+- La génération de labyrinthes valides
+- L'existence d’un chemin entre entrée et sortie
+- Les règles de progression du joueur
+- Les règles de visibilité
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
-***
+---
 
-# Editing this README
+## 👥 Équipe projet
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| Nom               | 
+|-------------------|
+| Hugo Straseele    |
+| Valentino Paganin |
+| Martin Morenvillé |
+| Sewan Hamida      |
 
-## Suggestions for a good README
+> Chaque membre participe au développement global et à la réflexion sur les défis.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## 🛠️ Technologies
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- **Langage :** Java
+- **Librairies utilisées :**
+  - `random` pour la génération
+  - `Java.unit` pour les tests
+- **Environnement recommandé :** VS Code
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 🗂️ Livrables
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+🔹 **Jalon 1**  
+- Implémentation du mode libre  
+- Implémentation des 2 premières étapes du mode progression  
+- Génération des labyrinthes avec pourcentage de murs  
+- Navigation du joueur dans le labyrinthe  
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+🔹 **Jalon 2 (à venir)**  
+- Étapes supplémentaires avec nouvelles contraintes  
+- Interface graphique ? (optionnel)  
+- Sauvegarde avancée et statistiques  
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+🔹 **Rendu final**  
+- Code complet et documenté  
+- README final  
+- Dossier d’analyse  
+- Soutenance en semaine 48  
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 🧠 Notes pédagogiques
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Ce projet vise à mettre en œuvre :
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- Des bonnes pratiques de développement (R3.02)
+- Des capacités d’analyse et de conception de solutions (R3.03)
+- Une approche qualité : code clair, maintenable, testé (R3.04)
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Il s'inscrit dans une logique de travail en équipe agile, avec deux jalons de rendu et une soutenance finale.
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 📄 Licence
+
+Projet réalisé dans un cadre universitaire – non destiné à une utilisation commerciale.
