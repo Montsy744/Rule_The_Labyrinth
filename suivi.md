@@ -18,6 +18,7 @@ L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation
   - Rédaction des premiers **README**  
   - Contribution au **rapport du projet**  
   - Participation aux **fiches descriptives**  
+  - Ecriture des premières **classes Java**
 
 - **Valentino Paganin :**  
   - Réalisation des **fiches descriptives**  
