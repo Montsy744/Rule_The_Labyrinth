@@ -16,7 +16,7 @@ L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation
 
 - **Hugo Straseele :**  
   - Rédaction des premiers **README**  
-  - Contribution au **rapport du projet**  
+  - Contribution au **rapport du projet d'Analyse**  
   - Participation aux **fiches descriptives**  
   - Ecriture des premières **classes Java**
 
