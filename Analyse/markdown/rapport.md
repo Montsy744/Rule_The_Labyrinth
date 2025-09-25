@@ -19,9 +19,6 @@ date: 2025
 
 ### Fiche descriptives : 
 
----
-
-#### Lancer mode libre
 
 ---
 
