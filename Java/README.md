@@ -38,7 +38,7 @@ Ce dépôt contient l’implémentation Java du projet SAE Labyrinthe.
 ## détails sur les obstacles : 
 
 | obstacle       | moyen de le franchir |
-|---------------------------------------|
+|----------------|----------------------|
 | planche        | hache                |
 | rocher         | pioche               |
 | liane          | cisaille             |
