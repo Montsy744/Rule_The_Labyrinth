@@ -1,5 +1,7 @@
 package dev;
 
+import java.util.HashMap;
+
 public class Player {
 
     private String name;
@@ -8,24 +10,19 @@ public class Player {
     //Pour connaitre sa position dans le labyrinthe
     private int x;
     private int y;
-
+    private HashMap<String,Boolean> items;
     
     public Player(String name, int health) {
         this.name = name;
         this.health = health;
+        this.items.put("hasHammer",Boolean.FALSE);
+        
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() {return name;}
+    public int getHealth() {return health;}
 
-    public int getHealth() {
-        return health;
-    }
-
-    public void setHealth(int health) {
-        this.health = health;
-    }
+    public void setHealth(int health) {this.health = health;}
 
     public void takeDamage(int damage) {
         this.setHealth(this.getHealth()-damage);
