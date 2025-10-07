@@ -50,8 +50,9 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
 
 - **Martin Morenvillé :**  
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
+  - Design Figma des **prototypes d’interface**.
 
 - **Sewan Hamida :**  
-  - ❌ Absent ces semaines  
+  - ❌ Absent ces semaines
 
 ***
