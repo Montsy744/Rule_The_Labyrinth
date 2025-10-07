@@ -1,7 +1,6 @@
 package model;
 
 import java.util.Random;
-import java.util.random.*;
 
 public class Labyrinth {
     private int percentWall;
@@ -18,7 +17,13 @@ public class Labyrinth {
         while(!possible) {
             initiateLabyrinth();
             addWalls();
+            // TODO : Vérifier si le labyrinthe est possible
+            possible = true;
         }
+    }
+
+    public Labyrinth(Step step) {
+        this(step.getPercentWall(),step.getWidth(), step.getHeigth());
     }
 
     private void initiateLabyrinth() {
@@ -33,10 +38,26 @@ public class Labyrinth {
         Random rdm = new Random();
         for(int i = 0; i<this.heigth; i++) {
             for(int j = 0; j<this.width; j++) {
-                if(rdm.nextInt(100)+1 > this.percentWall) {
-                    this.grid[i][j] = Cell.PATH;
+                if(rdm.nextInt(100) < this.percentWall) {
+                    this.grid[i][j] = Cell.WALL;
                 }
             }
         }
     }
+
+    public String toString() {
+        String display = "";
+
+        for(int i = 0; i<this.heigth; i++) {
+            for(int j = 0; j<this.width; j++) {
+                if(this.grid[i][j] == Cell.WALL) display = display + "■";
+                else display = display + "□";
+            }
+            display = display + "\n";
+        }
+
+        return display;
+    }
+
+
 }
