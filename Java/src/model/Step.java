@@ -6,7 +6,7 @@ public enum Step {
     STEP1_HARD(1, 3, 80, 50, 50),
     STEP2_EASY(2, 1, 20, 40, 30),
     STEP2_MEDIUM(2, 2, 50, 60, 50),
-    STEP3_HARD(2, 3, 80, 100, 90);
+    STEP2_HARD(2, 3, 80, 100, 90);
 
     private int step;
     private int diff; /* 1 => facile, 2 => Moyen, 3 => diff */

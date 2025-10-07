@@ -44,9 +44,11 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
 
 - **Hugo Straseele :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
+  - commencement du model **Progression et joueur**
 
 - **Valentino Paganin :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
+  - Commencement du model **Labyrinth**
 
 - **Martin Morenvillé :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
