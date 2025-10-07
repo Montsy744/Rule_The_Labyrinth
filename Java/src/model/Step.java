@@ -1,4 +1,4 @@
-package dev;
+package model;
 
 public enum Step {
     STEP1_EASY(20, 20, 20),

@@ -1,4 +1,4 @@
-package dev;
+package model;
 
 import java.util.Random;
 import java.util.random.*;

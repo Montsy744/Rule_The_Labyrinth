@@ -1,4 +1,4 @@
-package dev;
+package model;
 
 public enum Cell {
     WALL("wall"),
