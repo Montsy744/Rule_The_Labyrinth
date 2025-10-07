@@ -10,7 +10,6 @@ date: 2025
 Durant ces premières semaines, nous avons entamé la **phase d’analyse** du projet.  
 L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation** ainsi que sur les **fiches descriptives** demandées par Mme Boneva.  
 
----
 
 ##  Contributions de l’équipe
 
@@ -34,4 +33,25 @@ L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation
 - **Sewan Hamida :**  
   - ❌ Absent ces semaines  
 
----
+***
+
+# Semaine 3
+ 
+Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du projet pour ensuite commencé avec la **phase de développement**.
+
+
+##  Contributions de l’équipe
+
+- **Hugo Straseele :**  
+  - Participation a la modification du **diagramme de classe** suite au retour du professeur.
+
+- **Valentino Paganin :**  
+  - Participation a la modification du **diagramme de classe** suite au retour du professeur.
+
+- **Martin Morenvillé :**  
+  - Participation a la modification du **diagramme de classe** suite au retour du professeur.
+
+- **Sewan Hamida :**  
+  - ❌ Absent ces semaines  
+
+***
