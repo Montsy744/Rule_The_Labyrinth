@@ -33,24 +33,42 @@ date: 2025
 - Garantie en cas de succès : Le joueur crée son profil et sa partie se lance en mode progression
 - Garantie minimale : Rien ne se passe
 
-- Scénario nominal : 
+- Scénario nominal :    
     1. Le joueur sélectionne “Lancer en mode progression” dans le menu principal
+
+    ![Prototype de la page d’accueil](./markdown/asset/Ecran_acceuil.png){ width=40% }
+    
     2. Le système affiche un menu avec des champs à remplir (Pseudo, mot de passe, confirmer mot de passe)
+
+    ![Prototype du login](./markdown/asset/Ecran_login.png){ width=40% }
+
     3. Le joueur remplit les champs, puis valide
     4. Le système vérifie la cohérence des données
     5. Le système crée un profil pour la session de ce joueur avec les données
+
+    ![Profil du joueur](./markdown/asset/Profil.png){ width=40% }
+
     6. Le joueur est connecté à ce profil
+    
 - Scénario alternatif : 
 
     - A1.
     
         1. 4 → Le mot de passe et la confirmation ne correspondent pas, ou des champs sont vides/invalides
+
+        ![login erronées](./markdown/asset/login_erronées.png){ width=40% }
+
         2. Le système reste sur le menu, mais indique que les données sont erronées 
 
     - A2.
     
         1. 3 → Le joueur clique sur Annuler
+
+        ![Annuler](./markdown/asset/Ecran_login.png){ width=40% }
+
         2. Le système ferme le menu de connexion et remet le menu principal 
+
+        ![Menu principal](./markdown/asset/Ecran_acceuil.png){ width=40% }
 
 ---
 
