@@ -135,3 +135,5 @@ date: 2025
 ---
 
 ## Diagramme de classes
+
+![Diagramme de classe](./markdown/asset/DiagrammeDeclasse.png)
