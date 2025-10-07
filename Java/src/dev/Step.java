@@ -9,18 +9,18 @@ public enum Step {
     STEP3_HARD(80,100,90);
 
 
-    private int PercentWall;
+    private int percentWall;
     private int width;
     private int heigth;
 
-    Step(int PercentWall, int width, int heigth) {
-        this.PercentWall = PercentWall;
+    Step(int percentWall, int width, int heigth) {
+        this.percentWall = percentWall;
         this.width = width;
         this.heigth = heigth;
     }
 
     public int getPercentWall() {
-        return this.PercentWall;
+        return this.percentWall;
     }
 
     public int getWidth() {
