@@ -42,17 +42,17 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
 
 ##  Contributions de l’équipe
 
-- **Hugo Straseele :**  
+- **Hugo Straseele :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
 
-- **Valentino Paganin :**  
+- **Valentino Paganin :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
 
-- **Martin Morenvillé :**  
+- **Martin Morenvillé :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
   - Design Figma des **prototypes d’interface**.
 
-- **Sewan Hamida :**  
+- **Sewan Hamida :**
   - ❌ Absent ces semaines
 
 ***
