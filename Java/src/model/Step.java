@@ -1,22 +1,52 @@
 package model;
 
 public enum Step {
-    STEP1_EASY(20, 20, 20),
-    STEP1_MEDIUM(50, 30, 30),
-    STEP1_HARD(80,50,50),
-    STEP2_EASY(20, 40, 30),
-    STEP2_MEDIUM(50, 60, 50),
-    STEP3_HARD(80,100,90);
+    STEP1_EASY(1, 1, 20, 20, 20),
+    STEP1_MEDIUM(1, 2, 50, 30, 30),
+    STEP1_HARD(1, 3, 80, 50, 50),
+    STEP2_EASY(2, 1, 20, 40, 30),
+    STEP2_MEDIUM(2, 2, 50, 60, 50),
+    STEP3_HARD(2, 3, 80, 100, 90);
 
+    private int step;
+    private int diff; /* 1 => facile, 2 => Moyen, 3 => diff */
 
     private int percentWall;
     private int width;
-    private int heigth;
+    private int height;
 
-    Step(int percentWall, int width, int heigth) {
+    Step(int niveau, int diff, int percentWall, int width, int height) {
+        this.step = niveau;
+        this.diff = diff;
         this.percentWall = percentWall;
         this.width = width;
-        this.heigth = heigth;
+        this.height = height;
+    }
+
+    // Méthode factory pour trouver un Step par niveau et difficulté
+    public static Step fromLevelAndDifficulty(int niveau, int diff) {
+        try {
+            for (Step s : Step.values()) {
+                if (s.getStep() == niveau && s.getDiff() == diff) {
+                    return s;
+                }
+            }
+            // Valeur par défaut si non trouvé
+            return STEP1_EASY;
+        } catch(Exception e) {
+            System.out.println("Error : " + e.getMessage());
+            // Valeur par défaut si non trouvé
+            return STEP1_EASY;
+        }
+        
+    }
+
+    public int getStep() {
+        return this.step;
+    }
+
+    public int getDiff() {
+        return this.diff;
     }
 
     public int getPercentWall() {
@@ -27,8 +57,8 @@ public enum Step {
         return this.width;
     }
 
-    public int getHeigth() {
-        return this.heigth;
+    public int getHeight() {
+        return this.height;
     }
 
 }
