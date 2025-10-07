@@ -8,23 +8,29 @@ public class Labyrinth {
     private int height;
     private Cell[][] grid;
     private boolean possible = false;
+    private Position endPosition;
+    private Player player;
 
-    public Labyrinth(int percentWall, int width, int height) {
+    public Labyrinth(int percentWall, int width, int height, Player player) {
         this.percentWall = percentWall;
         this.width = width;
         this.height = height;
+        this.player = player;
         this.grid = new Cell[height][width];
+        this.endPosition = new Position(width-1,height-1); 
+        // Possibilité de rendre la position de la fin random
 
         while(!possible) {
             this.initiateLabyrinth();
             this.addWalls();
+            this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
             // TODO : Vérifier si le labyrinthe est possible
             possible = true;
         }
     }
 
-    public Labyrinth(Step step) {
-        this(step.getPercentWall(),step.getWidth(), step.getHeight());
+    public Labyrinth(Step step, Player player) {
+        this(step.getPercentWall(),step.getWidth(), step.getHeight(), player);
     }
 
     private void initiateLabyrinth() {
@@ -51,8 +57,10 @@ public class Labyrinth {
 
         for(int i = 0; i<this.height; i++) {
             for(int j = 0; j<this.width; j++) {
-                if(this.grid[i][j] == Cell.WALL) display = display + "■ ";
-                else display = display + "□ ";
+                if(this.grid[i][j] == Cell.PATH) display = display + "□ ";
+                else if(this.grid[i][j] == Cell.WALL) display = display + "■ ";
+                else display = display + "🏁 ";
+
             }
             display = display + "\n";
         }
@@ -61,13 +69,14 @@ public class Labyrinth {
     }
 
     public static void main(String[] args) {
-        Labyrinth lab = new Labyrinth(Step.STEP1_EASY);
+        Player p = new Player("Bob");
+        Labyrinth lab = new Labyrinth(Step.STEP1_EASY,p);
         System.out.println(lab);
 
-        lab = new Labyrinth(Step.STEP1_MEDIUM);
+        lab = new Labyrinth(Step.STEP1_MEDIUM,p);
         System.out.println(lab);
 
-        lab = new Labyrinth(Step.STEP1_HARD);
+        lab = new Labyrinth(Step.STEP1_HARD,p);
         System.out.println(lab);
     }
 }
