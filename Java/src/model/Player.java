@@ -1,10 +1,12 @@
 package model;
 
+import java.util.HashMap;
 
 public class Player {
     private String username;
     private Position pos;
     private Progress prog;
+    private HashMap<Step,Boolean> historique;
 
     public Player(String username) {
         this.username = username;
