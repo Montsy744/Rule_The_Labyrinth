@@ -28,4 +28,8 @@ public class Player {
         this.getPos().setX(x);
         this.getPos().setY(y);
     }
+
+    public HashMap<Step, Boolean> getHistorique() {
+        return historique;
+    }
 }

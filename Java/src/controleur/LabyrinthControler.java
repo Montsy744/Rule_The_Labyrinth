@@ -1,5 +1,7 @@
 package controleur;
 
-public class LabyrinthControler {
+import javafx.application.Application;
+
+public class LabyrinthControler extends Application{
     
 }
