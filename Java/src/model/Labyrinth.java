@@ -23,15 +23,22 @@ public class Labyrinth {
         while(!possible) {
             this.initiateLabyrinth();
             this.addWalls();
+            this.grid[player.getY()][player.getX()] = Cell.PATH;
             this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
             // TODO : Vérifier si le labyrinthe est possible
             possible = true;
         }
     }
 
+    
+
+    public Player getPlayer() {return player;}
+
     public Labyrinth(Step step, Player player) {
         this(step.getPercentWall(),step.getWidth(), step.getHeight(), player);
     }
+
+    public Labyrinth(){}
 
     private void initiateLabyrinth() {
         for(int i = 0; i<this.height; i++) {
@@ -57,14 +64,15 @@ public class Labyrinth {
 
         for(int i = 0; i<this.height; i++) {
             for(int j = 0; j<this.width; j++) {
-                if(this.grid[i][j] == Cell.PATH) display = display + "□ ";
+                if(this.player.getX() == j && this.player.getY() == i) display = display + "🚶";
+                else if(this.grid[i][j] == Cell.PATH) display = display + "□ ";
                 else if(this.grid[i][j] == Cell.WALL) display = display + "■ ";
-                else display = display + "🏁 ";
+                else if(this.grid[i][j] == Cell.END) display = display + "🏁 ";
+                else display = display + "P "; // P pour problème
 
             }
             display = display + "\n";
         }
-
         return display;
     }
 

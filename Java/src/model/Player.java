@@ -10,24 +10,24 @@ public class Player {
 
     public Player(String username) {
         this.username = username;
+        this.pos = new Position(0, 0);
     }
     
-    public String getUsername() {
-        return this.username;
-    }
-
-    public Position getPos() {
-        return pos;
-    }
-
-    public Progress getProg() {
-        return prog;
-    }
+    public String getUsername() {return this.username;}
+    public int getX() {return this.pos.getX();}
+    public int getY() {return this.pos.getY();}
+    public Position getPos() {return pos;}
+    public Progress getProg() {return prog;}
 
     public void seDeplacer(int x, int y) {
         this.getPos().setX(x);
         this.getPos().setY(y);
     }
+
+    public void moveUp()   {this.pos.addY(-1);}
+    public void moveDown() {this.pos.addY(1);}
+    public void moveLeft() {this.pos.addX(-1);}
+    public void moveRight(){this.pos.addX(1);}
 
     public HashMap<Step, Boolean> getHistorique() {
         return historique;
