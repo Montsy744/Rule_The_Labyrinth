@@ -45,16 +45,19 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
 - **Hugo Straseele :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
   - commencement du model **Progression et joueur**
+  - mise en place de **l'architecture MVC**
+  - Création des fichier **.fxml** avec **SceneBuilder**
 
 - **Valentino Paganin :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
   - Commencement du model **Labyrinth**
+  - développement de **l'algorithme de création de labyrinthe**
 
 - **Martin Morenvillé :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
   - Design Figma des **prototypes d’interface**.
 
 - **Sewan Hamida :**
-  - ❌ Absent ces semaines
+  - ❌ Absent cete semaine
 
 ***
