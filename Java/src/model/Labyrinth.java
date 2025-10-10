@@ -1,6 +1,8 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Random;
+import java.util.Stack;
 
 public class Labyrinth {
     private int percentWall;
@@ -64,16 +66,43 @@ public class Labyrinth {
 
         for(int i = 0; i<this.height; i++) {
             for(int j = 0; j<this.width; j++) {
-                if(this.player.getX() == j && this.player.getY() == i) display = display + "🚶";
-                else if(this.grid[i][j] == Cell.PATH) display = display + "□ ";
-                else if(this.grid[i][j] == Cell.WALL) display = display + "■ ";
-                else if(this.grid[i][j] == Cell.END) display = display + "🏁 ";
+                if(this.player.getX() == j && this.player.getY() == i) display = display + "🚶 ";
+                else if(this.grid[i][j] == Cell.PATH) display = display + "□  ";
+                else if(this.grid[i][j] == Cell.WALL) display = display + "■  ";
+                else if(this.grid[i][j] == Cell.END) display = display + "🏁  ";
                 else display = display + "P "; // P pour problème
 
             }
             display = display + "\n";
         }
         return display;
+    }
+
+    private boolean estPossible() {
+        Stack<Position> pile = new Stack<>();
+        Position p = new Position(player.getX(), player.getY());
+        ArrayList<Position> dejavu = new ArrayList<>();
+        dejavu.add(p);
+        ArrayList<Position> voisins = new ArrayList<>();
+
+        while(!pile.isEmpty()){
+            p = pile.peek();
+            if(this.grid[p.getY()][p.getX()] == Cell.END) {
+                return true;
+            }
+
+            boolean nouveauVoisin = false;
+            voisins.clear();
+            voisins.add(new Position(p.getX()-1, p.getY()));
+            voisins.add(new Position(p.getX()+1, p.getY()));
+            voisins.add(new Position(p.getX(), p.getY()-1));
+            voisins.add(new Position(p.getX(), p.getY()+1));
+
+            for(Position v : voisins){
+                if(v.getX() >= 0 && v.getX() < )
+            }
+        }
+        return false;
     }
 
     public static void main(String[] args) {

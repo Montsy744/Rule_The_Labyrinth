@@ -2,11 +2,11 @@ package model;
 
 public enum Step {
     STEP1_EASY(1, 1, 20, 20, 20),
-    STEP1_MEDIUM(1, 2, 50, 30, 30),
-    STEP1_HARD(1, 3, 80, 50, 50),
-    STEP2_EASY(2, 1, 20, 40, 30),
-    STEP2_MEDIUM(2, 2, 50, 60, 50),
-    STEP2_HARD(2, 3, 80, 100, 90);
+    STEP1_MEDIUM(1, 2, 40, 20, 20),
+    STEP1_HARD(1, 3, 60, 20, 20),
+    STEP2_EASY(2, 1, 20, 40, 40),
+    STEP2_MEDIUM(2, 2, 40, 40, 40),
+    STEP2_HARD(2, 3, 60, 40, 40);
 
     private int step;
     private int diff; /* 1 => facile, 2 => Moyen, 3 => diff */
