@@ -9,7 +9,7 @@ public class Labyrinth {
     private int width;
     private int height;
     private Cell[][] grid;
-    private boolean possible = false;
+    private boolean possible;
     private Position endPosition;
     private Player player;
 
@@ -21,15 +21,13 @@ public class Labyrinth {
         this.grid = new Cell[height][width];
         this.endPosition = new Position(width-1,height-1); 
         // Possibilité de rendre la position de la fin random
-
-        while(!possible) {
+        do{
             this.initiateLabyrinth();
             this.addWalls();
             this.grid[player.getY()][player.getX()] = Cell.PATH;
             this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
-            // TODO : Vérifier si le labyrinthe est possible
-            possible = true;
-        }
+            this.possible = this.estPossible();
+        } while(!possible);
     }
 
     
@@ -82,6 +80,7 @@ public class Labyrinth {
         Stack<Position> pile = new Stack<>();
         Position p = new Position(player.getX(), player.getY());
         ArrayList<Position> dejavu = new ArrayList<>();
+        pile.push(p);
         dejavu.add(p);
         ArrayList<Position> voisins = new ArrayList<>();
 
@@ -99,10 +98,20 @@ public class Labyrinth {
             voisins.add(new Position(p.getX(), p.getY()+1));
 
             for(Position v : voisins){
-                if(v.getX() >= 0 && v.getX() < width &&
-                   v.getY() >= 0 && v.getY() < height) &&
-                   this.grid[v.getY()][v.getX()] == Cell.PATH &&
+                int x = v.getX();
+                int y = v.getY();
+                if( x >= 0 && x < this.width &&
+                    y >= 0 && y < this.height &&
+                    this.grid[y][x] != Cell.WALL &&
+                    !dejavu.contains(v)) {
+                        pile.push(v);
+                        dejavu.add(v);
+                        nouveauVoisin = true;
+                }
+            }
 
+            if(!nouveauVoisin) {
+                pile.pop();
             }
         }
         return false;
@@ -112,7 +121,6 @@ public class Labyrinth {
         Player p = new Player("Bob");
         Labyrinth lab = new Labyrinth(Step.STEP1_EASY,p);
         System.out.println(lab);
-
         lab = new Labyrinth(Step.STEP1_MEDIUM,p);
         System.out.println(lab);
 
