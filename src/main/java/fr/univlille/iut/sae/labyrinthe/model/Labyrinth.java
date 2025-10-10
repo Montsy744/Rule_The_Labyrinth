@@ -21,13 +21,16 @@ public class Labyrinth {
         this.grid = new Cell[height][width];
         this.endPosition = new Position(width-1,height-1); 
         // Possibilité de rendre la position de la fin random
+        int nb_essai = 0;
         do{
             this.initiateLabyrinth();
             this.addWalls();
             this.grid[player.getY()][player.getX()] = Cell.PATH;
             this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
             this.possible = this.estPossible();
+            nb_essai++;
         } while(!possible);
+        System.out.println(nb_essai);
     }
 
     
