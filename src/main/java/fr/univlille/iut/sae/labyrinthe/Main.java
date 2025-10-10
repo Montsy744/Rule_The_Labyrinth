@@ -1,3 +1,5 @@
+package fr.univlille.iut.sae.labyrinthe;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;

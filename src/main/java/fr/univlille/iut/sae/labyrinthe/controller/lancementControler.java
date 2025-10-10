@@ -28,7 +28,7 @@ public class lancementControler {
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); // Récupère la scène actuelle
         stage.setScene(scene);
-        stage.setTitle("AdoMatch - Choix Pays");
+        stage.setTitle("RTL - Mode Libre");
         stage.show();
     }
 
@@ -41,7 +41,7 @@ public class lancementControler {
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); // Récupère la scène actuelle
         stage.setScene(scene);
-        stage.setTitle("AdoMatch - Choix Pays");
+        stage.setTitle("RTL - Mode Progression");
         stage.show();
     }
 }
