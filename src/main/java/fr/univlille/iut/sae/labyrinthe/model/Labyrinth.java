@@ -1,4 +1,4 @@
-package fr.univlille.iut.sae.labyrinthe.model;
+package main.java.fr.univlille.iut.sae.labyrinthe.model;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -99,7 +99,10 @@ public class Labyrinth {
             voisins.add(new Position(p.getX(), p.getY()+1));
 
             for(Position v : voisins){
-                if(v.getX() >= 0 && v.getX() < )
+                if(v.getX() >= 0 && v.getX() < width &&
+                   v.getY() >= 0 && v.getY() < height) &&
+                   this.grid[v.getY()][v.getX()] == Cell.PATH &&
+
             }
         }
         return false;
