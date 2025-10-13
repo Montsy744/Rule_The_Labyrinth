@@ -10,23 +10,36 @@ header-includes:
   - \renewenvironment{figure}[1][H]{\origfigure[H]}{\endorigfigure}
 ---
 
-## Équipe et organisation du travail
+# Équipe et organisation du travail
+
+- Martin Morenvillé : 
+    - Création du diagrame de cas d'utilisation 
+    - Création des vue figma disponible dans le rapport
+
+- Hugo Straseele : 
+    - Création du diagrame de classe
+
+- Valentino Paganin : 
+    - Création des fiches descriptives
+
+- Sewan Hamida : 
+    - Absent
 
 ---
 
-## Cas d’utilisation
+# Cas d’utilisation
 
-### Diagramme de cas d'utilisation : 
+## Diagramme de cas d'utilisation : 
 
 ![Diagramme de cas d'utilisation](./markdown/asset/diagrame_de_cas_d_utilisation.png)
 
 ---
 
-### Fiches descriptives : 
+## Fiches descriptives : 
 
 ---
 
-#### Lancer en mode progression
+### Lancer en mode progression
 
 - **Système :** RTL - Rule The Labyrinth  
 - **CU (Cas d’Utilisation) :** Lancer en mode progression  
@@ -78,7 +91,7 @@ header-includes:
 
 ---
 
-#### Charger un profil
+### Charger un profil
 
 - **Système :** RTL - Rule The Labyrinth  
 - **CU (Cas d’Utilisation) :** Charger un profil  
@@ -120,7 +133,7 @@ header-includes:
 
 ---
 
-#### Se déplacer dans le labyrinthe
+### Se déplacer dans le labyrinthe
 
 - **Système :** RTL - Rule The Labyrinth  
 - **CU (Cas d’Utilisation) :** Se déplacer dans le labyrinthe  
@@ -148,7 +161,7 @@ header-includes:
 
 ---
 
-#### Afficher la progression
+### Afficher la progression
 
 - **Système :** RTL - Rule The Labyrinth  
 - **CU (Cas d’Utilisation) :** Afficher la progression  
@@ -182,6 +195,6 @@ header-includes:
 
 ---
 
-## Diagramme de classes
+# Diagramme de classes
 
 ![Diagramme de classe](./markdown/asset/DiagrammeDeclasse.png)
