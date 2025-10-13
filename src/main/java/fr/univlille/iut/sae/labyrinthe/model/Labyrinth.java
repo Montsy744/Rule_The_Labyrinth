@@ -12,36 +12,58 @@ public class Labyrinth {
     private boolean possible;
     private Position endPosition;
     private Player player;
+    private GenerationType generationType; // pour pouvoir choisir l'algo de création de lab que l'on veut 
 
-    public Labyrinth(int percentWall, int width, int height, Player player) {
+    public Labyrinth(int percentWall, int width, int height, Player player, GenerationType type) {
         this.percentWall = percentWall;
         this.width = width;
         this.height = height;
         this.player = player;
+        this.generationType = type;
         this.grid = new Cell[height][width];
-        this.endPosition = new Position(width-1,height-1); 
+        this.endPosition = new Position(width-1, height-1);
         // Possibilité de rendre la position de la fin random
         int nb_essai = 0;
-        do{
-            this.initiateLabyrinth();
-            this.addWalls();
-            this.grid[player.getY()][player.getX()] = Cell.PATH;
-            this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
-            this.possible = this.estPossible();
-            nb_essai++;
-        } while(!possible);
-        System.out.println(nb_essai);
+        while(!possible){
+            // Choisir la méthode de génération
+            switch(generationType) {
+                // méthode initiale en random
+                case RANDOM:
+                    do{
+                        this.initiateLabyrinth();
+                        this.addWalls();
+                        this.grid[player.getY()][player.getX()] = Cell.PATH;
+                        this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
+                        this.possible = this.estPossible();
+                        nb_essai++;
+                    } while(!possible);
+                    break;
+                // méthode de fusion des chemins
+                case PATH_MERGING:
+                    this.grid = MazeGenerator.generateByPathMerging(width, height);
+                    break;
+            }
+        }
     }
 
+    // Constructeur par défaut avec génération aléatoire
+    public Labyrinth(int percentWall, int width, int height, Player player) {
+        this(percentWall, width, height, player, GenerationType.RANDOM);
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public Labyrinth(Step step, Player player, GenerationType type) {
+        this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, type);
+    }
     
-
-    public Player getPlayer() {return player;}
-
     public Labyrinth(Step step, Player player) {
-        this(step.getPercentWall(),step.getWidth(), step.getHeight(), player);
+        this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, GenerationType.RANDOM);
     }
 
-    public Labyrinth(){}
+    public Labyrinth() {}
 
     private void initiateLabyrinth() {
         for(int i = 0; i<this.height; i++) {
