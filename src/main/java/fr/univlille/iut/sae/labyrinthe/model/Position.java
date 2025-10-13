@@ -1,7 +1,7 @@
-package fr.univlille.iut.sae.labyrinthe.model;
+package main.java.fr.univlille.iut.sae.labyrinthe.model;
 
 public class Position {
-    private int x;0
+    private int x;
     private int y;
 
     public Position(int x, int y) {

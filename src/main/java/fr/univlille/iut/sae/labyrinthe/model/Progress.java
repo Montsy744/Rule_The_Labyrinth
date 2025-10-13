@@ -1,4 +1,4 @@
-package fr.univlille.iut.sae.labyrinthe.model;
+package main.java.fr.univlille.iut.sae.labyrinthe.model;
 
 public class Progress {
     private Step step;
