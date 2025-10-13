@@ -9,38 +9,61 @@ public class Labyrinth {
     private int width;
     private int height;
     private Cell[][] grid;
-    private boolean possible = false;
+    private boolean possible;
     private Position endPosition;
     private Player player;
+    private GenerationType generationType; // pour pouvoir choisir l'algo de création de lab que l'on veut 
 
-    public Labyrinth(int percentWall, int width, int height, Player player) {
+    public Labyrinth(int percentWall, int width, int height, Player player, GenerationType type) {
         this.percentWall = percentWall;
         this.width = width;
         this.height = height;
         this.player = player;
+        this.generationType = type;
         this.grid = new Cell[height][width];
-        this.endPosition = new Position(width-1,height-1); 
+        this.endPosition = new Position(width-1, height-1);
         // Possibilité de rendre la position de la fin random
-
-        while(!possible) {
-            this.initiateLabyrinth();
-            this.addWalls();
-            this.grid[player.getY()][player.getX()] = Cell.PATH;
-            this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
-            // TODO : Vérifier si le labyrinthe est possible
-            possible = true;
+        int nb_essai = 0;
+        while(!possible){
+            // Choisir la méthode de génération
+            switch(generationType) {
+                // méthode initiale en random
+                case RANDOM:
+                    do{
+                        this.initiateLabyrinth();
+                        this.addWalls();
+                        this.grid[player.getY()][player.getX()] = Cell.PATH;
+                        this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
+                        this.possible = this.estPossible();
+                        nb_essai++;
+                    } while(!possible);
+                    break;
+                // méthode de fusion des chemins
+                case PATH_MERGING:
+                    this.grid = MazeGenerator.generateByPathMerging(width, height);
+                    break;
+            }
         }
     }
 
-    
-
-    public Player getPlayer() {return player;}
-
-    public Labyrinth(Step step, Player player) {
-        this(step.getPercentWall(),step.getWidth(), step.getHeight(), player);
+    // Constructeur par défaut avec génération aléatoire
+    public Labyrinth(int percentWall, int width, int height, Player player) {
+        this(percentWall, width, height, player, GenerationType.RANDOM);
     }
 
-    public Labyrinth(){}
+    public Player getPlayer() {
+        return player;
+    }
+
+    public Labyrinth(Step step, Player player, GenerationType type) {
+        this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, type);
+    }
+    
+    public Labyrinth(Step step, Player player) {
+        this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, GenerationType.RANDOM);
+    }
+
+    public Labyrinth() {}
 
     private void initiateLabyrinth() {
         for(int i = 0; i<this.height; i++) {
@@ -82,6 +105,7 @@ public class Labyrinth {
         Stack<Position> pile = new Stack<>();
         Position p = new Position(player.getX(), player.getY());
         ArrayList<Position> dejavu = new ArrayList<>();
+        pile.push(p);
         dejavu.add(p);
         ArrayList<Position> voisins = new ArrayList<>();
 
@@ -99,10 +123,20 @@ public class Labyrinth {
             voisins.add(new Position(p.getX(), p.getY()+1));
 
             for(Position v : voisins){
-                if(v.getX() >= 0 && v.getX() < width &&
-                   v.getY() >= 0 && v.getY() < height) &&
-                   this.grid[v.getY()][v.getX()] == Cell.PATH &&
+                int x = v.getX();
+                int y = v.getY();
+                if( x >= 0 && x < this.width &&
+                    y >= 0 && y < this.height &&
+                    this.grid[y][x] != Cell.WALL &&
+                    !dejavu.contains(v)) {
+                        pile.push(v);
+                        dejavu.add(v);
+                        nouveauVoisin = true;
+                }
+            }
 
+            if(!nouveauVoisin) {
+                pile.pop();
             }
         }
         return false;
@@ -112,7 +146,6 @@ public class Labyrinth {
         Player p = new Player("Bob");
         Labyrinth lab = new Labyrinth(Step.STEP1_EASY,p);
         System.out.println(lab);
-
         lab = new Labyrinth(Step.STEP1_MEDIUM,p);
         System.out.println(lab);
 

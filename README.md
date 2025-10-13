@@ -39,25 +39,26 @@ Le labyrinthe est représenté sous forme de **grille rectangulaire** composée 
 
 ```bash
 labyrinthe/
-├── Analyse/                 # Documents d'analyse
-│   ├── rapport.pdf          # Rapport principal
-│   └── markdown/            # Dossier contenant les notes et fichiers .md
+├── Analyse/                                      # Documents d'analyse
+│   ├── rapport.pdf                               # Rapport principal
+│   └── markdown/                                 # Dossier contenant les notes et fichiers .md
 │
-├── dev/                     # Partie développement
-│   ├── src/                 # Code source principal
-│   │   ├── game/            # Logique du jeu
-│   │   ├── maze/            # Génération de labyrinthes
-│   │   ├── player/          # Gestion des joueurs et progression
-│   │   ├── utils/           # Outils auxiliaires
-│   │   └── main.java        # Lancement du programme
+├── src/                                          # Code source principal
+│   ├── main/                                     # Dossier main
+│   │   └── java/                                 # Dossier Java
+│   │       └── fr.univlille.iut.sae.labyrinthe/  # package du projet
+│   │           ├── controler/                    # Dossier de classe qui lie la vue et le model
+│   │           ├── model/                        # Dossier de classe des méthode du jeu
+│   │           ├── vue/                          # Dossier de classe de l'affichage
+│   │           └── Main.java                     # classe de lancement du jeu
 │   │
-│   ├── tests/               # Tests unitaires
-│   ├── docs/                # Documentation technique et fonctionnelle
-│   ├── assets/              # Éventuels fichiers visuels ou de configuration
-│   ├── README.md            # Documentation du projet dev
-│   └── suivi.md             # Fichier de suivi du projet
+│   ├── tests/                                    # Tests unitaires
+│   ├── docs/                                     # Documentation technique et fonctionnelle
+│   ├── assets/                                   # Éventuels fichiers visuels ou de configuration
+│   ├── README.md                                 # Documentation du projet dev
+│   └── suivi.md                                  # Fichier de suivi du projet
 │
-└── README.md                # README principal (vue d'ensemble projet)
+└── README.md                                     # README principal (vue d'ensemble projet)
 
 ```
 
