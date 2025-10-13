@@ -30,8 +30,7 @@ public class Labyrinth {
                 // méthode initiale en random
                 case RANDOM:
                     do{
-                        this.initiateLabyrinth();
-                        this.addWalls();
+                        this.grid = MazeGenerator.addWallsAlea(this.width, this.height, this.percentWall);
                         this.grid[player.getY()][player.getX()] = Cell.PATH;
                         this.grid[endPosition.getY()][endPosition.getX()] = Cell.END;
                         this.possible = this.estPossible();
@@ -40,7 +39,7 @@ public class Labyrinth {
                     break;
                 // méthode de fusion des chemins
                 case PATH_MERGING:
-                    this.grid = MazeGenerator.generateByPathMerging(width, height);
+                    this.grid = MazeGenerator.generateByPathMerging(this.width, this.height);
                     break;
             }
         }
@@ -63,26 +62,6 @@ public class Labyrinth {
         this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, GenerationType.RANDOM);
     }
 
-    public Labyrinth() {}
-
-    private void initiateLabyrinth() {
-        for(int i = 0; i<this.height; i++) {
-            for(int j = 0; j<this.width; j++) {
-                this.grid[i][j] = Cell.PATH;
-            }
-        }
-    }
-
-    private void addWalls() {
-        Random rdm = new Random();
-        for(int i = 0; i<this.height; i++) {
-            for(int j = 0; j<this.width; j++) {
-                if(rdm.nextInt(100) < this.percentWall) {
-                    this.grid[i][j] = Cell.WALL;
-                }
-            }
-        }
-    }
 
     public String toString() {
         String display = "";
@@ -142,6 +121,7 @@ public class Labyrinth {
         return false;
     }
 
+    // pour les tests d'affichage
     public static void main(String[] args) {
         Player p = new Player("Bob");
         Labyrinth lab = new Labyrinth(Step.STEP1_EASY,p);
