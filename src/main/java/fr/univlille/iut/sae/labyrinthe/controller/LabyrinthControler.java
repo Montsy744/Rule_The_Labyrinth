@@ -1,4 +1,4 @@
-package fr.univlille.iut.sae.labyrinthe.controller;
+package main.java.fr.univlille.iut.sae.labyrinthe.controller;
 
 import javafx.application.Application;
 

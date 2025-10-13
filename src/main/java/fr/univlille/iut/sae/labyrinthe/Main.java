@@ -1,4 +1,4 @@
-package fr.univlille.iut.sae.labyrinthe;
+package main.java.fr.univlille.iut.sae.labyrinthe;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
