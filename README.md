@@ -144,6 +144,14 @@ Ce projet vise à mettre en œuvre :
 Il s'inscrit dans une logique de travail en équipe agile, avec deux jalons de rendu et une soutenance finale.
 
 ---
+## Lancer le projet
+```bash
+# pour compiler le projet 
+javac -d target -sourcepath src src/main/java/fr/univlille/iut/sae/labyrinthe/**/*.java
+
+#pour le lancer
+java -cp target main.java.fr.univlille.iut.sae.labyrinthe.model.Labyrinth
+---
 
 ## Licence
 
