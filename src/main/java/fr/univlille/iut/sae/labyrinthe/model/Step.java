@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.sae.labyrinthe.model;
+package fr.univlille.iut.sae.labyrinthe.model;
 public enum Step {
     STEP1_EASY(1, 1, 20, 20, 20),
     STEP1_MEDIUM(1, 2, 40, 20, 20),
