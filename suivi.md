@@ -51,11 +51,12 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
 - **Valentino Paganin :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
   - Commencement du model **Labyrinth**
-  - développement de **l'algorithme de création de labyrinthe**
+  - Développement du premiere **algorithme de création de labyrinthe**
 
 - **Martin Morenvillé :**
   - Participation a la modification du **diagramme de classe** suite au retour du professeur.
   - Design Figma des **prototypes d’interface**.
+  - Création des classe de **test**.
 
 - **Sewan Hamida :**
   - ❌ Absent cete semaine
