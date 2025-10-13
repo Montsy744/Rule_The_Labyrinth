@@ -36,6 +36,7 @@ public class Labyrinth {
                         this.possible = this.estPossible();
                         nb_essai++;
                     } while(!possible);
+                    System.out.println("Nombre d'essais pour générer un labyrinthe possible : " + nb_essai);
                     break;
                 // méthode de fusion des chemins
                 case PATH_MERGING:
@@ -123,6 +124,8 @@ public class Labyrinth {
 
     // pour les tests d'affichage
     public static void main(String[] args) {
+        
+        System.out.println("===========================Génération aléatoire===========================");
         Player p = new Player("Bob");
         Labyrinth lab = new Labyrinth(Step.STEP1_EASY,p);
         System.out.println(lab);
@@ -131,5 +134,14 @@ public class Labyrinth {
 
         lab = new Labyrinth(Step.STEP1_HARD,p);
         System.out.println(lab);
+
+        System.out.println("===========================Génération par fusion de chemins===========================");
+        Player p2 = new Player("Hugo");
+        Labyrinth lab2 = new Labyrinth(Step.STEP1_EASY, p2, GenerationType.PATH_MERGING);
+        System.out.println(lab2);
+        lab2 = new Labyrinth(Step.STEP1_MEDIUM, p2, GenerationType.PATH_MERGING);
+        System.out.println(lab2);
+        lab2 = new Labyrinth(Step.STEP1_HARD, p2, GenerationType.PATH_MERGING);
+        System.out.println(lab2);
     }
 }
