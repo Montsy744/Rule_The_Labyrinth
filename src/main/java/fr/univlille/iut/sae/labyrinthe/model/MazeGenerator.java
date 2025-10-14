@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 
+import javafx.scene.control.Cell;
+
 public class MazeGenerator {
 
     // RANDOM
@@ -58,7 +60,7 @@ public class MazeGenerator {
             grid = addWallsPathMerging(w, h);
             // Récupérer tout les mur et les mélanger aléatoirement
             ArrayList<Object> temp = getAllWalls(grid);
-            ArrayList<Cell> listWall = (ArrayList<Cell>) temp.get(0);
+            ArrayList<Cell<T>> listWall = (ArrayList<Cell>) temp.get(0);
             listWall = shuffleWalls(listWall);
 
             HashMap<Cell, Position> walls = (HashMap<Cell, Position>) temp.get(1);
@@ -77,18 +79,25 @@ public class MazeGenerator {
                     grid[y][x] = Cell.PATH;
                     grid[y][x].setId(grid[y][x + 1].getId());
                     fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId());
+                    nbChemin = nbChemin - 1;
                 }
+                listWall.remove(mur);
             } else if (grid[y - 1][x].getType() == Cell.PATH.getType() && grid[y - 1][x].getType() == Cell.PATH.getType()){
-            
+                if (grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
+                    grid[y][x] = Cell.PATH;
+                    grid[y][x].setId(grid[y + 1][x].getId());
+                    fusionChemin(grid, grid[y - 1][x].getId(), grid[y + 1][x].getId());
+                    nbChemin = nbChemin - 1;
+                }
+                listWall.remove(mur);
             } else {
-            
+                listWall.remove(mur);
             }
             
             compt ++;
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
-            ;
         }
 
         return grid;
@@ -157,7 +166,9 @@ public class MazeGenerator {
     private static void fusionChemin(Cell[][] grid, int oldVal, int newVal) {
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
-
+                if(grid[i][j].getType() == Cell.PATH.getType() && grid[i][j].getId == oldVal) {
+                    grid[i][j].setId(newVal);
+                }
             }
         }
     }
