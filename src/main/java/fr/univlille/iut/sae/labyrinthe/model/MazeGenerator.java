@@ -49,8 +49,11 @@ public class MazeGenerator {
         Cell[][] grid = new Cell[h][w];
 
         int compt = 0;
+        int x, y;
+        Cell mur;
+
         try {
-            grid = initiateLabyrinth(w , h);
+            grid = initiateLabyrinth(w, h);
             // Créer des murs autour du labyrinthe
             grid = addWallsPathMerging(w, h);
             // Récupérer tout les mur et les mélanger aléatoirement
@@ -59,36 +62,52 @@ public class MazeGenerator {
             listWall = shuffleWalls(listWall);
 
             HashMap<Cell, Position> walls = (HashMap<Cell, Position>) temp.get(1);
-            // Récupérer le nombre de chemin qui sont dans la labyrinthe grace a l'id le plus élevée
-            int nbChemin = grid[h-1][w-1].getId();
-            Cell mur;
+            // Récupérer le nombre de chemin qui sont dans la labyrinthe grace a l'id le
+            // plus élevée
+            int nbChemin = grid[h - 1][w - 1].getId();
             // Boucle principale de la création du lab
+            
             while(nbChemin > 1) {
-                mur = listWall.get(compt);
-                compt ++;
-
-                if()
+            mur = listWall.get(compt);
+            x = walls.get(mur).getX();
+            y = walls.get(mur).getY();
+            
+            if(grid[y][x + 1].getType() == Cell.PATH.getType() && grid[y][x - 1].getType() == Cell.PATH.getType()) {
+                if (grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
+                    grid[y][x] = Cell.PATH;
+                    grid[y][x].setId(grid[y][x + 1].getId());
+                    fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId());
+                }
+            } else if (grid[y - 1][x].getType() == Cell.PATH.getType() && grid[y - 1][x].getType() == Cell.PATH.getType()){
+            
+            } else {
+            
+            }
+            
+            compt ++;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
+            ;
         }
 
         return grid;
     }
 
+
     public static Cell[][] addWallsPathMerging(int width, int height) {
         Cell[][] grid = new Cell[height][width];
         int id = 1;
-        for(int i = 0; i < height; i++) {
+        for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                if(i%2 != 0){
+                if (i % 2 != 0) {
                     grid[i][j] = Cell.WALL;
-                } else if(j%2 != 0){
+                } else if (j % 2 != 0) {
                     grid[i][j] = Cell.WALL;
                 } else {
                     grid[i][j] = Cell.PATH;
                     grid[i][j].setId(id);
-                    id ++;
+                    id++;
                 }
 
             }
@@ -98,31 +117,49 @@ public class MazeGenerator {
 
     public static ArrayList<Object> getAllWalls(Cell[][] grid) {
         ArrayList<Object> temp = new ArrayList<Object>();
-        
-        ArrayList<Cell> listWall = new ArrayList<Cell>();
+
         HashMap<Cell, Position> map = new HashMap<Cell, Position>();
-        for(int i = 0; i < grid.length; i++) {
+        ArrayList<Cell> listWall = new ArrayList<Cell>();
+
+        for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
-                if(grid[i][j] == Cell.WALL){
+                if (grid[i][j] == Cell.WALL
+                    && i != 0
+                    && i != grid.length - 1 
+                    && j != 0
+                    && j != grid[0].length - 1
+                    ) {
                     listWall.add(grid[i][j]);
+                    map.put(grid[i][j], new Position(j, i));
                 }
             }
         }
+        temp.add(listWall);
+        temp.add(map);
+
         return temp;
     }
 
     public static ArrayList<Cell> shuffleWalls(ArrayList<Cell> listWall) {
         ArrayList<Cell> listShuffle = new ArrayList<Cell>();
         Random r = new Random();
-        int l = listWall.size(); 
+        int l = listWall.size();
         int id;
-        for(int i = 0; i < l; i++) {
+        for (int i = 0; i < l; i++) {
             id = r.nextInt(listWall.size());
-            listShuffle.add(listWall.get(id)); 
+            listShuffle.add(listWall.get(id));
             listWall.remove(id);
         }
 
         return listShuffle;
+    }
+
+    private static void fusionChemin(Cell[][] grid, int oldVal, int newVal) {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+
+            }
+        }
     }
 
 }
