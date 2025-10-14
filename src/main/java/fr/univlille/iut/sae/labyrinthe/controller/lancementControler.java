@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.sae.labyrinthe.controller;
+package fr.univlille.iut.sae.labyrinthe.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

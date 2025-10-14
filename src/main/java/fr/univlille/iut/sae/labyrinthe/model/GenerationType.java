@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.sae.labyrinthe.model;
+package fr.univlille.iut.sae.labyrinthe.model;
 /**
 * Types de génération de labyrinthe
 */
