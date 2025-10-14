@@ -15,7 +15,7 @@ public class Position {
 
     public int getY() {return this.y;}
     public void setY(int y) {this.y = y;}
-    public void addY(int value) {this.x += value;}
+    public void addY(int value) {this.y += value;}
 
     @Override
     public boolean equals(Object obj) {
