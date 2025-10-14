@@ -1,6 +1,7 @@
 package main.java.fr.univlille.iut.sae.labyrinthe.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Random;
 
 public class MazeGenerator {
@@ -46,18 +47,27 @@ public class MazeGenerator {
         int h = height * 2 + 1;
         int w = width * 2 + 1;
         Cell[][] grid = new Cell[h][w];
+
+        int compt = 0;
         try {
             grid = initiateLabyrinth(w , h);
             // Créer des murs autour du labyrinthe
             grid = addWallsPathMerging(w, h);
             // Récupérer tout les mur et les mélanger aléatoirement
-            ArrayList<Cell> listWall = getAllWalls(grid);
+            ArrayList<Object> temp = getAllWalls(grid);
+            ArrayList<Cell> listWall = (ArrayList<Cell>) temp.get(0);
             listWall = shuffleWalls(listWall);
+
+            HashMap<Cell, Position> walls = (HashMap<Cell, Position>) temp.get(1);
             // Récupérer le nombre de chemin qui sont dans la labyrinthe grace a l'id le plus élevée
             int nbChemin = grid[h-1][w-1].getId();
+            Cell mur;
             // Boucle principale de la création du lab
             while(nbChemin > 1) {
-                
+                mur = listWall.get(compt);
+                compt ++;
+
+                if()
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -86,8 +96,11 @@ public class MazeGenerator {
         return grid;
     }
 
-    public static ArrayList<Cell> getAllWalls(Cell[][] grid) {
-        ArrayList<Cell> listWall = new ArrayList<>();
+    public static ArrayList<Object> getAllWalls(Cell[][] grid) {
+        ArrayList<Object> temp = new ArrayList<Object>();
+        
+        ArrayList<Cell> listWall = new ArrayList<Cell>();
+        HashMap<Cell, Position> map = new HashMap<Cell, Position>();
         for(int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
                 if(grid[i][j] == Cell.WALL){
@@ -95,7 +108,7 @@ public class MazeGenerator {
                 }
             }
         }
-        return listWall;
+        return temp;
     }
 
     public static ArrayList<Cell> shuffleWalls(ArrayList<Cell> listWall) {
