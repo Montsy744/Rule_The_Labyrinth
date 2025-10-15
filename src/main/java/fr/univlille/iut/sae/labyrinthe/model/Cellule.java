@@ -1,6 +1,6 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-public enum Cell {
+public enum Cellule {
 
     // ici on a tous les id a 0 car on ne s'en sert pas pour tous les algos
     WALL("wall", 0),
@@ -13,7 +13,7 @@ public enum Cell {
     private String type;
     private int id;
 
-    Cell(String type,int id) {
+    Cellule(String type,int id) {
         this.type = type;
         this.id = id;
     }

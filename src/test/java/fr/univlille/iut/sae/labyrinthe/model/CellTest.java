@@ -6,25 +6,25 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CellTest {
+class CelluleTest {
 
     @Test
     void values() {
-        Cell[] values = Cell.values();
+        Cellule[] values = Cellule.values();
         assertEquals(6, values.length);
         assertArrayEquals(
-                new Cell[]{Cell.WALL, Cell.PATH, Cell.START, Cell.END, Cell.OBSTACLE, Cell.ITEM},
+                new Cellule[]{Cellule.WALL, Cellule.PATH, Cellule.START, Cellule.END, Cellule.OBSTACLE, Cellule.ITEM},
                 values
         );
     }
 
     @Test
     void valueOf() {
-        assertEquals(Cell.WALL, Cell.valueOf("WALL"));
-        assertEquals(Cell.PATH, Cell.valueOf("PATH"));
-        assertEquals(Cell.START, Cell.valueOf("START"));
-        assertEquals(Cell.END, Cell.valueOf("END"));
-        assertEquals(Cell.OBSTACLE, Cell.valueOf("OBSTACLE"));
-        assertEquals(Cell.ITEM, Cell.valueOf("ITEM"));
+        assertEquals(Cellule.WALL, Cellule.valueOf("WALL"));
+        assertEquals(Cellule.PATH, Cellule.valueOf("PATH"));
+        assertEquals(Cellule.START, Cellule.valueOf("START"));
+        assertEquals(Cellule.END, Cellule.valueOf("END"));
+        assertEquals(Cellule.OBSTACLE, Cellule.valueOf("OBSTACLE"));
+        assertEquals(Cellule.ITEM, Cellule.valueOf("ITEM"));
     }
 }
