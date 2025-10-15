@@ -3,6 +3,9 @@ package fr.univlille.iut.sae.labyrinthe.model;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
+import java.util.Stack;
+
+import javax.swing.text.Position;
 
 import javafx.scene.control.Cell;
 
@@ -68,33 +71,35 @@ public class MazeGenerator {
             // plus élevée
             int nbChemin = grid[h - 1][w - 1].getId();
             // Boucle principale de la création du lab
-            
-            while(nbChemin > 1) {
-            mur = listWall.get(compt);
-            x = walls.get(mur).getX();
-            y = walls.get(mur).getY();
-            
-            if(grid[y][x + 1].getType() == Cell.PATH.getType() && grid[y][x - 1].getType() == Cell.PATH.getType()) {
-                if (grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
-                    grid[y][x] = Cell.PATH;
-                    grid[y][x].setId(grid[y][x + 1].getId());
-                    fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId());
-                    nbChemin = nbChemin - 1;
+
+            while (nbChemin > 1) {
+                mur = listWall.get(compt);
+                x = walls.get(mur).getX();
+                y = walls.get(mur).getY();
+
+                if (grid[y][x + 1].getType().equals(Cell.PATH.getType())
+                        && grid[y][x - 1].getType() == Cell.PATH.getType()) {
+                    if (grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
+                        grid[y][x] = Cell.PATH;
+                        grid[y][x].setId(grid[y][x + 1].getId());
+                        fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId(), new Position(x, y));
+                        nbChemin = nbChemin - 1;
+                    }
+                    listWall.remove(mur);
+                } else if (grid[y - 1][x].getType().equals(Cell.PATH.getType())
+                        && grid[y - 1][x].getType() == Cell.PATH.getType()) {
+                    if (grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
+                        grid[y][x] = Cell.PATH;
+                        grid[y][x].setId(grid[y + 1][x].getId());
+                        fusionChemin(grid, grid[y - 1][x].getId(), grid[y + 1][x].getId(), new Position(x, y));
+                        nbChemin = nbChemin - 1;
+                    }
+                    listWall.remove(mur);
+                } else {
+                    listWall.remove(mur);
                 }
-                listWall.remove(mur);
-            } else if (grid[y - 1][x].getType() == Cell.PATH.getType() && grid[y - 1][x].getType() == Cell.PATH.getType()){
-                if (grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
-                    grid[y][x] = Cell.PATH;
-                    grid[y][x].setId(grid[y + 1][x].getId());
-                    fusionChemin(grid, grid[y - 1][x].getId(), grid[y + 1][x].getId());
-                    nbChemin = nbChemin - 1;
-                }
-                listWall.remove(mur);
-            } else {
-                listWall.remove(mur);
-            }
-            
-            compt ++;
+
+                compt++;
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -102,7 +107,6 @@ public class MazeGenerator {
 
         return grid;
     }
-
 
     public static Cell[][] addWallsPathMerging(int width, int height) {
         Cell[][] grid = new Cell[height][width];
@@ -133,11 +137,10 @@ public class MazeGenerator {
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
                 if (grid[i][j] == Cell.WALL
-                    && i != 0
-                    && i != grid.length - 1 
-                    && j != 0
-                    && j != grid[0].length - 1
-                    ) {
+                        && i != 0
+                        && i != grid.length - 1
+                        && j != 0
+                        && j != grid[0].length - 1) {
                     listWall.add(grid[i][j]);
                     map.put(grid[i][j], new Position(j, i));
                 }
@@ -163,13 +166,36 @@ public class MazeGenerator {
         return listShuffle;
     }
 
-    private static void fusionChemin(Cell[][] grid, int oldVal, int newVal) {
-        for (int i = 0; i < grid.length; i++) {
-            for (int j = 0; j < grid[i].length; j++) {
-                if(grid[i][j].getType() == Cell.PATH.getType() && grid[i][j].getId == oldVal) {
-                    grid[i][j].setId(newVal);
+    private static void fusionChemin(Cell[][] grid, int oldVal, int newVal, Position pos) {
+        Stack<Position> pile = new Stack<Position>();
+        ArrayList<Position> neighborhood = new  ArrayList<Position>();
+        pile.push(pos);
+        while (!pile.isEmpty()) {
+            p = pile.peek();
+            boolean newNeighbor = false;
+
+            neighborhood.clear();
+            neighborhood.add(new Position(p.getX() - 1, p.getY()));
+            neighborhood.add(new Position(p.getX() + 1, p.getY()));
+            neighborhood.add(new Position(p.getX(), p.getY() - 1));
+            neighborhood.add(new Position(p.getX(), p.getY() + 1));
+
+            for (Position neighbor : neighborhood) {
+                int x = neighbor.getX();
+                int y = neighbor.getY();
+
+                if(x >= 0 && x < grid[0].length &&
+                    y >= 0 && y < grid.length &&
+                    grid[y][x].getId() == oldVal) {
+                        grid[y][x].setId(newVal);
+                        pile.push(neighbor);
+                        newNeighbor = true;
                 }
             }
+
+            if(!newNeighbor) {
+                    pile.pop();
+                }
         }
     }
 

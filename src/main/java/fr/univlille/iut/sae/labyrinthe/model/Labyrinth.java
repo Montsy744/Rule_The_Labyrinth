@@ -118,7 +118,7 @@ public class Labyrinth {
             }
 
             if (!nouveauVoisin) {
-                pile.pop();
+                pile.pop(); //
             }
         }
         return false;
