@@ -12,7 +12,7 @@ public class LancementConnectController {
 
     @FXML
     private void goBack(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Lancement.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("view/Lancement.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root);
 

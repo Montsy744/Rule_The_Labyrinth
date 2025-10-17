@@ -22,7 +22,8 @@ public class LancementController {
 
     @FXML
     public void goModeLibre(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/pageJeuLabyrinthe.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/pageJeuLabyrinthe.fxml"));
+
         Parent root = loader.load();
         Scene scene = new Scene(root);
 
@@ -34,7 +35,7 @@ public class LancementController {
 
     @FXML
     public void goModeProgression(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/LancementConect.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/LancementConect.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root);
 
@@ -46,7 +47,7 @@ public class LancementController {
 
     @FXML
     private void goChargerProfil(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/LancementConect.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/LancementConect.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root);
 
