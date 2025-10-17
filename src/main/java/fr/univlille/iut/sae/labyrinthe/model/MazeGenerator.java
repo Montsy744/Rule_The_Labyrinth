@@ -1,9 +1,6 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Random;
-import java.util.Stack;
+import java.util.*;
 
 public class MazeGenerator {
 
@@ -14,7 +11,7 @@ public class MazeGenerator {
         Cellule[][] grid = new Cellule[height][width];
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = Cellule.PATH;
+                grid[i][j] = new Cellule(Cellule.PATH_TYPE);
             }
         }
 
@@ -33,7 +30,7 @@ public class MazeGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (rdm.nextInt(100) < percentWall) {
-                    grid[i][j] = Cellule.WALL;
+                    grid[i][j] = new Cellule(Cellule.WALL_TYPE);
                 }
             }
         }
@@ -44,39 +41,43 @@ public class MazeGenerator {
     // PATH MERGING
     // Code de labyrinthe par fusion de chemins
 
-    public static Cellule[][] generateByPathMerging(int width, int height) {
-        int h = height * 2 + 1;
-        int w = width * 2 + 1;
+    public static Cellule[][] generateByPathMerging(int w, int h, Player p) {
+
         Cellule[][] grid = new Cellule[h][w];
 
         int compt = 0;
         int x, y;
-        Cellule mur;
+        Position mur;
 
         try {
-            grid = initiateLabyrinth(w, h);
+            Cellule[][] tempGrid = initiateLabyrinth(w, h);
             // Créer des murs autour du labyrinthe
-            grid = addWallsPathMerging(w, h);
+            grid = addWallsPathMerging(tempGrid,w, h);
             // Récupérer tout les mur et les mélanger aléatoirement
             ArrayList<Object> temp = getAllWalls(grid);
-            ArrayList<Cellule> listWall = (ArrayList<Cellule>) temp.get(0);
+            ArrayList<Position> listWall = (ArrayList<Position>) temp.get(0);
             listWall = shuffleWalls(listWall);
 
-            HashMap<Cellule, Position> walls = (HashMap<Cellule, Position>) temp.get(1);
+            HashMap<Position, Cellule> walls = (HashMap<Position, Cellule>) temp.get(1);
             // Récupérer le nombre de chemin qui sont dans la labyrinthe grace a l'id le
             // plus élevée
             int nbChemin = countUniquePathIds(grid);
             // Boucle principale de la création du lab
 
-            while (nbChemin > 1) {
-                mur = listWall.get(compt);
-                x = walls.get(mur).getX();
-                y = walls.get(mur).getY();
+            System.out.println(nbChemin);
+            System.out.println(listWall);
+            System.out.println(listWall.size());
+            System.out.println(walls);
 
-                if (grid[y][x + 1].getType().equals(Cellule.PATH.getType())
-                        && grid[y][x - 1].getType() == Cellule.PATH.getType()) {
+            while (Labyrinth.estPossible(grid, p)) {
+                mur = listWall.get(compt);
+                x = mur.getX();
+                y = mur.getY();
+
+                if (grid[y][x + 1].getType().equals(Cellule.PATH_TYPE)
+                        && grid[y][x - 1].getType().equals(Cellule.PATH_TYPE)) {
                     if (grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
-                        grid[y][x] = Cellule.PATH;
+                        grid[y][x] = new Cellule(Cellule.PATH_TYPE);
                         grid[y][x].setId(grid[y][x + 1].getId());
                         fusionChemin(grid,
                                 grid[y][x - 1].getId(),
@@ -85,10 +86,10 @@ public class MazeGenerator {
                         nbChemin = nbChemin - 1;
                     }
                     listWall.remove(mur);
-                } else if (grid[y - 1][x].getType().equals(Cellule.PATH.getType())
-                        && grid[y - 1][x].getType() == Cellule.PATH.getType()) {
+                } else if (grid[y - 1][x].getType().equals(Cellule.PATH_TYPE)
+                        && grid[y + 1][x].getType().equals(Cellule.PATH_TYPE)) {
                     if (grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
-                        grid[y][x] = Cellule.PATH;
+                        grid[y][x] = new Cellule(Cellule.PATH_TYPE);
                         grid[y][x].setId(grid[y + 1][x].getId());
                         fusionChemin(grid,
                                 grid[y - 1][x].getId(),
@@ -111,52 +112,48 @@ public class MazeGenerator {
         return grid;
     }
 
-    public static Cellule[][] addWallsPathMerging(int width, int height) {
-        Cellule[][] grid = new Cellule[height][width];
-        int id = 1;
+    public static Cellule[][] addWallsPathMerging(Cellule[][] grid, int width, int height) {
+        int idx = 1;
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (i % 2 != 0) {
-                    grid[i][j] = Cellule.WALL;
+                    grid[i][j] = new Cellule(Cellule.WALL_TYPE);
                 } else if (j % 2 != 0) {
-                    grid[i][j] = Cellule.WALL;
+                    grid[i][j] = new Cellule(Cellule.WALL_TYPE);
                 } else {
-                    grid[i][j] = Cellule.PATH;
-                    grid[i][j].setId(id);
-                    id++;
+                    grid[i][j].setId(idx);
+                    idx++;
                 }
-
             }
         }
         return grid;
     }
 
     public static ArrayList<Object> getAllWalls(Cellule[][] grid) {
-        ArrayList<Object> temp = new ArrayList<Object>();
+        ArrayList<Object> temp = new ArrayList<>();
 
-        HashMap<Cellule, Position> map = new HashMap<Cellule, Position>();
-        ArrayList<Cellule> listWall = new ArrayList<Cellule>();
+        HashMap<Position, Cellule> map = new HashMap<>();
+        ArrayList<Position> listWallPositions = new ArrayList<>();
 
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j] == Cellule.WALL
-                        && i != 0
-                        && i != grid.length - 1
-                        && j != 0
-                        && j != grid[0].length - 1) {
-                    listWall.add(grid[i][j]);
-                    map.put(grid[i][j], new Position(j, i));
+                if (grid[i][j].getType().equals(Cellule.WALL_TYPE)
+                        && i != 0 && i != grid.length - 1
+                        && j != 0 && j != grid[0].length - 1) {
+                    Position pos = new Position(j, i);
+                    listWallPositions.add(pos);
+                    map.put(pos, grid[i][j]);
                 }
             }
         }
-        temp.add(listWall);
+        temp.add(listWallPositions);
         temp.add(map);
 
         return temp;
     }
 
-    public static ArrayList<Cellule> shuffleWalls(ArrayList<Cellule> listWall) {
-        ArrayList<Cellule> listShuffle = new ArrayList<Cellule>();
+    public static ArrayList<Position> shuffleWalls(ArrayList<Position> listWall) {
+        ArrayList<Position> listShuffle = new ArrayList<Position>();
         Random r = new Random();
         int l = listWall.size();
         int id;
@@ -173,7 +170,7 @@ public class MazeGenerator {
         HashSet<Integer> ids = new HashSet<>();
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j].getType().equals(Cellule.PATH.getType())) {
+                if (grid[i][j].getType().equals(Cellule.PATH_TYPE)) {
                     ids.add(grid[i][j].getId());
                 }
             }
