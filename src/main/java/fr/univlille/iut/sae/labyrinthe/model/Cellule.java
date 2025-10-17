@@ -1,21 +1,33 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-public enum Cellule {
+public class Cellule {
 
-    // ici on a tous les id a 0 car on ne s'en sert pas pour tous les algos
-    WALL("wall", 0),
-    PATH("path", 0),
-    START("start", 0),
-    END("end", 0),
-    OBSTACLE("obstacle", 0),
-    ITEM("item", 0);
+    // Constantes pour les types
+    public static final String WALL_TYPE = "wall";
+    public static final String PATH_TYPE = "path";
+    public static final String START_TYPE = "start";
+    public static final String END_TYPE = "end";
+    public static final String OBSTACLE_TYPE = "obstacle";
+    public static final String ITEM_TYPE = "item";
+
+    // Instances statiques
+    public static final Cellule WALL = new Cellule(WALL_TYPE, 0);
+    public static final Cellule PATH = new Cellule(PATH_TYPE, 0);
+    public static final Cellule START = new Cellule(START_TYPE, 0);
+    public static final Cellule END = new Cellule(END_TYPE, 0);
+    public static final Cellule OBSTACLE = new Cellule(OBSTACLE_TYPE, 0);
+    public static final Cellule ITEM = new Cellule(ITEM_TYPE, 0);
 
     private String type;
     private int id;
 
-    Cellule(String type,int id) {
+    public Cellule(String type, int id) {
         this.type = type;
         this.id = id;
+    }
+
+    public Cellule(String type) {
+        this(type, 0);
     }
 
     public String getType() {
@@ -23,8 +35,9 @@ public enum Cellule {
     }
 
     public int getId() {
-        return this.id;
+        return id;
     }
+
     public void setId(int id) {
         this.id = id;
     }
