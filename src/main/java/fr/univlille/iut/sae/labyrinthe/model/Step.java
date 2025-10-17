@@ -1,8 +1,8 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 public enum Step {
-    STEP1_EASY(1, 1, 20, 20, 20),
-    STEP1_MEDIUM(1, 2, 40, 20, 20),
-    STEP1_HARD(1, 3, 60, 20, 20),
+    STEP1_EASY(1, 1, 20, 10, 10),
+    STEP1_MEDIUM(1, 2, 40, 25, 15),
+    STEP1_HARD(1, 3, 60, 30, 15),
     STEP2_EASY(2, 1, 20, 40, 40),
     STEP2_MEDIUM(2, 2, 40, 40, 40),
     STEP2_HARD(2, 3, 60, 40, 40);

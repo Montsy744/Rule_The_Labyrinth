@@ -20,7 +20,6 @@
             this.player = player;
             this.generationType = type;
             this.grid = new Cellule[height][width];
-            this.endPosition = new Position(width - 1, height - 1);
             // Possibilité de rendre la position de la fin random
             int nb_essai = 0;
             // Choisir la méthode de génération
@@ -28,10 +27,12 @@
                 // méthode initiale en random
                 case RANDOM:
                     do {
-                        this.width = width;
-                        this.height = height;
+                        this.width = width + 1 ; // +2 pour les murs
+                        this.height = height + 1;
                         this.grid = MazeGenerator.addWallsAlea(this.width, this.height, this.percentWall);
+                        this.player.seDeplacer(1,1);
                         this.grid[player.getY()][player.getX()] = Cellule.PATH;
+                        this.endPosition = new Position(this.width - 2,this.height -2);
                         this.grid[endPosition.getY()][endPosition.getX()] = Cellule.END;
                         this.possible = estPossible(this);
                         nb_essai++;
@@ -42,7 +43,10 @@
                 case PATH_MERGING:
                     this.width = width * 2 + 1;
                     this.height = height * 2 + 1;
-                    this.grid = MazeGenerator.generateByPathMerging(this.width, this.height, this.player);
+                    this.player.seDeplacer(1,1);
+                    this.endPosition = new Position(this.width - 2,this.height -2);
+                    this.grid = MazeGenerator.generateByPathMerging(this.width, this.height);
+                    this.grid[this.endPosition.getY()][this.endPosition.getX()] = new Cellule(Cellule.END_TYPE);
                     break;
 
                 // aucune génération.
@@ -81,7 +85,7 @@
                     if (this.player.getX() == j && this.player.getY() == i)
                         display = display + "🚶 ";
                     else if (this.grid[i][j].getType().equals(Cellule.PATH_TYPE))
-                        display = display + "□  ";
+                        display = display + "   ";
                     else if (this.grid[i][j].getType().equals(Cellule.WALL_TYPE))
                         display = display + "■  ";
                     else if (this.grid[i][j].getType().equals(Cellule.END_TYPE))
@@ -144,7 +148,7 @@
         // pour les tests d'affichage
         public static void main(String[] args) {
 
-            /*System.out.println("===========================Génération aléatoire===========================");
+            System.out.println("===========================Génération aléatoire===========================");
             Player p = new Player("Bob");
             Labyrinth lab = new Labyrinth(Step.STEP1_EASY, p);
             System.out.println(lab);
@@ -153,7 +157,7 @@
 
             lab = new Labyrinth(Step.STEP1_HARD, p);
             System.out.println(lab);
-            */
+
             System.out.println("===========================Génération par fusion de chemins===========================");
             Player p2 = new Player("Hugo");
             System.out.println(p2.getUsername());
