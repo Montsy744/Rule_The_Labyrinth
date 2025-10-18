@@ -12,7 +12,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         try {
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(Main.class.getResource("view/Lancement.fxml"));
+            loader.setLocation(Main.class.getResource("view/Start.fxml"));
             BorderPane root = loader.load();
 
             // Afficher

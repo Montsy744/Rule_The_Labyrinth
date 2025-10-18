@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
-public class LancementController {
+public class StartController {
 
     @FXML
     private Button btnModeLibre;
@@ -22,7 +22,7 @@ public class LancementController {
 
     @FXML
     public void goModeLibre(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/pageJeuLabyrinthe.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/Maze.fxml"));
 
         Parent root = loader.load();
         Scene scene = new Scene(root);
@@ -35,7 +35,7 @@ public class LancementController {
 
     @FXML
     public void goModeProgression(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/LancementConect.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/NewProgressive.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root);
 
@@ -47,7 +47,7 @@ public class LancementController {
 
     @FXML
     private void goChargerProfil(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/LancementConect.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/Login.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root);
 
