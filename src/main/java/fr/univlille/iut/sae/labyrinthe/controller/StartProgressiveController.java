@@ -35,6 +35,11 @@ public class StartProgressiveController {
 
     @FXML
     private void goMaze(ActionEvent event) throws Exception {
-
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/MazeProgressive.fxml"));
+        Parent root = loader.load();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Mode Progressif");
+        stage.show();
     }
 }

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeController"
+            prefWidth="800.0" prefHeight="600.0">
+
+    <center>
+        <StackPane fx:id="gameArea" BorderPane.alignment="CENTER"
+                   prefWidth="800.0" prefHeight="420.0">
+        </StackPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <children>
+
+                <Separator />
+
+                <Label fx:id="statusLabel"
+                       text="Label à modifier, taille, fini ou non, cases explorées"
+                       maxWidth="Infinity"
+                       alignment="CENTER" />
+
+                <Separator />
+
+                <HBox spacing="20.0" alignment="CENTER">
+                    <children>
+                        <Button text="Retour au menu" onAction="#goHome" />
+
+                        <Button text="Changer taille" onAction="#changeNiveau" />
+
+                        <Button text="Générer" onAction="#changeDiff" />
+                    </children>
+                    <padding>
+                        <Insets top="4.0" bottom="4.0" left="12.0" right="12.0"/>
+                    </padding>
+                </HBox>
+
+                <VBox spacing="8.0" alignment="CENTER">
+                    <children>
+                        <HBox spacing="10.0" alignment="CENTER">
+                            <children>
+                                <Label text="x :" />
+                                <TextField fx:id="tfX" promptText="ex : 20" prefWidth="80.0"/>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER">
+                            <children>
+                                <Label text="y :" />
+                                <TextField fx:id="tfY" promptText="ex : 20" prefWidth="80.0"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+            </children>
+
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="16.0" left="10.0"/>
+            </padding>
+        </VBox>
+    </bottom>
+
+</BorderPane>

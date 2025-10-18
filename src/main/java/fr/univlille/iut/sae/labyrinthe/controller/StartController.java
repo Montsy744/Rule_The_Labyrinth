@@ -22,7 +22,7 @@ public class StartController {
 
     @FXML
     public void goModeLibre(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/Maze.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/view/MazeFree.fxml"));
 
         Parent root = loader.load();
         Scene scene = new Scene(root);
