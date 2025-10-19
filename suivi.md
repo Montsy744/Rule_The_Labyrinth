@@ -75,7 +75,8 @@ Durant cette quatrième semaine, nous nous somme répartit le travail entre le m
   - Fix des probleme lier au model (nom de class invalide, mauvais import, mauvais typage ou mauvaise visibilité)
 
 - **Valentino Paganin :**
-  - développement de la partie controller en JavaFX et FXML
+  - Séparation distincte entre les Controller & les View
+  - Ajout de petits "todo" dans certains controllers
 
 - **Martin Morenvillé :**
   - Création de class de test 
