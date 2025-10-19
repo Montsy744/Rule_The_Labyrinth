@@ -1,30 +1,15 @@
 package fr.univlille.iut.sae.labyrinthe;
 
+import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-    
     @Override
     public void start(Stage primaryStage) {
-        try {
-            FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(Main.class.getResource("view/Start.fxml"));
-            BorderPane root = loader.load();
-
-            // Afficher
-            Scene scene = new Scene(root, 800, 600);
-            primaryStage.setScene(scene);
-            primaryStage.setTitle("Labyrinthe");
-            primaryStage.show();
-        } catch (java.io.IOException e) {
-            e.printStackTrace();
-        }
+        new StartView().show(primaryStage);
     }
-    
+
     public static void main(String[] args) {
         launch(args);
     }

@@ -5,7 +5,7 @@
     import java.util.Stack;
 
 
-    public class Labyrinth {
+    public class Maze {
         private int percentWall;
         private int width;
         private int height;
@@ -15,7 +15,7 @@
         private Player player;
         private GenerationType generationType; // pour pouvoir choisir l'algo de création de lab que l'on veut
 
-        public Labyrinth(int percentWall, int width, int height, Player player, GenerationType type) {
+        public Maze(int percentWall, int width, int height, Player player, GenerationType type) {
             this.percentWall = percentWall;
             this.player = player;
             this.generationType = type;
@@ -56,20 +56,20 @@
         }
 
         // Constructeur par défaut avec génération aléatoire
-        public Labyrinth(int percentWall, int width, int height, Player player) {
+        public Maze(int percentWall, int width, int height, Player player) {
             this(percentWall, width, height, player, GenerationType.RANDOM);
         }
 
-        public Labyrinth(Cellule[][] grid, Player p) {
+        public Maze(Cellule[][] grid, Player p) {
             this(0,grid[0].length, grid.length, p, GenerationType.NOGENERATION);
         }
 
 
-        public Labyrinth(Step step, Player player, GenerationType type) {
+        public Maze(Step step, Player player, GenerationType type) {
             this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, type);
         }
 
-        public Labyrinth(Step step, Player player) {
+        public Maze(Step step, Player player) {
             this(step.getPercentWall(), step.getWidth(), step.getHeight(), player, GenerationType.RANDOM);
         }
 
@@ -100,11 +100,11 @@
         }
 
         public static boolean estPossible(Cellule[][] grid, Player p){
-            Labyrinth l = new Labyrinth(grid, p);
+            Maze l = new Maze(grid, p);
             return estPossible(l);
         }
 
-        public static boolean estPossible(Labyrinth lab) {
+        public static boolean estPossible(Maze lab) {
             Stack<Position> pile = new Stack<>();
             Position p = new Position(lab.player.getX(), lab.player.getY());
             ArrayList<Position> dejavu = new ArrayList<>();
@@ -150,22 +150,22 @@
 
             System.out.println("===========================Génération aléatoire===========================");
             Player p = new Player("Bob");
-            Labyrinth lab = new Labyrinth(Step.STEP1_EASY, p);
+            Maze lab = new Maze(Step.STEP1_EASY, p);
             System.out.println(lab);
-            lab = new Labyrinth(Step.STEP1_MEDIUM, p);
+            lab = new Maze(Step.STEP1_MEDIUM, p);
             System.out.println(lab);
 
-            lab = new Labyrinth(Step.STEP1_HARD, p);
+            lab = new Maze(Step.STEP1_HARD, p);
             System.out.println(lab);
 
             System.out.println("===========================Génération par fusion de chemins===========================");
             Player p2 = new Player("Hugo");
             System.out.println(p2.getUsername());
-            Labyrinth lab2 = new Labyrinth(Step.STEP1_EASY, p2, GenerationType.PATH_MERGING);
+            Maze lab2 = new Maze(Step.STEP1_EASY, p2, GenerationType.PATH_MERGING);
             System.out.println(lab2);
-            lab2 = new Labyrinth(Step.STEP1_MEDIUM, p2, GenerationType.PATH_MERGING);
+            lab2 = new Maze(Step.STEP1_MEDIUM, p2, GenerationType.PATH_MERGING);
             System.out.println(lab2);
-            lab2 = new Labyrinth(Step.STEP1_HARD, p2, GenerationType.PATH_MERGING);
+            lab2 = new Maze(Step.STEP1_HARD, p2, GenerationType.PATH_MERGING);
             System.out.println(lab2);
         }
     }

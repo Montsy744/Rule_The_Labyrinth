@@ -1,8 +1,9 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
-public class Player {
+public class Player implements Serializable{
     private String username;
     private Position pos;
     private Progress prog;

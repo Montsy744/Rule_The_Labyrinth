@@ -1,6 +1,8 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-public class Progress {
+import java.io.Serializable;
+
+public class Progress implements Serializable{
     private Step step;
     private int stepNum;
     private int stepDiff;

@@ -7,7 +7,7 @@ public class MazeGenerator {
     // RANDOM
     // Code de labyrinthe random
 
-    private static Cellule[][] initiateLabyrinth(int width, int height) {
+    private static Cellule[][] initiateMaze(int width, int height) {
         Cellule[][] grid = new Cellule[height][width];
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
@@ -22,7 +22,7 @@ public class MazeGenerator {
 
         Cellule[][] grid = new Cellule[height][width];
         try {
-            grid = initiateLabyrinth(width, height);
+            grid = initiateMaze(width, height);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -65,7 +65,7 @@ public class MazeGenerator {
         Position mur;
 
         try {
-            Cellule[][] tempGrid = initiateLabyrinth(w, h);
+            Cellule[][] tempGrid = initiateMaze(w, h);
             // Créer des murs autour du labyrinthe
             grid = addWallsPathMerging(tempGrid,w, h);
             // Récupérer tout les mur et les mélanger aléatoirement
