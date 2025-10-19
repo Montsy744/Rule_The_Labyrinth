@@ -6,7 +6,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeController"
+            fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController"
             prefWidth="800.0" prefHeight="600.0">
 
     <fx:define>

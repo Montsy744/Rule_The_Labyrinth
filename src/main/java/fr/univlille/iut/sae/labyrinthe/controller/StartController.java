@@ -1,36 +1,35 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.view.LoginView;
+import fr.univlille.iut.sae.labyrinthe.view.MazeFreeView;
+import fr.univlille.iut.sae.labyrinthe.view.NewProgressiveView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class StartController {
 
     @FXML
     public void goModeLibre(ActionEvent event) throws Exception {
-        loadScene(event, "/fr/univlille/iut/sae/labyrinthe/view/MazeFree.fxml", "RTL - Mode Libre");
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        MazeFreeView MazeFree = new MazeFreeView();
+        MazeFree.show(stage);
     }
 
     @FXML
     public void goModeProgression(ActionEvent event) throws Exception {
-        loadScene(event, "/fr/univlille/iut/sae/labyrinthe/view/NewProgressive.fxml", "RTL - Mode Progression");
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        NewProgressiveView progressiveView = new NewProgressiveView();
+        progressiveView.show(stage);
     }
+
+
 
     @FXML
     public void goChargerProfil(ActionEvent event) throws Exception {
-        loadScene(event, "/fr/univlille/iut/sae/labyrinthe/view/Login.fxml", "RTL - Charger Profil");
-    }
-
-    private void loadScene(ActionEvent event, String fxmlPath, String title) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-        Parent root = loader.load();
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.setTitle(title);
-        stage.show();
+        LoginView loginView = new LoginView();
+        loginView.show(stage);
     }
 }
