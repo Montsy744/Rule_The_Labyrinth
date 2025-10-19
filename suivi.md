@@ -62,3 +62,25 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
   - ❌ Absent cete semaine
 
 ***
+
+# Semaine 4
+ 
+Durant cette quatrième semaine, nous nous somme répartit le travail entre le model la vue le controler et les tests.
+
+
+##  Contributions de l’équipe
+
+- **Hugo Straseele :**
+  - Création du code de l'algorithme de fusion de chemin pour créer des labyrinthes
+  - Fix des probleme lier au model (nom de class invalide, mauvais import, mauvais typage ou mauvaise visibilité)
+
+- **Valentino Paganin :**
+  - développement de la partie controller en JavaFX et FXML
+
+- **Martin Morenvillé :**
+  - Création de class de test 
+
+- **Sewan Hamida :**
+  - développement de la vue en JavaFX et FXML
+
+***
