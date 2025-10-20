@@ -19,7 +19,6 @@
             this.player = player;
             this.generationType = type;
             this.grid = new Cellule[height][width];
-            // Possibilité de rendre la position de la fin random
             int nb_essai = 0;
             // Choisir la méthode de génération
             switch (generationType) {
@@ -59,6 +58,12 @@
             this(percentWall, width, height, player, GenerationType.RANDOM);
         }
 
+        public Maze(int percentWall, int width, int height, GenerationType type) {
+            this(percentWall, width, height, new Player("Player"), type);
+        }
+
+
+        //pour les tests
         public Maze(Cellule[][] grid, Player p) {
             this(0,grid[0].length, grid.length, p, GenerationType.NOGENERATION);
         }
@@ -76,6 +81,19 @@
             return player;
         }
 
+        public int getWidth() {
+            return width;
+        }
+
+        public int getHeight() {
+            return height;
+        }
+
+        public Cellule[][] getGrid() {
+            return grid;
+        }
+
+        //Utile notament pour tester les labyrinthes
         public String toString() {
             String display = "";
 
@@ -98,10 +116,6 @@
             return display;
         }
 
-        public static boolean estPossible(Cellule[][] grid, Player p){
-            Maze l = new Maze(grid, p);
-            return estPossible(l);
-        }
 
         public static boolean estPossible(Maze lab) {
             Stack<Position> pile = new Stack<>();
@@ -147,7 +161,7 @@
         // Méthode main pour tester la classe
         public static void main(String[] args) {
 
-           System.out.println("===========================Génération aléatoire===========================");
+            System.out.println("===========================Génération aléatoire===========================");
             Player p = new Player("Bob");
             Maze lab = new Maze(Step.STEP1_EASY, p);
             System.out.println(lab);
