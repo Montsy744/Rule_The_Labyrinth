@@ -4,7 +4,7 @@ import javafx.stage.Stage;
 
 public class MazeProgressiveView {
     
-     public void show(Stage stage) {
+    public void show(Stage stage) {
         ViewLoader.show(
             stage,
             "/fr/univlille/iut/sae/labyrinthe/view/MazeProgressive.fxml",
