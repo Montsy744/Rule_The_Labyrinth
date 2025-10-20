@@ -9,22 +9,22 @@ import static org.junit.jupiter.api.Assertions.*;
 class CelluleTest {
 
     @Test
-    void values() {
-        Cellule[] values = Cellule.values();
-        assertEquals(6, values.length);
-        assertArrayEquals(
-                new Cellule[]{Cellule.WALL, Cellule.PATH, Cellule.START, Cellule.END, Cellule.OBSTACLE, Cellule.ITEM},
-                values
-        );
+    void iD() {
+        Cellule cel = new Cellule(Cellule.END_TYPE, 5);
+        assertEquals("end", cel.getType());
+        assertEquals(5, cel.getId());
+        cel.setId(8);
+        assertEquals(8, cel.getId());
+
     }
 
     @Test
-    void valueOf() {
-        assertEquals(Cellule.WALL, Cellule.valueOf("WALL"));
-        assertEquals(Cellule.PATH, Cellule.valueOf("PATH"));
-        assertEquals(Cellule.START, Cellule.valueOf("START"));
-        assertEquals(Cellule.END, Cellule.valueOf("END"));
-        assertEquals(Cellule.OBSTACLE, Cellule.valueOf("OBSTACLE"));
-        assertEquals(Cellule.ITEM, Cellule.valueOf("ITEM"));
+    void geType() {
+        assertEquals("wall", Cellule.WALL.getType());
+        assertEquals("path", Cellule.PATH.getType());
+        assertEquals("start", Cellule.START.getType());
+        assertEquals("end", Cellule.END.getType());
+        assertEquals("obstacle", Cellule.OBSTACLE.getType());
+        assertEquals("item", Cellule.ITEM.getType());
     }
 }
