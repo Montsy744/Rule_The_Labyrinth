@@ -144,10 +144,10 @@
             return false;
         }
 
-        // pour les tests d'affichage
+        // Méthode main pour tester la classe
         public static void main(String[] args) {
 
-            System.out.println("===========================Génération aléatoire===========================");
+           System.out.println("===========================Génération aléatoire===========================");
             Player p = new Player("Bob");
             Maze lab = new Maze(Step.STEP1_EASY, p);
             System.out.println(lab);
