@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController"
-            prefWidth="800.0" prefHeight="600.0">
+<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController">
 
     <fx:define>
-        <ToggleGroup fx:id="tgS1"/>
-        <ToggleGroup fx:id="tgS2"/>
-        <ToggleGroup fx:id="tgS3"/>
+        <ToggleGroup fx:id="tgS1" />
+        <ToggleGroup fx:id="tgS2" />
+        <ToggleGroup fx:id="tgS3" />
     </fx:define>
 
     <center>
-        <StackPane fx:id="gameArea" BorderPane.alignment="CENTER"
-                   prefWidth="800.0" prefHeight="420.0"/>
+        <StackPane fx:id="gameArea" prefHeight="420.0" prefWidth="800.0" BorderPane.alignment="CENTER" />
     </center>
 
     <bottom>
@@ -26,66 +30,72 @@
 
                 <Separator />
 
-                <Label fx:id="statusLabel"
-                       text="Label"
-                       maxWidth="Infinity"
-                       alignment="CENTER" />
+                <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity" text="Label" />
 
                 <Separator />
 
-                <HBox spacing="16.0" alignment="CENTER_LEFT">
+                <HBox alignment="CENTER_LEFT" spacing="16.0">
                     <children>
-                        <Button text="Retour au menu" onAction="#goHome"/>
+                        <Button onAction="#goHome" text="Retour au menu" />
 
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <HBox spacing="20.0" alignment="CENTER">
+                        <Region HBox.hgrow="ALWAYS" />
+                        <HBox alignment="CENTER" spacing="20.0">
                             <children>
-                                <Button text="Changer de niveau" onAction="#goChangerNiveau"/>
-                                <VBox spacing="10.0" alignment="CENTER_RIGHT">
+                                <Button onAction="#changeNiveau" text="Changer de niveau" />
+                                <VBox alignment="CENTER_RIGHT" spacing="10.0">
                                     <children>
 
-                                        <HBox spacing="20.0" alignment="CENTER_RIGHT">
+                                        <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
-                                                <Label text="Easy"/>
-                                                <Label text="Medium"/>
-                                                <Label text="Hard"/>
+                                                <Label text="Easy" />
+                                                <Label text="Medium" />
+                                                <Label text="Hard" />
                                             </children>
                                         </HBox>
 
-                                        <HBox spacing="20.0" alignment="CENTER_RIGHT">
+                                        <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
                                                 <Label text="Step 1" />
                                                 <HBox spacing="40.0">
                                                     <children>
-                                                        <RadioButton fx:id="rbS1Easy"   toggleGroup="$tgS1"/>
-                                                        <RadioButton fx:id="rbS1Medium" toggleGroup="$tgS1"/>
-                                                        <RadioButton fx:id="rbS1Hard"   toggleGroup="$tgS1"/>
+                                                        <RadioButton fx:id="rbS1Easy">
+                                             <toggleGroup>
+                                                <ToggleGroup fx:id="tgS1" />
+                                             </toggleGroup></RadioButton>
+                                                        <RadioButton fx:id="rbS1Medium" toggleGroup="$tgS1" />
+                                                        <RadioButton fx:id="rbS1Hard" toggleGroup="$tgS1" />
                                                     </children>
                                                 </HBox>
                                             </children>
                                         </HBox>
 
-                                        <HBox spacing="20.0" alignment="CENTER_RIGHT">
+                                        <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
                                                 <Label text="Step 2" />
                                                 <HBox spacing="40.0">
                                                     <children>
-                                                        <RadioButton fx:id="rbS2Easy" toggleGroup="$tgS2"/>
-                                                        <RadioButton fx:id="rbS2Medium" toggleGroup="$tgS2"/>
-                                                        <RadioButton fx:id="rbS2Hard" toggleGroup="$tgS2"/>
+                                                        <RadioButton fx:id="rbS2Easy">
+                                             <toggleGroup>
+                                                <ToggleGroup fx:id="tgS2" />
+                                             </toggleGroup></RadioButton>
+                                                        <RadioButton fx:id="rbS2Medium" toggleGroup="$tgS2" />
+                                                        <RadioButton fx:id="rbS2Hard" toggleGroup="$tgS2" />
                                                     </children>
                                                 </HBox>
                                             </children>
                                         </HBox>
 
-                                        <HBox spacing="20.0" alignment="CENTER_RIGHT">
+                                        <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
                                                 <Label text="Step 3" />
                                                 <HBox spacing="40.0">
                                                     <children>
-                                                        <RadioButton fx:id="rbS3Easy" toggleGroup="$tgS3"/>
-                                                        <RadioButton fx:id="rbS3Medium" toggleGroup="$tgS3"/>
-                                                        <RadioButton fx:id="rbS3Hard" toggleGroup="$tgS3"/>
+                                                        <RadioButton fx:id="rbS3Easy">
+                                             <toggleGroup>
+                                                <ToggleGroup fx:id="tgS3" />
+                                             </toggleGroup></RadioButton>
+                                                        <RadioButton fx:id="rbS3Medium" toggleGroup="$tgS3" />
+                                                        <RadioButton fx:id="rbS3Hard" toggleGroup="$tgS3" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -97,14 +107,14 @@
                     </children>
 
                     <padding>
-                        <Insets top="6.0" right="16.0" bottom="6.0" left="16.0"/>
+                        <Insets bottom="6.0" left="16.0" right="16.0" top="6.0" />
                     </padding>
                 </HBox>
 
             </children>
 
             <padding>
-                <Insets top="8.0" right="10.0" bottom="16.0" left="10.0"/>
+                <Insets bottom="16.0" left="10.0" right="10.0" top="8.0" />
             </padding>
         </VBox>
     </bottom>
