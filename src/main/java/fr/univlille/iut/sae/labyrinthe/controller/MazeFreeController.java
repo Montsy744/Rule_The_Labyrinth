@@ -103,7 +103,10 @@ public class MazeFreeController {
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
             if (statusLabel != null) statusLabel.setText("GAGNÉ !");
             // Optionnel: bloquer le déplacement après victoire
-            gameArea.setDisable(true);
+            new Thread(() -> {
+                try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
+                javafx.application.Platform.runLater(() -> genererNewMaze());
+            }).start();
         }
     }
 
