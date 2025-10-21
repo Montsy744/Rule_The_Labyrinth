@@ -5,9 +5,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
@@ -23,6 +25,8 @@ public class MazeFreeController {
     private TextField tfY;
     @FXML
     private Label statusLabel;
+    @FXML 
+    private BorderPane gamePane;
     
     private Maze model;
     private MazeViewFX vue;
@@ -44,6 +48,35 @@ public class MazeFreeController {
         this.vue = new MazeViewFX(model); 
         // Ajout de la vue dans le StackPane 
         this.gameArea.getChildren().add(vue); 
+
+        // Lambda pour détecter les touches pressées
+        gameArea.setOnKeyPressed(e -> {
+            KeyCode key = e.getCode();
+            if(key == KeyCode.Z || key == KeyCode.UP ) {
+                this.model.getPlayer().moveUp();
+                this.vue.dessiner();
+            }
+            if(key == KeyCode.Q || key == KeyCode.RIGHT) {
+                this.model.getPlayer().moveRight();
+                this.vue.dessiner();
+            }
+            if(key == KeyCode.S || key == KeyCode.DOWN) {
+                this.model.getPlayer().moveDown();
+                this.vue.dessiner();
+            }
+            if(key == KeyCode.D || key == KeyCode.LEFT) {
+                this.model.getPlayer().moveLeft();
+                this.vue.dessiner();
+            }
+
+        });
+
+         //Donner le focus au stack pane pour la pression des touche
+        gameArea.setFocusTraversable(true);
+        gameArea.requestFocus();
+            
+        // Redonner le focus au gameArea quand on clique dessus
+        gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
     }
 
     /*
