@@ -43,7 +43,7 @@ public class MazeProgressiveController {
         this.gameArea.getChildren().add(vue); 
     }
 
-    @FXML
+    /*@FXML
     public void changeNiveau(ActionEvent event) throws Exception {
         
     }
@@ -51,5 +51,5 @@ public class MazeProgressiveController {
     @FXML
     public void changeDiff(ActionEvent event) throws Exception {
         
-    }
+    }*/
 }
