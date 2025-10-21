@@ -78,6 +78,11 @@ public class MazeFreeController {
         });
     }
 
+    private boolean isWall(int x, int y) {
+        if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth()) return true;
+        return Cellule.WALL_TYPE.equals(model.getGrid()[y][x].getType());
+    }
+
 
 
 
