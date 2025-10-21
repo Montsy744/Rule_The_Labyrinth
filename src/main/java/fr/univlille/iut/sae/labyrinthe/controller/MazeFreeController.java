@@ -56,7 +56,7 @@ public class MazeFreeController {
                 this.model.getPlayer().moveUp();
                 this.vue.dessiner();
             }
-            if(key == KeyCode.Q || key == KeyCode.RIGHT) {
+            if(key == KeyCode.D || key == KeyCode.RIGHT) {
                 this.model.getPlayer().moveRight();
                 this.vue.dessiner();
             }
@@ -64,7 +64,7 @@ public class MazeFreeController {
                 this.model.getPlayer().moveDown();
                 this.vue.dessiner();
             }
-            if(key == KeyCode.D || key == KeyCode.LEFT) {
+            if(key == KeyCode.Q || key == KeyCode.LEFT) {
                 this.model.getPlayer().moveLeft();
                 this.vue.dessiner();
             }

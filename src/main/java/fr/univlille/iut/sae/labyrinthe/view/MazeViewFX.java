@@ -20,10 +20,55 @@ public class MazeViewFX extends Canvas{
         setWidth(this.model.getWidth() * TAILLE_CELLULE * coef_taille);
         setHeight(this.model.getHeight() * TAILLE_CELLULE * coef_taille);
         
-        dessiner(coef_taille);
+        dessiner();
     }
 
+
     public void dessiner() {
+        GraphicsContext gc = getGraphicsContext2D();
+        int w = model.getWidth();
+        int h = model.getHeight();
+        
+        double tailleCellule = TAILLE_CELLULE * this.coef_taille;
+
+        // Effacer le canvas
+        gc.clearRect(0, 0, getWidth(), getHeight());
+
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                double posX = x * tailleCellule;
+                double posY = y * tailleCellule;
+
+                Cellule cellule = model.getGrid()[y][x];
+
+                if (cellule.getType().equals(Cellule.WALL_TYPE)) {
+                    // Dessiner un mur (noir)
+                    gc.setFill(Color.BLACK);
+                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                } else if (cellule.getType().equals(Cellule.END_TYPE)) {
+                    // Dessiner la sortie (vert)
+                    gc.setFill(Color.GREEN);
+                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                } else {
+                    // Dessiner un passage (blanc)
+                    gc.setFill(Color.WHITE);
+                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                }
+
+                // Dessiner le joueur
+                if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
+                    gc.setFill(Color.BLUE);
+                    double joueurTaille = tailleCellule * 0.75;
+                    gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
+                                posY + (tailleCellule - joueurTaille) / 2,
+                                joueurTaille,
+                                joueurTaille);
+                }
+            }
+        }
+    }
+    /*
+        public void dessiner() {
         GraphicsContext gc = getGraphicsContext2D();
         int w = model.getWidth();
         int h = model.getHeight();
@@ -60,49 +105,5 @@ public class MazeViewFX extends Canvas{
             }
         }
     }
-
-    public void dessiner(double coef_taille) {
-    GraphicsContext gc = getGraphicsContext2D();
-    int w = model.getWidth();
-    int h = model.getHeight();
-    
-    double tailleCellule = TAILLE_CELLULE * coef_taille;
-
-    // Effacer le canvas
-    gc.clearRect(0, 0, getWidth(), getHeight());
-
-    for (int y = 0; y < h; y++) {
-        for (int x = 0; x < w; x++) {
-            double posX = x * tailleCellule;
-            double posY = y * tailleCellule;
-
-            Cellule cellule = model.getGrid()[y][x];
-
-            if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                // Dessiner un mur (noir)
-                gc.setFill(Color.BLACK);
-                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-            } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                // Dessiner la sortie (vert)
-                gc.setFill(Color.GREEN);
-                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-            } else {
-                // Dessiner un passage (blanc)
-                gc.setFill(Color.WHITE);
-                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-            }
-
-            // Dessiner le joueur
-            if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
-                gc.setFill(Color.BLUE);
-                double joueurTaille = tailleCellule * 0.75;
-                gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
-                            posY + (tailleCellule - joueurTaille) / 2,
-                            joueurTaille,
-                            joueurTaille);
-            }
-        }
-    }
-}
-
+    */
 }
