@@ -94,9 +94,11 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
 
 - **Hugo Straseele :**
   - affichage du labyrinth dans la **vue**
+  - participation a la **modification de la taille** du lab depuis la vue
+  - Code pour **déplacer le joueur**
 
 - **Valentino Paganin :**
-  
+  - participation a la **modification de la taille** du lab depuis la vue
 
 - **Martin Morenvillé :**
   - résolution de **bug sur les tests**
