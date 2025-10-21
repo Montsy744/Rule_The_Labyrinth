@@ -10,10 +10,12 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
+import fr.univlille.iut.sae.labyrinthe.model.Cellule;
 
 public class MazeFreeController {
     
@@ -43,41 +45,41 @@ public class MazeFreeController {
         startView.show(stage);
     }
 
-    @FXML public void initialize() { 
-        this.model = new Maze(this.percentWall, this.width, this.height, this.type); 
-        this.vue = new MazeViewFX(model); 
-        // Ajout de la vue dans le StackPane 
-        this.gameArea.getChildren().add(vue); 
+    @FXML
+    public void initialize() {
+        // Crée le modèle par défaut + la vue
+        this.model = new Maze(this.percentWall, this.width, this.height, this.type);
+        this.vue   = new MazeViewFX(model);
 
-        // Lambda pour détecter les touches pressées
-        gameArea.setOnKeyPressed(e -> {
-            KeyCode key = e.getCode();
-            if(key == KeyCode.Z || key == KeyCode.UP ) {
-                this.model.getPlayer().moveUp();
-                this.vue.dessiner();
-            }
-            if(key == KeyCode.D || key == KeyCode.RIGHT) {
-                this.model.getPlayer().moveRight();
-                this.vue.dessiner();
-            }
-            if(key == KeyCode.S || key == KeyCode.DOWN) {
-                this.model.getPlayer().moveDown();
-                this.vue.dessiner();
-            }
-            if(key == KeyCode.Q || key == KeyCode.LEFT) {
-                this.model.getPlayer().moveLeft();
-                this.vue.dessiner();
-            }
+        // Ajout de la vue dans le StackPane
+        this.gameArea.getChildren().clear();
+        this.gameArea.getChildren().add(vue);
 
-        });
-
-         //Donner le focus au stack pane pour la pression des touche
+        // Très important : rendre le conteneur focusable et lui donner le focus
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
-            
-        // Redonner le focus au gameArea quand on clique dessus
+        // Reprendre le focus si on clique dans la zone de jeu
         gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
+
+        var btnGoHome = gamePane.lookup("#btnGoHome");
+        if (btnGoHome != null) btnGoHome.setFocusTraversable(false);
+        var btnGenerer = gamePane.lookup("#btnGenerer");
+        if (btnGenerer != null) btnGenerer.setFocusTraversable(false);
+
+        gameArea.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            switch (e.getCode()) {
+                case Z, UP    -> tryMove(0, -1);
+                case S, DOWN  -> tryMove(0,  1);
+                case Q, LEFT  -> tryMove(-1, 0);
+                case D, RIGHT -> tryMove( 1, 0);
+                default -> { return; }
+            }
+            e.consume(); // empêche le focus de descendre sur les boutons
+        });
     }
+
+
+
 
     /*
      * todo :
