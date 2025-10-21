@@ -9,8 +9,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
@@ -96,18 +97,31 @@ public class MazeFreeController {
         }
 
     }
+    private PauseTransition statusClearer;
 
     private void checkWin() {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
             if (statusLabel != null) statusLabel.setText("GAGNÉ !");
-            // Optionnel: bloquer le déplacement après victoire
-            new Thread(() -> {
-                try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
-                javafx.application.Platform.runLater(() -> genererNewMaze());
-            }).start();
+            PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
+            delay.setOnFinished(e -> {
+                if (statusLabel != null) statusLabel.setText("");
+                genererNewMaze();
+                gameArea.setFocusTraversable(true);
+                gameArea.requestFocus();
+            });
+            delay.play();
         }
+    }
+
+    private void showWinMessage() {
+        if (statusLabel == null) return;
+        statusLabel.setText("GAGNÉ !");
+        if (statusClearer != null) statusClearer.stop();
+        statusClearer = new PauseTransition(Duration.seconds(1.5));
+        statusClearer.setOnFinished(e -> statusLabel.setText(""));
+        statusClearer.play();
     }
 
 
@@ -137,6 +151,9 @@ public class MazeFreeController {
         } catch (NumberFormatException e){
             statusLabel.setText("Veuillez entrez des nombres valides");
         }
+
+        gameArea.setFocusTraversable(true);
+        gameArea.requestFocus();
 
 
     }
