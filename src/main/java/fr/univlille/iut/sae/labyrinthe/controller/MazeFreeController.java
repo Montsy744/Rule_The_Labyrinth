@@ -83,6 +83,18 @@ public class MazeFreeController {
         return Cellule.WALL_TYPE.equals(model.getGrid()[y][x].getType());
     }
 
+    private void tryMove(int dx, int dy) {
+        int cx = model.getPlayer().getX();
+        int cy = model.getPlayer().getY();
+        int nx = cx + dx;
+        int ny = cy + dy;
+
+        if (!isWall(nx, ny)) {
+            model.getPlayer().seDeplacer(nx, ny);
+            vue.dessiner();
+        }
+
+    }
 
 
 
