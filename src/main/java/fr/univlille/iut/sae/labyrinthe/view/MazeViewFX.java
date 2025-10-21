@@ -27,27 +27,24 @@ public class MazeViewFX extends Canvas{
         // Effacer le canvas
         gc.clearRect(0, 0, getWidth(), getHeight());
 
-        for (int x = 0; x < h; x++) {
-            for (int y = 0; y < w; y++) {
+        for (int y = 0; y < h; y++) { // y = ligne
+            for (int x = 0; x < w; x++) { // x = colonne
                 double posX = x * TAILLE_CELLULE;
                 double posY = y * TAILLE_CELLULE;
-                
-                Cellule cellule = model.getGrid()[x][y];
+
+                Cellule cellule = model.getGrid()[y][x]; // y = ligne, x = colonne
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                    // Dessiner un mur (noir)
                     gc.setFill(Color.BLACK);
                     gc.fillRect(posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    // Dessiner la sortie (vert)
                     gc.setFill(Color.GREEN);
                     gc.fillRect(posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
                 } else {
-                    // Dessiner un passage (blanc)
                     gc.setFill(Color.WHITE);
                     gc.fillRect(posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
                 }
-                
+
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
                     gc.setFill(Color.BLUE);
