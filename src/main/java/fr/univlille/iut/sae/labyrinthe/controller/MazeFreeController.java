@@ -92,8 +92,19 @@ public class MazeFreeController {
         if (!isWall(nx, ny)) {
             model.getPlayer().seDeplacer(nx, ny);
             vue.dessiner();
+            checkWin();
         }
 
+    }
+
+    private void checkWin() {
+        int x = model.getPlayer().getX();
+        int y = model.getPlayer().getY();
+        if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
+            if (statusLabel != null) statusLabel.setText("GAGNÉ !");
+            // Optionnel: bloquer le déplacement après victoire
+            gameArea.setDisable(true);
+        }
     }
 
 
