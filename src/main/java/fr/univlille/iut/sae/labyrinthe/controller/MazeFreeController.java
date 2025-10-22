@@ -17,6 +17,14 @@ import javafx.scene.input.KeyCode;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 import fr.univlille.iut.sae.labyrinthe.model.Cellule;
 
 public class MazeFreeController {
@@ -39,6 +47,9 @@ public class MazeFreeController {
     private GenerationType type = GenerationType.PATH_MERGING;
 
     private int hitCount = 0;
+    //pour les phrases du csv
+    private List<String> phrases = new ArrayList<>();
+    private Random random = new Random();
 
 
 
@@ -51,6 +62,8 @@ public class MazeFreeController {
 
     @FXML
     public void initialize() {
+        chargerPhrases(); //charge les phrases de colision
+
         // Crée le modèle par défaut + la vue
         this.model = new Maze(this.percentWall, this.width/2, this.height/2, this.type);
         this.vue   = new MazeViewFX(model);
@@ -105,7 +118,13 @@ public class MazeFreeController {
             vue.dessiner();
             checkWin();
         } else {
-            statusLabel.setText("Aïe ! x" + ++hitCount);
+            if(hitCount == 20) {
+                statusLabel.setText("Non mais la t'abuse frérot c'est un mur tu vas pas passer");
+                ++hitCount;
+            } else {
+                ++hitCount;
+                changerMessage();
+            }
             
         }
 
@@ -160,5 +179,41 @@ public class MazeFreeController {
 
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
+    }
+
+
+    public void changerMessage() {
+        afficherPhraseAleatoire();
+    }
+
+    private void afficherPhraseAleatoire() {
+        if (!phrases.isEmpty()) {
+            String phraseAleatoire = phrases.get(random.nextInt(phrases.size()));
+            statusLabel.setText(phraseAleatoire);
+        }
+    }
+
+    private void chargerPhrases() {
+        try {
+            // Charger depuis resources
+            InputStream is = getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/view/phraseColision.csv");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(is));
+            
+            String ligne;
+            
+            while ((ligne = reader.readLine()) != null) {
+                ligne = ligne.trim();
+                if (!ligne.isEmpty()) {
+                    phrases.add(ligne);
+                }
+            }
+            reader.close();
+            
+        } catch (Exception e) {
+            System.err.println("Erreur chargement phrases: " + e.getMessage());
+            // Phrases par défaut en cas d'erreur
+            phrases.add("Aïe !");
+            
+        }
     }
 }

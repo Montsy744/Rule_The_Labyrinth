@@ -99,6 +99,8 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
 
 - **Valentino Paganin :**
   - participation a la **modification de la taille** du lab depuis la vue
+  - indication des taches restantes pour le reste de l'équipe
+  - résolution de bug
 
 - **Martin Morenvillé :**
   - résolution de **bug sur les tests**
