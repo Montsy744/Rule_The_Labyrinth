@@ -106,6 +106,4 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
 - **Sewan Hamida :**
   - amélioration du déplacement sur le labyrinthe
   - résolution de bugs sur la vue, les murs
-  
-
 ***

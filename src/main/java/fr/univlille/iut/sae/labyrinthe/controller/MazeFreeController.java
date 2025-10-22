@@ -12,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
+import javafx.scene.input.KeyCode;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
@@ -70,12 +71,17 @@ public class MazeFreeController {
         if (btnGenerer != null) btnGenerer.setFocusTraversable(false);
 
         gameArea.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
-            switch (e.getCode()) {
-                case Z, UP    -> tryMove(0, -1);
-                case S, DOWN  -> tryMove(0,  1);
-                case Q, LEFT  -> tryMove(-1, 0);
-                case D, RIGHT -> tryMove( 1, 0);
-                default -> { return; }
+            KeyCode code = e.getCode();
+            if (code == KeyCode.Z || code == KeyCode.UP) {
+                tryMove(0, -1);
+            } else if (code == KeyCode.S || code == KeyCode.DOWN) {
+                tryMove(0, 1);
+            } else if (code == KeyCode.Q || code == KeyCode.LEFT) {
+                tryMove(-1, 0);
+            } else if (code == KeyCode.D || code == KeyCode.RIGHT) {
+                tryMove(1, 0);
+            } else {
+                return;
             }
             e.consume(); // empêche le focus de descendre sur les boutons
         });
