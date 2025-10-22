@@ -1,13 +1,20 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.model.Player;
+import fr.univlille.iut.sae.labyrinthe.model.PlayerLogin;
 import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class NewProgressiveController {
+
+    @FXML private TextField tfPseudo;
+    @FXML private Label lblMessage;
 
     @FXML
     public void goHome(ActionEvent event) throws Exception {
@@ -16,21 +23,34 @@ public class NewProgressiveController {
         startView.show(stage);
     }
 
-     @FXML
+    @FXML
     public void confirmer(ActionEvent event) throws Exception {
-        /*
-         * todo :
-         * - Vérifier si le nom est disponible (pas pris, pas trop court-long), envoyer message d'erreur sinon
-         * - S'il est possible, exécuter le code d'en dessous
-         */
+        String pseudo = tfPseudo.getText().trim();
+        if (pseudo.isEmpty()) {
+            lblMessage.setText("Entrez un pseudo non vide.");
+            return;
+        }
+        if (pseudo.length() < 3) {
+            lblMessage.setText("Pseudo trop court (>= 3 caractères).");
+            return;
+        }
+
+        PlayerLogin manager = PlayerLogin.getInstance();
+        if (manager.usernameExists(pseudo)) {
+            lblMessage.setText("Pseudo déjà pris, choisissez-en un autre.");
+            return;
+        }
+
+        // créer et sauvegarder le joueur
+        Player newPlayer = new Player(pseudo);
+        boolean ok = manager.addPlayer(newPlayer);
+        if (!ok) {
+            lblMessage.setText("Impossible de créer le compte. Réessayez.");
+            return;
+        }
+
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartProgressiveView startProgressiveView = new StartProgressiveView();
         startProgressiveView.show(stage);
     }
-
-    /*
-     * todo :
-     * il y a un Textfield "pseudo", il faut l'utiliser pour créer un joueur grâce à ce pseudo
-     * il faut aussi afficher ce pseudo dans la page suivante (StartProgressive)
-     */
 }
