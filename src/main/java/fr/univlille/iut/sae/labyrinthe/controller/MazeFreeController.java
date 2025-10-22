@@ -124,37 +124,28 @@ public class MazeFreeController {
         statusClearer.play();
     }
 
-
-
-    /*
-     * todo :
-     * - bouton changer taille avec les textfield "tfX" et "tfY"
-     * - bouton générer 
-     * 
-     * - possibilité de combiner les 2 boutons pour que ça soit + joli
-     */
     @FXML
     public void genererNewMaze() {
         try {
-            if (!this.tfX.getText().isEmpty()) {
-                this.width = Integer.parseInt(this.tfX.getText());
-            }
-            if (!this.tfY.getText().isEmpty()) {
-                this.height = Integer.parseInt(this.tfY.getText());
-            }
-            
+            if (this.tfX.getText().isEmpty() || Integer.parseInt(this.tfX.getText()) <= 1 ||
+                this.tfY.getText().isEmpty() || Integer.parseInt(this.tfY.getText()) <= 1) {
+                    statusLabel.setText("Les valeurs de X et Y doivent être non nulles et supérieures à 1 pour générer un labyrinthe.");
+                    return;
+                }
+
+            this.width = Integer.parseInt(this.tfX.getText());
+            this.height = Integer.parseInt(this.tfY.getText());
+
             this.model = new Maze(this.percentWall, this.width, this.height, this.type);
             this.vue = new MazeViewFX(model);
 
             this.gameArea.getChildren().clear();
             this.gameArea.getChildren().add(vue); 
         } catch (NumberFormatException e){
-            statusLabel.setText("Veuillez entrez des nombres valides");
+            statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
         }
 
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
-
-
     }
 }
