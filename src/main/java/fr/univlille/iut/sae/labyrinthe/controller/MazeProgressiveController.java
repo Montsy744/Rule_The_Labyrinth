@@ -10,6 +10,7 @@ import javafx.stage.Stage;
 import javafx.scene.layout.StackPane;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Step;
+import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 
@@ -27,12 +28,16 @@ public class MazeProgressiveController {
     @FXML
     private Label txtNomEtape, statusLabel;
 
-    
+    private Player player;
     private Maze model;
     private MazeViewFX vue;
 
     private GenerationType type = GenerationType.PATH_MERGING;
     private Step actualStep;
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
 
     @FXML
     public void goHome(ActionEvent event) throws Exception {
@@ -43,6 +48,7 @@ public class MazeProgressiveController {
 
     @FXML //lancement automatique au chargement du FXML
     public void initialize() {
+        this.actualStep = this.player.getMaxEtape();
         this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth(), this.actualStep.getHeight(), this.type); 
         this.vue = new MazeViewFX(model); 
         // Ajout de la vue dans le StackPane 

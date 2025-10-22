@@ -29,7 +29,7 @@ public class NewProgressiveController {
          * - S'il est possible, exécuter le code d'en dessous
          */
         
-         if (this.pseudoField.getText().length() >= 3) { 
+        if (this.pseudoField.getText().length() >= 3) { 
             Player player = new Player(this.pseudoField.getText());
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -37,7 +37,6 @@ public class NewProgressiveController {
             StartProgressiveController controller = startProgressiveView.show(stage);
             controller.setPlayer(player);
         }
-        
     }
 
     /*

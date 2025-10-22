@@ -2,6 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.controller;
 
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.MazeProgressiveView;
+import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -33,8 +34,9 @@ public class StartProgressiveController {
     @FXML
     public void goMaze(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        MazeProgressiveView mazeProgressive = new MazeProgressiveView();
-        mazeProgressive.show(stage);
+            MazeProgressiveView MazeProgressiveView = new MazeProgressiveView();
+            MazeProgressiveController controller = MazeProgressiveView.show(stage);
+            controller.setPlayer(player);
     }
 
     /*
