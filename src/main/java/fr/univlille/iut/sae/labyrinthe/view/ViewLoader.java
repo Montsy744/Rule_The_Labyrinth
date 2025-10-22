@@ -1,5 +1,7 @@
 package fr.univlille.iut.sae.labyrinthe.view;
 
+import java.io.IOException;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -21,15 +23,18 @@ public abstract class ViewLoader {
         }
     }
 
-    /* Exemple d'utilisation dans une vue :
+    public static <T> T showControl(Stage stage, String fxmlPath, String title) {
+        try {
+            FXMLLoader loader = new FXMLLoader(ViewLoader.class.getResource(fxmlPath));
+            Parent root = loader.load();
 
-    public void show(Stage stage) {
-        ViewLoader.show(
-            stage,
-            "/fr/univlille/iut/sae/labyrinthe/view/Start.fxml",
-            "RTL - Accueil"
-        );
+            stage.setTitle(title);
+            stage.setScene(new Scene(root));
+            stage.show();
+            return loader.getController();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
-        
-     */
 }

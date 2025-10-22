@@ -1,13 +1,18 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class NewProgressiveController {
+
+    @FXML 
+    private TextField pseudoField;
 
     @FXML
     public void goHome(ActionEvent event) throws Exception {
@@ -23,9 +28,16 @@ public class NewProgressiveController {
          * - Vérifier si le nom est disponible (pas pris, pas trop court-long), envoyer message d'erreur sinon
          * - S'il est possible, exécuter le code d'en dessous
          */
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        StartProgressiveView startProgressiveView = new StartProgressiveView();
-        startProgressiveView.show(stage);
+        
+         if (this.pseudoField.getText().length() >= 3) { 
+            Player player = new Player(this.pseudoField.getText());
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            StartProgressiveView startProgressiveView = new StartProgressiveView();
+            StartProgressiveController controller = startProgressiveView.show(stage);
+            controller.setPlayer(player);
+        }
+        
     }
 
     /*

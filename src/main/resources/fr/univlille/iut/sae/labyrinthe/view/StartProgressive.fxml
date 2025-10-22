@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: 194D33;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.StartProgressiveController">
+<BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: 194D33;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.StartProgressiveController">
    <top>
       <Label id="title" fx:id="title" alignment="CENTER" prefHeight="60.0" prefWidth="640.0" text="Rule the Labyrinth" BorderPane.alignment="CENTER">
          <font>
@@ -25,7 +25,7 @@
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="Pseudo">
+            <Label fx:id="pseudoLabel" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="Pseudo">
                <font>
                   <Font size="30.0" />
                </font>
