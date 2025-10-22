@@ -3,6 +3,7 @@ package fr.univlille.iut.sae.labyrinthe.model;
 import java.io.Serializable;
 
 public class Progress implements Serializable{
+    private static final long serialVersionUID = 1L;
     private Step step;
     private int stepNum;
     private int stepDiff;
