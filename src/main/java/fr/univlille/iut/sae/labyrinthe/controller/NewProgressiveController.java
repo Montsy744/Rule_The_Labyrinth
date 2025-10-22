@@ -16,7 +16,7 @@ public class NewProgressiveController {
         startView.show(stage);
     }
 
-     @FXML
+    @FXML
     public void confirmer(ActionEvent event) throws Exception {
         /*
          * todo :

@@ -33,4 +33,17 @@ public class Player implements Serializable{
     public HashMap<Step, Boolean> getHistorique() {
         return historique;
     }
+
+    public Step getMaxEtape() {
+        Step maxStep = Step.STEP1_EASY;
+        if (this.getHistorique().isEmpty()) return maxStep;
+        for (Step key : this.getHistorique().keySet()) {
+            if (key.getStep() > maxStep.getStep()) {
+                maxStep = key;
+            } else if (key.getStep() == maxStep.getStep() && key.getDiff() > maxStep.getDiff()){
+                maxStep = key;
+            }
+        }
+        return maxStep;
+    }
 }
