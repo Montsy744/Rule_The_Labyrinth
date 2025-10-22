@@ -37,6 +37,14 @@ public class MazeProgressiveController {
 
     public void setPlayer(Player player) {
         this.player = player;
+
+        //code a lancer automatiquement a chaque changement de player
+        this.actualStep = this.player.getMaxEtape();
+        this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth(), this.actualStep.getHeight(), this.type); 
+        this.vue = new MazeViewFX(model); 
+        // Ajout de la vue dans le StackPane 
+        this.gameArea.getChildren().add(vue); 
+        this.txtNomEtape.setText("Etape actuel : "+ this.actualStep.getToString());
     }
 
     @FXML
@@ -48,12 +56,7 @@ public class MazeProgressiveController {
 
     @FXML //lancement automatique au chargement du FXML
     public void initialize() {
-        this.actualStep = this.player.getMaxEtape();
-        this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth(), this.actualStep.getHeight(), this.type); 
-        this.vue = new MazeViewFX(model); 
-        // Ajout de la vue dans le StackPane 
-        this.gameArea.getChildren().add(vue); 
-        this.txtNomEtape.setText("Etape actuel : "+ this.actualStep.getToString());
+        
     }
 
     @FXML
