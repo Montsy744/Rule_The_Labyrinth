@@ -51,7 +51,7 @@ public class MazeFreeController {
     @FXML
     public void initialize() {
         // Crée le modèle par défaut + la vue
-        this.model = new Maze(this.percentWall, this.width, this.height, this.type);
+        this.model = new Maze(this.percentWall, this.width/2, this.height/2, this.type);
         this.vue   = new MazeViewFX(model);
 
         // Ajout de la vue dans le StackPane
@@ -134,16 +134,16 @@ public class MazeFreeController {
     @FXML
     public void genererNewMaze() {
         try {
-            if (this.tfX.getText().isEmpty() || Integer.parseInt(this.tfX.getText()) <= 1 ||
-                this.tfY.getText().isEmpty() || Integer.parseInt(this.tfY.getText()) <= 1) {
-                    statusLabel.setText("Les valeurs de X et Y doivent être non nulles et supérieures à 1 pour générer un labyrinthe.");
+            if (this.tfX.getText().isEmpty() || Integer.parseInt(this.tfX.getText()) <= 4 ||
+                this.tfY.getText().isEmpty() || Integer.parseInt(this.tfY.getText()) <= 4) {
+                    statusLabel.setText("Les valeurs de X et Y doivent être non nulles et supérieures/égales à 4 pour générer un labyrinthe.");
                     return;
                 }
 
             this.width = Integer.parseInt(this.tfX.getText());
             this.height = Integer.parseInt(this.tfY.getText());
 
-            this.model = new Maze(this.percentWall, this.width, this.height, this.type);
+            this.model = new Maze(this.percentWall, this.width/2, this.height/2, this.type);
             this.vue = new MazeViewFX(model);
 
             this.gameArea.getChildren().clear();
