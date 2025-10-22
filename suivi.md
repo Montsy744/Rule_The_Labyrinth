@@ -31,7 +31,7 @@ L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation
   - Participation a la création du **diagramme de classe**   
 
 - **Sewan Hamida :**  
-  - ❌ Absent ces semaines  
+  - Absent ces semaines - justifié
 
 ***
 
@@ -59,7 +59,7 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
   - Création des classe de **test**.
 
 - **Sewan Hamida :**
-  - ❌ Absent cette semaine
+  - Absent cette semaine - justifié
 
 ***
 
@@ -104,6 +104,8 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
   - résolution de **bug sur les tests**
 
 - **Sewan Hamida :**
+  - amélioration du déplacement sur le labyrinthe
+  - résolution de bugs sur la vue, les murs
   
 
 ***
