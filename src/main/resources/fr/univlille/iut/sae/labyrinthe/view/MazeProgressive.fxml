@@ -16,9 +16,7 @@
 <BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController">
 
     <fx:define>
-        <ToggleGroup fx:id="tgS1" />
-        <ToggleGroup fx:id="tgS2" />
-        <ToggleGroup fx:id="tgS3" />
+        <ToggleGroup fx:id="allStepsGroup" />
     </fx:define>
 
     <center>
@@ -71,12 +69,9 @@
                                                 <Label text="Step 1" />
                                                 <HBox spacing="40.0">
                                                     <children>
-                                                        <RadioButton fx:id="rbS1Easy">
-                                             <toggleGroup>
-                                                <ToggleGroup fx:id="tgS1" />
-                                             </toggleGroup></RadioButton>
-                                                        <RadioButton fx:id="rbS1Medium" toggleGroup="$tgS1" />
-                                                        <RadioButton fx:id="rbS1Hard" toggleGroup="$tgS1" />
+                                                        <RadioButton fx:id="rbS1Easy" toggleGroup="$allStepsGroup" />
+                                                        <RadioButton fx:id="rbS1Medium" toggleGroup="$allStepsGroup" />
+                                                        <RadioButton fx:id="rbS1Hard" toggleGroup="$allStepsGroup" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -87,12 +82,9 @@
                                                 <Label text="Step 2" />
                                                 <HBox spacing="40.0">
                                                     <children>
-                                                        <RadioButton fx:id="rbS2Easy">
-                                             <toggleGroup>
-                                                <ToggleGroup fx:id="tgS2" />
-                                             </toggleGroup></RadioButton>
-                                                        <RadioButton fx:id="rbS2Medium" toggleGroup="$tgS2" />
-                                                        <RadioButton fx:id="rbS2Hard" toggleGroup="$tgS2" />
+                                                        <RadioButton fx:id="rbS2Easy" toggleGroup="$allStepsGroup" />
+                                                        <RadioButton fx:id="rbS2Medium" toggleGroup="$allStepsGroup" />
+                                                        <RadioButton fx:id="rbS2Hard" toggleGroup="$allStepsGroup" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -103,12 +95,9 @@
                                                 <Label text="Step 3" />
                                                 <HBox spacing="40.0">
                                                     <children>
-                                                        <RadioButton fx:id="rbS3Easy">
-                                             <toggleGroup>
-                                                <ToggleGroup fx:id="tgS3" />
-                                             </toggleGroup></RadioButton>
-                                                        <RadioButton fx:id="rbS3Medium" toggleGroup="$tgS3" />
-                                                        <RadioButton fx:id="rbS3Hard" toggleGroup="$tgS3" />
+                                                        <RadioButton fx:id="rbS3Easy" toggleGroup="$allStepsGroup" />
+                                                        <RadioButton fx:id="rbS3Medium" toggleGroup="$allStepsGroup" />
+                                                        <RadioButton fx:id="rbS3Hard" toggleGroup="$allStepsGroup" />
                                                     </children>
                                                 </HBox>
                                             </children>

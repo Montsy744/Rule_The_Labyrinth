@@ -55,12 +55,18 @@ public class MazeProgressiveController {
         
     }
 
-        @FXML
+    
     public void genererNewMaze() {
         try {
-            
-        } catch (NumberFormatException e){
-            statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
+            int percentWall = this.actualStep.getPercentWall();
+            int width = this.actualStep.getWidth();
+            int heigth = this.actualStep.getHeight();
+
+            this.model = new Maze (percentWall, width, heigth, this.type);
+            this.vue = new MazeViewFX(model); 
+            this.gameArea.getChildren().add(vue); 
+        } catch (Exception e){
+            System.out.println(e.getMessage());
         }
 
         gameArea.setFocusTraversable(true);
