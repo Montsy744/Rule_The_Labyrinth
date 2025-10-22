@@ -37,6 +37,8 @@ public class MazeFreeController {
     private int width = 20, height = 20, percentWall = 50;
     private GenerationType type = GenerationType.PATH_MERGING;
 
+    private int hitCount = 0;
+
 
 
     @FXML
@@ -92,8 +94,13 @@ public class MazeFreeController {
 
         if (!isWall(nx, ny)) {
             model.getPlayer().seDeplacer(nx, ny);
+            statusLabel.setText("");
+            hitCount = 0;
             vue.dessiner();
             checkWin();
+        } else {
+            statusLabel.setText("Aïe ! x" + ++hitCount);
+            
         }
 
     }
