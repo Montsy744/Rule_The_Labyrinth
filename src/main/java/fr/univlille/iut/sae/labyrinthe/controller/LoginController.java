@@ -1,5 +1,7 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.model.Player;
+import fr.univlille.iut.sae.labyrinthe.model.PlayerLogin;
 import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
@@ -16,7 +18,6 @@ public class LoginController {
     @FXML 
     private TextField pseudoField;
 
-    @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartView startView = new StartView();
@@ -25,12 +26,23 @@ public class LoginController {
 
     @FXML
     public void login(ActionEvent event) throws Exception {
-        /*
-         * todo :
-         * vérifier que le pseudo indiqué existe parmis les joueurs, message d'erreur sinon
-         */
+        String pseudo = tfPseudo.getText().trim();
+        if (pseudo.isEmpty()) {
+            lblMessage.setText("Entrez un pseudo.");
+            return;
+        }
+
+        PlayerLogin manager = PlayerLogin.getInstance();
+        Player p = manager.getPlayer(pseudo);
+        if (p == null) {
+            lblMessage.setText("Pseudo introuvable. Créez un compte d'abord.");
+            return;
+        }
+
+        // joueur trouvé -> continuer vers l'écran suivant
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartProgressiveView startProgressiveView = new StartProgressiveView();
+        // si besoin, passe l'objet Player à la vue suivante
         startProgressiveView.show(stage);
     }
 }

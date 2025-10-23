@@ -10,10 +10,6 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Gestionnaire simple pour sauvegarder / charger les joueurs.
- * Implémentation singleton.
- */
 public class PlayerLogin {
 
     private static final String DATA_FILENAME = "players.dat";
