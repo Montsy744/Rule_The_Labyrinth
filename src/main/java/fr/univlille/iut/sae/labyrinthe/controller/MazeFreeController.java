@@ -122,6 +122,7 @@ public class MazeFreeController {
                 this.vueWindow = new MazeViewWindowFX(model, windowVue);
                 this.vueWindow.update();
                 this.isVueWindow = true;
+                this.gameArea.requestFocus();
             } else { // Si décoché
                 windowVue.setVisible(false);
                 windowVue.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
@@ -130,6 +131,7 @@ public class MazeFreeController {
                 this.gameArea.getChildren().add(vue);
                 this.vueWindow = null;
                 this.isVueWindow = false;
+                this.gameArea.requestFocus();
             }
             
         });
