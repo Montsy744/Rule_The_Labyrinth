@@ -12,6 +12,7 @@ public class Player implements Serializable{
     public Player(String username) {
         this.username = username;
         this.pos = new Position(0, 0);
+        this.historique = new HashMap<>();
     }
     
     public String getUsername() {return this.username;}
