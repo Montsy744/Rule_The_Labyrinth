@@ -18,8 +18,10 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.*;
 
 public class MazeProgressiveController {
 
@@ -42,6 +44,9 @@ public class MazeProgressiveController {
     @FXML
     private Label txtNomEtape, statusLabel;
 
+    private List<String> phrases = new ArrayList<>();
+    private Random random = new Random();
+
     private Player player;
     private Maze model;
     private MazeViewFX vue;
@@ -51,6 +56,9 @@ public class MazeProgressiveController {
 
     @FXML private ToggleGroup allStepsGroup;
     @FXML private Label selectedLevelLabel;
+
+    private java.util.List<String> phrasesColision = new java.util.ArrayList<>();
+    private final java.util.Random rng = new java.util.Random();
 
     private Step currentStep = Step.STEP1_EASY;
     private Step pendingStep = currentStep;
@@ -75,6 +83,29 @@ public class MazeProgressiveController {
         if (rbS2Hard   != null) rbS2Hard.setDisable(!unlocked);
     }
 
+    private void chargerPhrases() {
+        try {
+            // Charger depuis resources
+            InputStream is = getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/view/phraseColision.csv");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(is));
+
+            String ligne;
+
+            while ((ligne = reader.readLine()) != null) {
+                ligne = ligne.trim();
+                if (!ligne.isEmpty()) {
+                    phrases.add(ligne);
+                }
+            }
+            reader.close();
+
+        } catch (Exception e) {
+            System.err.println("Erreur chargement phrases: " + e.getMessage());
+            // Phrases par défaut en cas d'erreur
+            phrases.add("Aïe !");
+
+        }
+    }
 
     public void setPlayer(Player player) {
         this.player = player;
@@ -101,6 +132,7 @@ public class MazeProgressiveController {
 
     @FXML
     public void initialize() {
+        chargerPhrases();
         rbToStep.put(rbS1Easy,   Step.STEP1_EASY);
         rbToStep.put(rbS1Medium, Step.STEP1_MEDIUM);
         rbToStep.put(rbS1Hard,   Step.STEP1_HARD);
@@ -190,11 +222,15 @@ public class MazeProgressiveController {
         }
     }
 
-    private void changerMessage() {
-        // tu peux reprendre celui du mode libre, exemple :
-        if (statusLabel != null && hitCount % 5 == 0) {
-            statusLabel.setText("Aïe, encore un mur !");
+    private void afficherPhraseAleatoire() {
+        if (!phrases.isEmpty()) {
+            String phraseAleatoire = phrases.get(random.nextInt(phrases.size()));
+            statusLabel.setText(phraseAleatoire);
         }
+    }
+
+    public void changerMessage() {
+        afficherPhraseAleatoire();
     }
 
     private void tryMove(int dx, int dy, boolean isWindow) {
@@ -229,17 +265,16 @@ public class MazeProgressiveController {
 
     public void genererNewMaze() {
         try {
-            int percentWall = this.actualStep.getPercentWall();
-            int width = this.actualStep.getWidth();
-            int heigth = this.actualStep.getHeight();
+            int percentWall = this.currentStep.getPercentWall();
+            int width       = this.currentStep.getWidth();
+            int heigth      = this.currentStep.getHeight();
 
-            this.model = new Maze (percentWall, width, heigth, this.type);
-            this.vue = new MazeViewFX(model);
+            this.model = new Maze(percentWall, width, heigth, this.type);
+            this.vue   = new MazeViewFX(model);
             this.gameArea.getChildren().setAll(vue);
-        } catch (Exception e){
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
-
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
     }
@@ -257,6 +292,7 @@ public class MazeProgressiveController {
     @FXML
     public void changeNiveau(ActionEvent e) {
         currentStep = pendingStep;
+        this.actualStep = this.currentStep;
         applyStep(currentStep, true);
         selectRadioFor(currentStep);
         updateSelectedLabel(currentStep);
@@ -295,6 +331,9 @@ public class MazeProgressiveController {
 
     private void applyStep(Step step, boolean withFeedback) {
         if (step == null) return;
+
+        this.currentStep = step;
+        this.actualStep = step;
 
         int w = step.getWidth();
         int h = step.getHeight();
