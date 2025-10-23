@@ -1,30 +1,31 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class CelluleTest {
 
     @Test
-    void iD() {
-        Cellule cel = new Cellule(Cellule.END_TYPE, 5);
-        assertEquals("end", cel.getType());
-        assertEquals(5, cel.getId());
-        cel.setId(8);
-        assertEquals(8, cel.getId());
-
+    public void testCelluleInitialization() {
+        Cellule cell = new Cellule(Cellule.PATH_TYPE, 1);
+        assertEquals(Cellule.PATH_TYPE, cell.getType());
+        assertEquals(1, cell.getId());
     }
 
     @Test
-    void geType() {
-        assertEquals("wall", Cellule.WALL.getType());
-        assertEquals("path", Cellule.PATH.getType());
-        assertEquals("start", Cellule.START.getType());
-        assertEquals("end", Cellule.END.getType());
-        assertEquals("obstacle", Cellule.OBSTACLE.getType());
-        assertEquals("item", Cellule.ITEM.getType());
+    public void testSetId() {
+        Cellule cell = new Cellule(Cellule.END_TYPE, 5);
+        cell.setId(10);
+        assertEquals(10, cell.getId());
+    }
+
+    @Test
+    public void testPredefinedCells() {
+        assertEquals(Cellule.WALL_TYPE, Cellule.WALL.getType());
+        assertEquals(Cellule.PATH_TYPE, Cellule.PATH.getType());
+        assertEquals(Cellule.START_TYPE, Cellule.START.getType());
+        assertEquals(Cellule.END_TYPE, Cellule.END.getType());
+        assertEquals(Cellule.OBSTACLE_TYPE, Cellule.OBSTACLE.getType());
+        assertEquals(Cellule.ITEM_TYPE, Cellule.ITEM.getType());
     }
 }
