@@ -10,6 +10,12 @@ import javafx.stage.Stage;
 
 public class StartController {
 
+    /**
+     * Permet de passer au mode libre.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goModeLibre(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -17,6 +23,12 @@ public class StartController {
         MazeFree.show(stage);
     }
 
+    /**
+     * Permet de passer au mode progression.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goModeProgression(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -24,8 +36,12 @@ public class StartController {
         progressiveView.show(stage);
     }
 
-
-
+    /**
+     * Permet de charger un profil utilisateur.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goChargerProfil(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
