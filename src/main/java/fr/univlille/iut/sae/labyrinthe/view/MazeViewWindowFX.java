@@ -45,6 +45,8 @@ public class MazeViewWindowFX {
                         cell.setFill(Color.BLUE);
                     } else {
                         cell.setFill(Color.WHITE);
+                        cell.setStroke(Color.BLACK);
+                        cell.setStrokeWidth(1);
                     }
                 }
 
