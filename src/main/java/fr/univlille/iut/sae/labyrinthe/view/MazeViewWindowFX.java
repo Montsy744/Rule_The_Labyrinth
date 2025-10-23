@@ -38,15 +38,13 @@ public class MazeViewWindowFX {
                 } else {
                     String type = model.getGrid()[y][x].getType();
                     if (Cellule.WALL_TYPE.equals(type)) {
-                        cell.setFill(Color.BLACK);
+                        cell.setFill(Color.web("#403618"));
                     } else if (Cellule.END_TYPE.equals(type)) {
-                        cell.setFill(Color.GOLD);
+                        cell.setFill(Color.web("#78DAED"));
                     } else if (x == px && y == py) {
-                        cell.setFill(Color.BLUE);
+                        cell.setFill(Color.web("#0D4C2B"));
                     } else {
-                        cell.setFill(Color.WHITE);
-                        cell.setStroke(Color.BLACK);
-                        cell.setStrokeWidth(1);
+                        cell.setFill(Color.web("#68603B"));
                     }
                 }
 

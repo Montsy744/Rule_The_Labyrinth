@@ -17,6 +17,8 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -24,6 +26,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -71,6 +75,7 @@ public class MazeFreeController {
 
     @FXML
     public void initialize() {
+        ajoutCss();
         chargerPhrases(); //charge les phrases de colision
 
         // Crée le modèle par défaut + la vue
@@ -253,6 +258,7 @@ public class MazeFreeController {
             }
             this.gameArea.getChildren().clear();
             this.gameArea.getChildren().add(vue); 
+
         } catch (NumberFormatException e){
             statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
         }
@@ -296,4 +302,11 @@ public class MazeFreeController {
             
         }
     }
+    public void ajoutCss() {
+        this.gameArea.setStyle(
+            "-fx-background-color: #202B2E;" +
+            "-fx-padding: 40px;"
+        );
+    }
+
 }

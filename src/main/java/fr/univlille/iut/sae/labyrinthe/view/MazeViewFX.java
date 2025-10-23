@@ -52,21 +52,21 @@ public class MazeViewFX extends Canvas{
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
                     // Dessiner un mur (noir)
-                    gc.setFill(Color.BLACK);
+                    gc.setFill(Color.web("#403618"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
                     // Dessiner la sortie (vert)
-                    gc.setFill(Color.GREEN);
+                    gc.setFill(Color.web("#78DAED"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 } else {
                     // Dessiner un passage (blanc)
-                    gc.setFill(Color.WHITE);
+                    gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 }
 
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
-                    gc.setFill(Color.BLUE);
+                    gc.setFill(Color.web("#0D4C2B"));
                     double joueurTaille = tailleCellule * 0.75;
                     gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
                                 posY + (tailleCellule - joueurTaille) / 2,
@@ -95,20 +95,19 @@ public class MazeViewFX extends Canvas{
                 Cellule cellule = model.getGrid()[y][x];
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                    gc.setFill(Color.BLACK);
+                    gc.setFill(Color.web("#403618"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    gc.setFill(Color.GREEN);
+                    gc.setFill(Color.web("#78DAED"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 } else {
-                    gc.setFill(Color.WHITE);
+                    gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 }
 
                 // Dessiner le joueur en temps que chemin
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
-                    gc.setFill(Color.BLUE);
-                    gc.setFill(Color.WHITE);
+                    gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 }
             }

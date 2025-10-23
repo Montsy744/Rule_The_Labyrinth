@@ -6,9 +6,42 @@ import fr.univlille.iut.sae.labyrinthe.view.NewProgressiveView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 public class StartController {
+
+    @FXML
+    private Button btnModeLibre;
+    @FXML
+    private Button btnModeProgression;
+    @FXML
+    private Button btnChargerProfil;
+    @FXML
+    private BorderPane panePrincipal;
+    @FXML
+    private Label title;
+
+    private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
+                                "-fx-font-size: 19px;" +
+                                "-fx-background-color: #404F39;" +
+                                "-fx-border-color: #000000;" +
+                                "-fx-border-radius: 10px;" +
+                                "-fx-border-width: 2px;";
+
+    @FXML
+    private void initialize() {
+        panePrincipal.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.png');"
+                                    + "-fx-background-repeat: no-repeat;"
+                                    + "-fx-background-position: center top;"
+                                    + "-fx-background-size: cover;");
+        title.setStyle("-fx-text-fill: #404F39;");
+        btnChargerProfil.setStyle(cssButton);
+        btnModeLibre.setStyle(cssButton);
+        btnModeProgression.setStyle(cssButton);
+    }
 
     /**
      * Permet de passer au mode libre.

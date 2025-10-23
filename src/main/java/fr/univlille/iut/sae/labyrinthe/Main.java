@@ -7,6 +7,9 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
+        primaryStage.setWidth(900);
+        primaryStage.setHeight(925);
+
         new StartView().show(primaryStage);
     }
 
