@@ -42,7 +42,9 @@ public class LoginController {
         // joueur trouvé -> continuer vers l'écran suivant
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartProgressiveView startProgressiveView = new StartProgressiveView();
-        // si besoin, passe l'objet Player à la vue suivante
-        startProgressiveView.show(stage);
+        StartProgressiveController controller = startProgressiveView.show(stage);
+        controller.setPlayer(p);
+
+        
     }
 }

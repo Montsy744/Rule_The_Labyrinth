@@ -131,6 +131,7 @@ public class MazeFreeController {
                 this.vueWindow = null;
                 this.isVueWindow = false;
             }
+            this.gameArea.requestFocus();
             
         });
 
