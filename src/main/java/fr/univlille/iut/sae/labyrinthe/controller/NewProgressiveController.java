@@ -16,6 +16,12 @@ public class NewProgressiveController {
     @FXML private TextField tfPseudo;
     @FXML private Label lblMessage;
 
+    /**
+     * Retourne à l'écran d'accueil.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -23,6 +29,16 @@ public class NewProgressiveController {
         startView.show(stage);
     }
 
+    /**
+     * Confirme la création d'un nouveau joueur et redirige vers l'écran de progression.
+     * <p>
+     * Vérifie que le pseudo est valide et non déjà pris. Si toutes les conditions
+     * sont remplies, le joueur est créé et sauvegardé.
+     * </p>
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void confirmer(ActionEvent event) throws Exception {
         String pseudo = tfPseudo.getText().trim();
