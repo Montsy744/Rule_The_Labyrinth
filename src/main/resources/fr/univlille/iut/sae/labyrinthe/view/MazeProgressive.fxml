@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.GridPane?>
 
 <BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController">
 
@@ -29,9 +30,13 @@
 
                 <Separator />
 
-                <Label fx:id="selectedLevelLabel" text="Niveau sélectionné : —"/>
+                <Label fx:id="selectedLevelLabel" alignment="CENTER" maxWidth="Infinity" text="Niveau sélectionné : —"/>
 
 
+                <Separator />
+
+                <Separator />
+                <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity" text="Bon courage a toi aventurier" />
                 <Separator />
 
                 <HBox alignment="CENTER_LEFT" spacing="16.0">
@@ -41,7 +46,7 @@
                         <Region HBox.hgrow="ALWAYS" />
                         <HBox alignment="CENTER" spacing="20.0">
                             <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="20.0" GridPane.columnIndex="1" layoutY="100">
                            <children>
                                       <Button onAction="#changeNiveau" text="Changer de niveau" />
                               <Label fx:id="txtNomEtape" alignment="CENTER">
