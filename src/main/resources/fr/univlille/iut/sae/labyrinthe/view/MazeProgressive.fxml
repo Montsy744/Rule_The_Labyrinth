@@ -49,11 +49,6 @@
                         <VBox alignment="CENTER" spacing="20.0" GridPane.columnIndex="1" layoutY="100">
                            <children>
                                       <Button onAction="#changeNiveau" text="Changer de niveau" />
-                              <Label fx:id="txtNomEtape" alignment="CENTER">
-                                 <font>
-                                    <Font size="14.0" />
-                                 </font>
-                              </Label>
                            </children>
                            <HBox.margin>
                               <Insets />
