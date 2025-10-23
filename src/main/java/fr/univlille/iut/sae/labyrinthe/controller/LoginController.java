@@ -18,12 +18,28 @@ public class LoginController {
     @FXML 
     private TextField pseudoField;
 
+    /**
+     * Retourne à l'écran d'accueil.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartView startView = new StartView();
         startView.show(stage);
     }
 
+    /**
+     * Permet à un joueur de se connecter avec son pseudo.
+     * <p>
+     * Si le pseudo est vide ou introuvable, un message d'erreur est affiché.
+     * Sinon, l'utilisateur est redirigé vers l'écran de progression.
+     * </p>
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void login(ActionEvent event) throws Exception {
         String pseudo = tfPseudo.getText().trim();
@@ -44,7 +60,5 @@ public class LoginController {
         StartProgressiveView startProgressiveView = new StartProgressiveView();
         StartProgressiveController controller = startProgressiveView.show(stage);
         controller.setPlayer(p);
-
-        
     }
 }
