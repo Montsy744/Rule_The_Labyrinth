@@ -2,12 +2,18 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.util.*;
 
-
+/**
+ * Classe utilitaire pour générer des labyrinthes de manière aléatoire ou par fusion de chemins.
+ */
 public class MazeGenerator {
 
-    // RANDOM
-    // Code de labyrinthe random
-
+    /**
+     * Initialise une grille vide de cellules de type chemin.
+     *
+     * @param width  largeur de la grille
+     * @param height hauteur de la grille
+     * @return grille initialisée avec des cellules de type chemin
+     */
     private static Cellule[][] initiateMaze(int width, int height) {
         Cellule[][] grid = new Cellule[height][width];
         for (int i = 0; i < height; i++) {
@@ -15,18 +21,19 @@ public class MazeGenerator {
                 grid[i][j] = new Cellule(Cellule.PATH_TYPE);
             }
         }
-
         return grid;
     }
 
+    /**
+     * Génère un labyrinthe aléatoire avec un pourcentage de murs donné.
+     *
+     * @param width        largeur du labyrinthe
+     * @param height       hauteur du labyrinthe
+     * @param percentWall  pourcentage de cellules à convertir en murs
+     * @return grille du labyrinthe avec murs aléatoires
+     */
     public static Cellule[][] addWallsAlea(int width, int height, int percentWall) {
-
-        Cellule[][] grid = new Cellule[height][width];
-        try {
-            grid = initiateMaze(width, height);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Cellule[][] grid = initiateMaze(width, height);
         Random rdm = new Random();
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
@@ -35,201 +42,181 @@ public class MazeGenerator {
                 }
             }
         }
-
-        Cellule[][] grid2 = wallContour(grid);
-
-        return grid2;
+        return wallContour(grid);
     }
 
+    /**
+     * Ajoute un contour de murs autour de la grille.
+     *
+     * @param grid grille à modifier
+     * @return grille avec contour de murs
+     */
     public static Cellule[][] wallContour(Cellule[][] grid) {
         for (int i = 0; i < grid.length; i++) {
             grid[i][0] = new Cellule(Cellule.WALL_TYPE);
             grid[i][grid[0].length - 1] = new Cellule(Cellule.WALL_TYPE);
         }
         for (int j = 0; j < grid[0].length; j++) {
-
             grid[0][j] = new Cellule(Cellule.WALL_TYPE);
-            grid[grid.length-1][j] = new Cellule(Cellule.WALL_TYPE);
+            grid[grid.length - 1][j] = new Cellule(Cellule.WALL_TYPE);
         }
-
         return grid;
     }
 
-    // PATH MERGING
-    // Code de labyrinthe par fusion de chemins
-
+    /**
+     * Génère un labyrinthe par fusion de chemins.
+     *
+     * @param w largeur du labyrinthe
+     * @param h hauteur du labyrinthe
+     * @return grille du labyrinthe généré
+     */
     public static Cellule[][] generateByPathMerging(int w, int h) {
-
         Cellule[][] grid = new Cellule[h][w];
-
-        int x, y;
-        Position mur;
-
         try {
             Cellule[][] tempGrid = initiateMaze(w, h);
-            // Créer des murs autour du labyrinthe
-            grid = addWallsPathMerging(tempGrid,w, h);
-            // Récupérer tout les mur et les mélanger aléatoirement
-            ArrayList<Position> listWall = getAllWalls(grid);
-
-            // Vérifier qu'il y a des murs à traiter
-            if (listWall.isEmpty()) {
-                System.out.println("Aucun mur trouvé !");
-                return grid;
-            }
-
-            listWall = shuffleWalls(listWall);
-            // Récupérer le nombre de chemin qui sont dans la labyrinthe grace a l'id le
-            // plus élevée
+            grid = addWallsPathMerging(tempGrid, w, h);
+            ArrayList<Position> listWall = shuffleWalls(getAllWalls(grid));
             int nbChemin = countUniquePathIds(grid);
-            // Boucle principale de la création du lab
 
-            /*grid = wallContour(grid);*/
-
-            while (nbChemin > 1) {
-                mur = listWall.get(0);
-                x = mur.getX();
-                y = mur.getY();
+            while (nbChemin > 1 && !listWall.isEmpty()) {
+                Position mur = listWall.remove(0);
+                int x = mur.getX();
+                int y = mur.getY();
 
                 if (grid[y][x + 1].getType().equals(Cellule.PATH_TYPE)
-                        && grid[y][x - 1].getType().equals(Cellule.PATH_TYPE)) {
-                    if (grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
-                        grid[y][x] = new Cellule(Cellule.PATH_TYPE);
-                        grid[y][x].setId(grid[y][x + 1].getId());
-                        fusionChemin(grid,
-                                grid[y][x - 1].getId(),
-                                grid[y][x + 1].getId(),
-                                new Position(x, y));
-                        nbChemin = nbChemin - 1;
-                    }
-                    listWall.remove(mur);
+                        && grid[y][x - 1].getType().equals(Cellule.PATH_TYPE)
+                        && grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
+                    grid[y][x] = new Cellule(Cellule.PATH_TYPE);
+                    grid[y][x].setId(grid[y][x + 1].getId());
+                    fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId(), mur);
+                    nbChemin--;
                 } else if (grid[y - 1][x].getType().equals(Cellule.PATH_TYPE)
-                        && grid[y + 1][x].getType().equals(Cellule.PATH_TYPE)) {
-                    if (grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
-                        grid[y][x] = new Cellule(Cellule.PATH_TYPE);
-                        grid[y][x].setId(grid[y + 1][x].getId());
-                        fusionChemin(grid,
-                                grid[y - 1][x].getId(),
-                                grid[y + 1][x].getId(),
-                                new Position(x, y));
-                        nbChemin = nbChemin - 1;
-                    }
-                    listWall.remove(mur);
-                } else {
-                    listWall.remove(mur);
+                        && grid[y + 1][x].getType().equals(Cellule.PATH_TYPE)
+                        && grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
+                    grid[y][x] = new Cellule(Cellule.PATH_TYPE);
+                    grid[y][x].setId(grid[y + 1][x].getId());
+                    fusionChemin(grid, grid[y - 1][x].getId(), grid[y + 1][x].getId(), mur);
+                    nbChemin--;
                 }
-
-                nbChemin = countUniquePathIds(grid);
             }
-            System.out.println(nbChemin);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
-
-
         return grid;
-
     }
 
+    /**
+     * Ajoute des murs en damier et initialise les identifiants des chemins.
+     *
+     * @param grid   grille à modifier
+     * @param width  largeur de la grille
+     * @param height hauteur de la grille
+     * @return grille modifiée
+     */
     public static Cellule[][] addWallsPathMerging(Cellule[][] grid, int width, int height) {
         int idx = 1;
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-
-                if (i % 2 == 0) {
+                if (i % 2 == 0 || j % 2 == 0) {
                     grid[i][j] = new Cellule(Cellule.WALL_TYPE);
-                } else if (j % 2 == 0) {
-                    grid[i][j] = new Cellule(Cellule.WALL_TYPE);
-                }
-
-                else {
-                    grid[i][j].setId(idx);
-                    idx++;
+                } else {
+                    grid[i][j].setId(idx++);
                 }
             }
         }
         return grid;
     }
 
+    /**
+     * Récupère toutes les positions de murs internes dans la grille.
+     *
+     * @param grid grille à analyser
+     * @return liste des positions de murs
+     */
     public static ArrayList<Position> getAllWalls(Cellule[][] grid) {
         ArrayList<Position> listWallPositions = new ArrayList<>();
-
-        for (int i = 0; i < grid.length; i++) {
-            for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j].getType().equals(Cellule.WALL_TYPE)
-                        && i != 0 && i != grid.length - 1
-                        && j != 0 && j != grid[0].length - 1) {
-                    Position pos = new Position(j, i);
-                    listWallPositions.add(pos);
-
+        for (int i = 1; i < grid.length - 1; i++) {
+            for (int j = 1; j < grid[i].length - 1; j++) {
+                if (grid[i][j].getType().equals(Cellule.WALL_TYPE)) {
+                    listWallPositions.add(new Position(j, i));
                 }
             }
         }
-
-
         return listWallPositions;
     }
 
+    /**
+     * Mélange aléatoirement une liste de positions de murs.
+     *
+     * @param listWall liste de murs à mélanger
+     * @return nouvelle liste mélangée
+     */
     public static ArrayList<Position> shuffleWalls(ArrayList<Position> listWall) {
-        ArrayList<Position> listShuffle = new ArrayList<Position>();
+        ArrayList<Position> listShuffle = new ArrayList<>();
         Random r = new Random();
-        int l = listWall.size();
-        int id;
-        for (int i = 0; i < l; i++) {
-            id = r.nextInt(listWall.size());
-            listShuffle.add(listWall.get(id));
-            listWall.remove(id);
+        while (!listWall.isEmpty()) {
+            int id = r.nextInt(listWall.size());
+            listShuffle.add(listWall.remove(id));
         }
-
         return listShuffle;
     }
 
+    /**
+     * Compte le nombre d'identifiants de chemins uniques dans la grille.
+     *
+     * @param grid grille à analyser
+     * @return nombre d'identifiants uniques
+     */
     private static int countUniquePathIds(Cellule[][] grid) {
         HashSet<Integer> ids = new HashSet<>();
-        for (int i = 0; i < grid.length; i++) {
-            for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j].getType().equals(Cellule.PATH_TYPE)) {
-                    ids.add(grid[i][j].getId());
+        for (Cellule[] row : grid) {
+            for (Cellule cell : row) {
+                if (cell.getType().equals(Cellule.PATH_TYPE)) {
+                    ids.add(cell.getId());
                 }
             }
         }
         return ids.size();
     }
 
+    /**
+     * Fusionne deux chemins en mettant à jour les identifiants dans la grille.
+     *
+     * @param grid   grille à modifier
+     * @param oldVal identifiant à remplacer
+     * @param newVal nouvel identifiant
+     * @param pos    position de départ
+     */
     private static void fusionChemin(Cellule[][] grid, int oldVal, int newVal, Position pos) {
-        Stack<Position> pile = new Stack<Position>();
-        Position p;
-        ArrayList<Position> neighborhood = new ArrayList<Position>();
+        Stack<Position> pile = new Stack<>();
         pile.push(pos);
         while (!pile.isEmpty()) {
-            p = pile.peek();
-            boolean newNeighbor = false;
-
-            neighborhood.clear();
-            neighborhood.add(new Position(p.getX() - 1, p.getY()));
-            neighborhood.add(new Position(p.getX() + 1, p.getY()));
-            neighborhood.add(new Position(p.getX(), p.getY() - 1));
-            neighborhood.add(new Position(p.getX(), p.getY() + 1));
-
-            for (Position neighbor : neighborhood) {
+            Position p = pile.pop();
+            for (Position neighbor : Arrays.asList(
+                    new Position(p.getX() - 1, p.getY()),
+                    new Position(p.getX() + 1, p.getY()),
+                    new Position(p.getX(), p.getY() - 1),
+                    new Position(p.getX(), p.getY() + 1))) {
                 int x = neighbor.getX();
                 int y = neighbor.getY();
-
                 if (x >= 0 && x < grid[0].length &&
-                        y >= 0 && y < grid.length &&
-                        grid[y][x].getId() == oldVal) {
+                    y >= 0 && y < grid.length &&
+                    grid[y][x].getId() == oldVal) {
                     grid[y][x].setId(newVal);
                     pile.push(neighbor);
-                    newNeighbor = true;
                 }
-            }
-
-            if (!newNeighbor) {
-                pile.pop();
             }
         }
     }
 
+    /**
+     * Réduit le nombre de murs dans la grille selon un pourcentage donné.
+     *
+     * @param grid        grille à modifier
+     * @param lWall       liste des positions de murs
+     * @param percentWall pourcentage de murs souhaité
+     * @return grille modifiée
+     */
     public static Cellule[][] gerePercentWall(Cellule[][] grid, ArrayList<Position> lWall, int percentWall) {
         Random r = new Random();
         int nbWallWant = (percentWall*lWall.size())/100;
