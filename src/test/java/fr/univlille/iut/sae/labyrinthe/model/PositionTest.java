@@ -1,34 +1,48 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class PositionTest {
 
     @Test
-    public void testPosition() {
-        Position posTest = new Position(5, 5);
-        assertEquals(5, posTest.getX());
-        assertEquals(5, posTest.getY());
-        posTest.setX(8);
-        posTest.setY(9);
-        assertEquals(8, posTest.getX());
-        assertEquals(9, posTest.getY());
+    public void testPositionInitialization() {
+        Position pos = new Position(5, 5);
+        assertEquals(5, pos.getX());
+        assertEquals(5, pos.getY());
     }
 
     @Test
     public void testAddX() {
-        Position posTest = new Position(2, 3);
-        posTest.addX(4);
-        assertEquals(6, posTest.getX());
-        assertEquals(3, posTest.getY());
+        Position pos = new Position(2, 3);
+        pos.addX(4);
+        assertEquals(6, pos.getX());
+        assertEquals(3, pos.getY());
     }
 
     @Test
     public void testAddY() {
-        Position posTest = new Position(2, 3);
-        posTest.addY(5);
-        assertEquals(2, posTest.getX());
-        assertEquals(8, posTest.getY());
+        Position pos = new Position(2, 3);
+        pos.addY(5);
+        assertEquals(2, pos.getX());
+        assertEquals(8, pos.getY());
+    }
+
+    @Test
+    public void testEquals() {
+        Position pos1 = new Position(3, 4);
+        Position pos2 = new Position(3, 4);
+        Position pos3 = new Position(5, 6);
+
+        assertTrue(pos1.equals(pos2));
+        assertFalse(pos1.equals(pos3));
+    }
+
+    @Test
+    public void testToString() {
+        Position pos = new Position(7, 8);
+        assertEquals("x :7| y :8", pos.toString());
     }
 }

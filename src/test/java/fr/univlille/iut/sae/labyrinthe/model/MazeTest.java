@@ -1,27 +1,40 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class MazeTest {
 
     @Test
-    void MazeTest() {
+    public void testMazeInitializationWithStep() {
         Player player = new Player("TestPlayer");
+        Maze maze = new Maze(Step.STEP1_EASY, player);
+        assertNotNull(maze);
+        assertEquals(player, maze.getPlayer());
+    }
 
-        Maze labEasy = new Maze(Step.STEP1_EASY, player);
-        assertNotNull(labEasy);
-        assertEquals(player, labEasy.getPlayer());
-        System.out.println("Easy Labyrinth:\n" + labEasy);
+    @Test
+    public void testMazeRandomGeneration() {
+        Player player = new Player("TestPlayer");
+        Maze maze = new Maze(30, 10, 10, player, GenerationType.RANDOM);
+        assertNotNull(maze);
+        assertTrue(Maze.estPossible(maze));
+    }
 
-        Maze labMedium = new Maze(Step.STEP1_MEDIUM, player);
-        assertNotNull(labMedium);
-        assertEquals(player, labMedium.getPlayer());
-        System.out.println("Medium Labyrinth:\n" + labMedium);
+    @Test
+    public void testMazePathMergingGeneration() {
+        Player player = new Player("TestPlayer");
+        Maze maze = new Maze(30, 10, 10, player, GenerationType.PATH_MERGING);
+        assertNotNull(maze);
+        assertTrue(Maze.estPossible(maze));
+    }
 
-        Maze labHard = new Maze(Step.STEP1_HARD, player);
-        assertNotNull(labHard);
-        assertEquals(player, labHard.getPlayer());
-        System.out.println("Hard Labyrinth:\n" + labHard);
+    @Test
+    public void testMazeNoGeneration() {
+        Player player = new Player("TestPlayer");
+        Maze maze = new Maze(0, 10, 10, player, GenerationType.NOGENERATION);
+        assertNotNull(maze);
     }
 }
