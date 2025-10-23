@@ -1,15 +1,18 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class StepTest {
 
     @Test
-    void testFromLevelAndDifficulty() {
+    public void testFromLevelAndDifficulty_ValidValues() {
         assertEquals(Step.STEP1_EASY, Step.fromLevelAndDifficulty(1, 1));
         assertEquals(Step.STEP2_HARD, Step.fromLevelAndDifficulty(2, 3));
-        // Test default fallback
+    }
+
+    @Test
+    public void testFromLevelAndDifficulty_InvalidValues() {
         assertEquals(Step.STEP1_EASY, Step.fromLevelAndDifficulty(3, 5));
     }
 
