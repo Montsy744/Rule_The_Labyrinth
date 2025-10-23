@@ -225,8 +225,8 @@ public class MazeFreeController {
             if (this.width <= 4 || this.height <= 4) {
                 statusLabel.setText("Les valeurs de X et Y doivent être supérieures à 4 pour générer un labyrinthe.");
                 return; 
-            } else if (this.percentWall > 100) {
-                statusLabel.setText("La valeur du pourcentage ne peut pas être supérieure à 100");
+            } else if (this.percentWall > 100 || this.percentWall < 0) {
+                statusLabel.setText("La valeur du pourcentage ne peut pas être supérieure à 100 ni être inférieure a 0");
                 return;
             }
             
