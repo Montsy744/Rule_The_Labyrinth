@@ -178,7 +178,7 @@ public class MazeProgressiveController {
 
         if (!isWall(nx, ny)) {
             model.getPlayer().seDeplacer(nx, ny);
-            statusLabel.setText("");
+            if (statusLabel != null) statusLabel.setText("");
             hitCount = 0;
             if (!isWindow) {
                 vue.dessiner();
