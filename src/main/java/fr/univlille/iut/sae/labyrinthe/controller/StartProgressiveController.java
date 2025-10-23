@@ -2,7 +2,6 @@ package fr.univlille.iut.sae.labyrinthe.controller;
 
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.MazeProgressiveView;
-import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

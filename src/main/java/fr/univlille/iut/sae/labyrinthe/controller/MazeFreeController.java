@@ -131,7 +131,6 @@ public class MazeFreeController {
         }
 
     }
-    private PauseTransition statusClearer;
 
     private void checkWin() {
         int x = model.getPlayer().getX();
@@ -149,6 +148,8 @@ public class MazeFreeController {
         }
     }
 
+    /*
+    private PauseTransition statusClearer;
     private void showWinMessage() {
         if (statusLabel == null) return;
         statusLabel.setText("GAGNÉ !");
@@ -156,7 +157,7 @@ public class MazeFreeController {
         statusClearer = new PauseTransition(Duration.seconds(1.5));
         statusClearer.setOnFinished(e -> statusLabel.setText(""));
         statusClearer.play();
-    }
+    }*/
 
     @FXML
     public void genererNewMaze() {
