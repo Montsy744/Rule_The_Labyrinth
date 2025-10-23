@@ -1,37 +1,44 @@
-# I6_SAE3.3 - Labyrinthe – Projet SAE 3.03
+# I6_SAE3.3 – Labyrinthe  
+### Projet universitaire – SAE 3.03  
+**BUT Informatique – Université de Lille**
 
-## Projet universitaire – BUT Informatique – Université de Lille
-> UE concernées :  
-> - R3.02 Développement efficace (UE2)  
-> - R3.03 Analyse (UE5 et UE6)  
-> - R3.04 Qualité de développement (UE1, UE2, UE6)
+> **Unités d’enseignement concernées :**  
+> - R3.02 – Développement efficace (UE2)  
+> - R3.03 – Analyse (UE5 & UE6)  
+> - R3.04 – Qualité du développement (UE1, UE2 & UE6)
 
 ---
 
 ## Présentation
 
-Ce projet consiste à développer un **jeu de labyrinthe** dans lequel un joueur doit atteindre la sortie en fonction de différents paramètres. Le jeu propose deux **modes de jeu** (mode libre et mode progression) avec des **défis variés** et une **difficulté évolutive**.
+Ce projet consiste à développer un **jeu de labyrinthe** dans lequel le joueur doit atteindre la sortie selon différents paramètres.  
+Deux **modes de jeu** sont proposés : un **mode libre** et un **mode progression**, chacun offrant des **défis variés** et une **difficulté évolutive**.
 
-Le labyrinthe est représenté sous forme de **grille rectangulaire** composée de cellules séparées par des murs. Il est généré aléatoirement tout en garantissant qu’un **chemin entre l’entrée et la sortie existe toujours**.
+Le labyrinthe est généré sous forme de **grille rectangulaire** composée de cellules séparées par des murs.  
+La génération est **aléatoire** tout en garantissant **l’existence d’un chemin entre l’entrée et la sortie**.
 
 ---
 
-## Modes de jeu
+## 🕹️ Modes de jeu
 
 ### Mode libre
-- Le joueur choisit :
-  - La **taille** du labyrinthe (Largeur, Hauteur)
-  - Le **pourcentage de murs**
-- L’objectif est de sortir du labyrinthe sans condition particulière.
+Le joueur peut définir :
+- La **taille** du labyrinthe (largeur et hauteur)
+- Le **pourcentage de murs**
+- Le **type de vue** souhaité
+
+L’objectif est simplement d’atteindre la sortie, sans contrainte particulière.
+
+---
 
 ### Mode progression
-- Le joueur est identifié par un **nom** et une **étape maximale atteinte**.
-- Chaque étape contient **3 défis** (facile, moyen, difficile) avec des contraintes croissantes :
-  - Pourcentage de murs (ex : 20%, 30%, 50%)
-  - Taille du labyrinthe
-  - Visibilité limitée (à partir de l’étape 3)
-- Le joueur doit réussir **au moins un défi par étape** pour débloquer la suivante.
-- Un **score** est calculé selon les réussites, les essais et l’efficacité du parcours.
+Le joueur est identifié par un **nom** et une **étape maximale atteinte**.  
+Chaque étape comporte **trois défis** (facile, moyen, difficile) avec des contraintes croissantes :
+- Pourcentage de murs (ex : 20 %, 30 %, 50 %)
+- Taille du labyrinthe
+- **Visibilité limitée** (à partir de l’étape 3)
+
+Pour débloquer l’étape suivante, le joueur doit réussir **au moins un défi par étape**.
 
 ---
 
@@ -41,118 +48,125 @@ Le labyrinthe est représenté sous forme de **grille rectangulaire** composée 
 labyrinthe/
 ├── Analyse/                                      # Documents d'analyse
 │   ├── rapport.pdf                               # Rapport principal
-│   └── markdown/                                 # Dossier contenant les notes et fichiers .md
+│   └── markdown/                                 # Notes et fichiers Markdown
 │
-├── src/                                          # Code source principal
-│   ├── main/                                     # Dossier main
-│   │   └── java/                                 # Dossier Java
-│   │       └── fr.univlille.iut.sae.labyrinthe/  # package du projet
-│   │           ├── controler/                    # Dossier de classe qui lie la vue et le model
-│   │           ├── model/                        # Dossier de classe des méthode du jeu
-│   │           ├── vue/                          # Dossier de classe de l'affichage
-│   │           └── Main.java                     # classe de lancement du jeu
+├── src/                                          # Code source
+│   ├── main/
+│   │   └── java/
+│   │       └── fr.univlille.iut.sae.labyrinthe/
+│   │           ├── controler/                    # Contrôleurs (liaison Vue/Modèle)
+│   │           ├── model/                        # Modèle (logique du jeu)
+│   │           ├── vue/                          # Vues (interface graphique)
+│   │           └── Main.java                     # Point d’entrée du programme
 │   │
 │   ├── tests/                                    # Tests unitaires
-│   ├── docs/                                     # Documentation technique et fonctionnelle
-│   ├── assets/                                   # Éventuels fichiers visuels ou de configuration
-│   ├── README.md                                 # Documentation du projet dev
-│   └── suivi.md                                  # Fichier de suivi du projet
+│   ├── docs/                                     # Documentation technique
+│   └── suivi.md                                  # Journal de suivi du développement
 │
-└── README.md                                     # README principal (vue d'ensemble projet)
-
+├── pom.xml                                       # Configuration Maven
+├── players.dat                                   # Sauvegarde des profils joueurs
+├── .gitignore                                    # Fichiers ignorés par Git
+└── README.md                                     # Présentation générale du projet
 ```
 
-### Fonctionnalités principales
+---
 
-- Génération aléatoire de labyrinthes avec :
-  - Taille personnalisée
-  - Pourcentage de murs défini
-  - Chemin garanti entre l’entrée et la sortie
-- Affichage du labyrinthe en console ou interface (selon avancement)
-- Deux modes de jeu complets
-- Suivi et sauvegarde de la progression du joueur
-- Calcul et affichage de statistiques et scores
-- Mode à vision limitée (étape 3)
-- [À venir] Autres défis dans le jalon 2
+## Fonctionnalités principales
+
+- **Génération aléatoire** de labyrinthes avec :
+  - Taille personnalisable  
+  - Pourcentage de murs défini  
+  - Chemin garanti entre entrée et sortie  
+- **Affichage du labyrinthe :**
+  - En **console** (pour les tests)
+  - En **JavaFX**, avec deux vues :
+    - **Vue libre** : labyrinthe complet visible  
+    - **Vue centrée** : affichage autour du joueur (fenêtre 3×3) + mini-carte du labyrinthe complet  
+- **Deux modes de jeu complets** (libre & progression)  
+- **Sauvegarde et suivi** de la progression du joueur  
+- [À venir] Nouveaux défis dans le **jalon 2**
 
 ---
 
 ## Tests
 
-Des tests sont fournis pour valider :
-
-- La génération de labyrinthes valides
-- L'existence d’un chemin entre entrée et sortie
-- Les règles de progression du joueur
-- Les règles de visibilité
-
+Des tests unitaires assurent la fiabilité du projet :
+- Validation de la génération du labyrinthe  
+- Vérification de l’existence d’un chemin entre entrée et sortie  
+- Respect des règles de progression du joueur  
+- Gestion de la visibilité et des contraintes
 
 ---
 
 ## Équipe projet
 
-| Nom               | 
-|-------------------|
-| Hugo Straseele    |
-| Valentino Paganin |
-| Martin Morenvillé |
-| Sewan Hamida      |
+| Nom               | Rôle / Participation |
+|-------------------|----------------------|
+| **Hugo Straseele**    | Développement global & conception |
+| **Valentino Paganin** | Développement & test |
+| **Martin Morenvillé** | Analyse & interface |
+| **Sewan Hamida**      | Défis & intégration |
 
-> Chaque membre participe au développement global et à la réflexion sur les défis.
+> L’ensemble des membres a contribué à la réflexion et au développement collectif du projet.
 
 ---
 
 ## Technologies
 
-- **Langage :** Java
-- **Librairies utilisées :**
-  - `random` pour la génération
-  - `Java.unit` pour les tests
-- **Environnement recommandé :** VS Code
+- **Langage :** Java  
+- **Bibliothèques :**
+  - `java.util.Random` pour la génération aléatoire  
+  - `org.junit` pour les tests unitaires  
+- **Outils :**
+  - **Maven** (compilation & exécution)
+  - **JavaFX** (interface graphique)
+  - **VS Code** (environnement recommandé)
 
 ---
 
 ## Livrables
 
-🔹 **Jalon 1**  
+### 🔹 Jalon 1
 - Implémentation du mode libre  
 - Implémentation des 2 premières étapes du mode progression  
-- Génération des labyrinthes avec pourcentage de murs  
-- Navigation du joueur dans le labyrinthe  
+- Génération des labyrinthes (pourcentage de murs personnalisable)  
+- Déplacement du joueur dans le labyrinthe  
 
-🔹 **Jalon 2 (à venir)**  
-- Étapes supplémentaires avec nouvelles contraintes  
-- Interface graphique ? (optionnel)  
-- Sauvegarde avancée et statistiques  
+### 🔹 Jalon 2 *(à venir)*
+- Nouvelles étapes et contraintes supplémentaires  
 
-🔹 **Rendu final**  
-- Code complet et documenté  
-- README final  
-- Dossier d’analyse  
-- Soutenance en semaine 48  
+### 🔹 Rendu final
+- Présentation et soutenance du projet complet  
 
 ---
 
-## Notes pédagogiques
+## Objectifs pédagogiques
 
-Ce projet vise à mettre en œuvre :
+Ce projet permet de mettre en pratique :
 
-- Des bonnes pratiques de développement (R3.02)
-- Des capacités d’analyse et de conception de solutions (R3.03)
-- Une approche qualité : code clair, maintenable, testé (R3.04)
+- Les **bonnes pratiques de développement** (R3.02)  
+- Les **capacités d’analyse et de conception** (R3.03)  
+- La **qualité logicielle** : code clair, structuré, maintenable et testé (R3.04)
 
-Il s'inscrit dans une logique de travail en équipe agile, avec deux jalons de rendu et une soutenance finale.
+Le travail s’effectue en **équipe agile**, avec deux jalons de rendu et une **soutenance finale**.
 
 ---
+
 ## Lancer le projet
-```bash
-# pour compiler le projet 
-javac -d target -sourcepath src src/main/java/fr/univlille/iut/sae/labyrinthe/**/*.java
 
-#pour le lancer
-java -cp target main.java.fr.univlille.iut.sae.labyrinthe.model.Labyrinth
+Le projet utilise **Maven** pour la compilation et l’exécution.
+
+```bash
+# Compiler le projet
+mvn clean compile
+
+# Lancer l’interface JavaFX
+mvn clean javafx:run
+```
+
 ---
 
 ## Licence
 
-Projet réalisé dans un cadre universitaire – non destiné à une utilisation commerciale.
+Projet réalisé dans le cadre du BUT Informatique à l’Université de Lille.  
+**Usage pédagogique uniquement – non destiné à un usage commercial.**
