@@ -32,19 +32,32 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
+<!--
+    Fichier FXML pour la vue changeNiveau.
+
+    Cette vue permet à l'utilisateur de choisir un niveau.
+    Elle inclut :
+    - Un titre principal.
+    - Une structure de base pour ajouter des éléments supplémentaires si nécessaire.
+-->
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
-   <top>
-      <Label text="Choisissez votre niveau" BorderPane.alignment="CENTER" />
-   </top>
-   <opaqueInsets>
-      <Insets />
-   </opaqueInsets>
-   <padding>
-      <Insets bottom="20.0" top="20.0" />
-   </padding>
+
+    <!-- Section supérieure : Titre de la vue -->
+    <top>
+        <Label text="Choisissez votre niveau" BorderPane.alignment="CENTER" />
+    </top>
+
+    <!-- Marges pour la vue -->
+    <opaqueInsets>
+        <Insets />
+    </opaqueInsets>
+    <padding>
+        <Insets bottom="20.0" top="20.0" />
+    </padding>
 </BorderPane>
