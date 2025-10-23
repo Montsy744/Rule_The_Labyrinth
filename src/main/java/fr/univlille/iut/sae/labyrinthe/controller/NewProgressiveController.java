@@ -15,8 +15,6 @@ public class NewProgressiveController {
 
     @FXML private TextField tfPseudo;
     @FXML private Label lblMessage;
-    @FXML 
-    private TextField pseudoField;
 
     @FXML
     public void goHome(ActionEvent event) throws Exception {
@@ -53,7 +51,8 @@ public class NewProgressiveController {
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartProgressiveView startProgressiveView = new StartProgressiveView();
-        startProgressiveView.show(stage);
+        StartProgressiveController controller = startProgressiveView.show(stage);
+        controller.setPlayer(newPlayer);
     }
 }
 
