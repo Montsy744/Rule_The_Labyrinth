@@ -35,7 +35,7 @@
                         <Button fx:id="btnGenerer" onAction="#genererNewMaze" text="Générer" />
                     </children>
                 </HBox>
-                <VBox alignment="CENTER" spacing="8.0">
+                <HBox alignment="CENTER" spacing="8.0">
                     <children>
                         <HBox alignment="CENTER" spacing="10.0">
                             <children>
@@ -51,12 +51,12 @@
                         </HBox>
                         <HBox alignment="CENTER" spacing="10.0">
                             <children>
-                                <Label text="% :" />
+                                <Label text="pourcentage :" />
                                 <TextField fx:id="tfP" prefWidth="80.0" promptText="ex : 100" />
                             </children>
                         </HBox>
                     </children>
-                </VBox>
+                </HBox>
             </children>
         </VBox>
     </bottom>
