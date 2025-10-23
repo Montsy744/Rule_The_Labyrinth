@@ -1,6 +1,20 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
-import fr.univlille.iut.sae.labyrinthe.model.*;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+import fr.univlille.iut.sae.labyrinthe.model.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
+import fr.univlille.iut.sae.labyrinthe.model.Maze;
+import fr.univlille.iut.sae.labyrinthe.model.Player;
+import fr.univlille.iut.sae.labyrinthe.model.Step;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.animation.PauseTransition;
@@ -11,17 +25,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.stage.Stage;
-import javafx.scene.layout.StackPane;
-import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.*;
 
 public class MazeProgressiveController {
 
@@ -76,6 +84,9 @@ public class MazeProgressiveController {
         return false;
     }
 
+    /**
+     * Met à jour l'état des boutons radio en fonction de la progression du joueur.
+     */
     private void updateLockState() {
         boolean unlocked = isStep2Unlocked();
         if (rbS2Easy   != null) rbS2Easy.setDisable(!unlocked);
@@ -107,6 +118,11 @@ public class MazeProgressiveController {
         }
     }
 
+    /**
+     * Définit le joueur actuel et met à jour les informations liées à sa progression.
+     * 
+     * @param player le joueur à définir
+     */
     public void setPlayer(Player player) {
         this.player = player;
 
@@ -123,6 +139,12 @@ public class MazeProgressiveController {
         updateLockState();
     }
 
+    /**
+     * Retourne à l'écran d'accueil.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -130,6 +152,12 @@ public class MazeProgressiveController {
         startView.show(stage);
     }
 
+    /**
+     * Initialise le contrôleur et configure les étapes disponibles.
+     * <p>
+     * Cette méthode est appelée automatiquement après le chargement de la vue.
+     * </p>
+     */
     @FXML
     public void initialize() {
         chargerPhrases();
@@ -192,6 +220,13 @@ public class MazeProgressiveController {
         return Cellule.WALL_TYPE.equals(model.getGrid()[y][x].getType());
     }
 
+    /**
+     * Vérifie si le joueur a atteint l'objectif du labyrinthe.
+     * <p>
+     * Si l'objectif est atteint, met à jour l'état de progression du joueur et
+     * génère un nouveau labyrinthe.
+     * </p>
+     */
     private void checkWin() {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
@@ -233,6 +268,16 @@ public class MazeProgressiveController {
         afficherPhraseAleatoire();
     }
 
+    /**
+     * Tente de déplacer le joueur dans une direction donnée.
+     * <p>
+     * Si le déplacement est possible, met à jour la position du joueur et vérifie
+     * si l'objectif est atteint.
+     * </p>
+     * 
+     * @param dx déplacement en x
+     * @param dy déplacement en y
+     */
     private void tryMove(int dx, int dy, boolean isWindow) {
         int cx = model.getPlayer().getX();
         int cy = model.getPlayer().getY();
@@ -263,6 +308,9 @@ public class MazeProgressiveController {
 
     }
 
+    /**
+     * Génère un nouveau labyrinthe pour l'étape actuelle.
+     */
     public void genererNewMaze() {
         try {
             int percentWall = this.currentStep.getPercentWall();
@@ -289,6 +337,11 @@ public class MazeProgressiveController {
     }
 
 
+    /**
+     * Change le niveau sélectionné par le joueur.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     */
     @FXML
     public void changeNiveau(ActionEvent e) {
         currentStep = pendingStep;
@@ -306,6 +359,11 @@ public class MazeProgressiveController {
         }
     }
 
+    /**
+     * Met à jour l'étiquette affichant le niveau sélectionné.
+     * 
+     * @param step l'étape sélectionnée
+     */
     private void updateSelectedLabel(Step step) {
         if (selectedLevelLabel == null || step == null) return;
 
