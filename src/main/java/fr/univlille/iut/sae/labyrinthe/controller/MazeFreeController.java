@@ -36,17 +36,19 @@ public class MazeFreeController {
     @FXML
     private TextField tfY;
     @FXML
+    private TextField tfP;
+    @FXML
     private Label statusLabel;
     @FXML 
     private BorderPane gamePane;
     
     private Maze model;
     private MazeViewFX vue;
-
-    private int width = 20, height = 20, percentWall = 50;
+    private int width = 20, height = 20, percentWall = 100; //valeur par defaut
     private GenerationType type = GenerationType.PATH_MERGING;
 
     private int hitCount = 0;
+
     //pour les phrases du csv
     private List<String> phrases = new ArrayList<>();
     private Random random = new Random();
@@ -159,17 +161,35 @@ public class MazeFreeController {
     @FXML
     public void genererNewMaze() {
         try {
-            if (this.tfX.getText().isEmpty() || Integer.parseInt(this.tfX.getText()) <= 4 ||
-                this.tfY.getText().isEmpty() || Integer.parseInt(this.tfY.getText()) <= 4) {
-                    statusLabel.setText("Les valeurs de X et Y doivent être non nulles et supérieures/égales à 4 pour générer un labyrinthe.");
-                    return;
-                }
-
-            this.width = Integer.parseInt(this.tfX.getText());
-            this.height = Integer.parseInt(this.tfY.getText());
-
+            if (this.tfY.getText().isEmpty()) {
+                this.height = 20; // valeur par défaut
+            } else {
+                this.height = Integer.parseInt(this.tfY.getText());
+            }
+            
+            if (this.tfX.getText().isEmpty()) {
+                this.width = 20; // valeur par défaut
+            } else {
+                this.width = Integer.parseInt(this.tfX.getText());
+            }
+            
+            if (this.tfP.getText().isEmpty()) {
+                this.percentWall = 100; // valeur par défaut
+            } else {
+                this.percentWall = Integer.parseInt(this.tfP.getText());
+            }
+            
+            if (this.width <= 4 || this.height <= 4) {
+                statusLabel.setText("Les valeurs de X et Y doivent être supérieures à 4 pour générer un labyrinthe.");
+                return; 
+            } else if (this.percentWall > 100) {
+                statusLabel.setText("La valeur du pourcentage ne peut pas être supérieure à 100");
+                return;
+            }
+            
             this.model = new Maze(this.percentWall, this.width/2, this.height/2, this.type);
             this.vue = new MazeViewFX(model);
+            statusLabel.setText("Génération ...");
 
             this.gameArea.getChildren().clear();
             this.gameArea.getChildren().add(vue); 

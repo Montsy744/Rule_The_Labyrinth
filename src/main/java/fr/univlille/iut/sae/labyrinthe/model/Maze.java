@@ -6,6 +6,7 @@
 
     public class Maze {
         private int percentWall;
+        private ArrayList<Position> centPercentWall;
         private int width;
         private int height;
         private Cellule[][] grid;
@@ -45,6 +46,8 @@
                     this.endPosition = new Position(this.width - 2,this.height -2);
                     this.grid = MazeGenerator.generateByPathMerging(this.width, this.height);
                     this.grid[this.endPosition.getY()][this.endPosition.getX()] = new Cellule(Cellule.END_TYPE);
+                    this.centPercentWall = MazeGenerator.getAllWalls(this.grid);
+                    this.grid = MazeGenerator.gerePercentWall(this.grid, this.centPercentWall, this.percentWall);
                     break;
 
                 // aucune génération.

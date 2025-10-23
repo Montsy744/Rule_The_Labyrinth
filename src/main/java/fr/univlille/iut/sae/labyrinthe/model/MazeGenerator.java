@@ -2,6 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.util.*;
 
+
 public class MazeGenerator {
 
     // RANDOM
@@ -135,7 +136,7 @@ public class MazeGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
 
-                 if (i % 2 == 0) {
+                if (i % 2 == 0) {
                     grid[i][j] = new Cellule(Cellule.WALL_TYPE);
                 } else if (j % 2 == 0) {
                     grid[i][j] = new Cellule(Cellule.WALL_TYPE);
@@ -227,6 +228,23 @@ public class MazeGenerator {
                 pile.pop();
             }
         }
+    }
+
+    public static Cellule[][] gerePercentWall(Cellule[][] grid, ArrayList<Position> lWall, int percentWall) {
+        Random r = new Random();
+        int nbWallWant = (percentWall*lWall.size())/100;
+        int idx, x, y;
+
+        while(lWall.size() > nbWallWant){
+            idx = r.nextInt(lWall.size());
+            x = lWall.get(idx).getX();
+            y = lWall.get(idx).getY();
+
+            grid[y][x] = new Cellule(Cellule.PATH_TYPE);
+            lWall.remove(idx);
+        }
+        
+        return grid;
     }
 
 
