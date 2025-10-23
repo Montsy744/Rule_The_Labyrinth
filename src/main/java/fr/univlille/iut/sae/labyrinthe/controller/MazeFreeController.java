@@ -1,25 +1,5 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
-import fr.univlille.iut.sae.labyrinthe.view.StartView;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
-import javafx.scene.input.KeyEvent;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
-import javafx.scene.input.KeyCode;
-
-import fr.univlille.iut.sae.labyrinthe.model.Maze;
-import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
-import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
-import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
-
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -28,6 +8,24 @@ import java.util.List;
 import java.util.Random;
 
 import fr.univlille.iut.sae.labyrinthe.model.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
+import fr.univlille.iut.sae.labyrinthe.model.Maze;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
+import fr.univlille.iut.sae.labyrinthe.view.StartView;
+import javafx.animation.PauseTransition;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class MazeFreeController {
     
@@ -140,11 +138,29 @@ public class MazeFreeController {
         windowVue.setManaged(false);
     }
 
+    /**
+     * Vérifie si une position donnée correspond à un mur dans le labyrinthe.
+     * 
+     * @param x la coordonnée x de la position
+     * @param y la coordonnée y de la position
+     * @return true si la position est un mur, false sinon
+     */
     private boolean isWall(int x, int y) {
         if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth()) return true;
         return Cellule.WALL_TYPE.equals(model.getGrid()[y][x].getType());
     }
 
+    /**
+     * Tente de déplacer le joueur dans une direction donnée.
+     * <p>
+     * Si le déplacement est possible, met à jour la position du joueur et la vue.
+     * Si le déplacement est bloqué par un mur, affiche un message approprié.
+     * </p>
+     * 
+     * @param dx déplacement en x
+     * @param dy déplacement en y
+     * @param isWindow indique si la vue en mode fenêtre est activée
+     */
     private void tryMove(int dx, int dy, boolean isWindow) {
         int cx = model.getPlayer().getX();
         int cy = model.getPlayer().getY();
@@ -160,7 +176,6 @@ public class MazeFreeController {
             } else if (isWindow && vueWindow != null) {
                 vueWindow.update();
             }
-            
             checkWin();
         } else {
             if(hitCount == 20) {
@@ -170,9 +185,7 @@ public class MazeFreeController {
                 ++hitCount;
                 changerMessage();
             }
-            
         }
-
     }
 
     private void checkWin() {
