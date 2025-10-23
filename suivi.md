@@ -96,16 +96,20 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
   - affichage du labyrinth dans la **vue**
   - participation a la **modification de la taille** du lab depuis la vue
   - Code pour **déplacer le joueur**
+  - Code pour pouvoir **choisir le pourcentage de mur** du lab 
+  - Code pour pouvoir changer de vue : choix entre vue compléte ou vue fenetre.
 
 - **Valentino Paganin :**
   - participation a la **modification de la taille** du lab depuis la vue
   - indication des taches restantes pour le reste de l'équipe
   - résolution de bug
+  - Code pour faire passer le player entre les page fxml
 
 - **Martin Morenvillé :**
   - résolution de **bug sur les tests**
+  - Code de **sérialisation** du joueur
 
 - **Sewan Hamida :**
-  - amélioration du déplacement sur le labyrinthe
-  - résolution de bugs sur la vue, les murs
+  - **amélioration du déplacement** sur le labyrinthe
+  - **résolution de bugs** sur la vue, on peut plus traversé les murs.
 ***
