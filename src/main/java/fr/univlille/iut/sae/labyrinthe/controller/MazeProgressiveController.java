@@ -1,29 +1,43 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.model.*;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 import javafx.scene.layout.StackPane;
-import fr.univlille.iut.sae.labyrinthe.model.Maze;
-import fr.univlille.iut.sae.labyrinthe.model.Step;
-import fr.univlille.iut.sae.labyrinthe.model.Player;
-import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.util.Duration;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class MazeProgressiveController {
 
-    @FXML
-    private Button btnChangeNiv;
+    @FXML private RadioButton rbS1Easy, rbS1Medium, rbS1Hard;
+    @FXML private RadioButton rbS2Easy, rbS2Medium, rbS2Hard;
+
 
     @FXML
     private Button btnChangeDiff;
 
+    private int hitCount = 0;
+
+    private MazeViewWindowFX vueWindow;
+
     @FXML
     private StackPane gameArea;
+
+    private String defaultStatusText;
 
     @FXML
     private Label txtNomEtape, statusLabel;
@@ -34,6 +48,14 @@ public class MazeProgressiveController {
 
     private GenerationType type = GenerationType.PATH_MERGING;
     private Step actualStep;
+
+    @FXML private ToggleGroup allStepsGroup;
+    @FXML private Label selectedLevelLabel;
+
+    private Step currentStep = Step.STEP1_EASY;
+    private Step pendingStep = currentStep;
+    private final Map<RadioButton, Step> rbToStep = new HashMap<>();
+
 
     public void setPlayer(Player player) {
         this.player = player;
@@ -54,17 +76,130 @@ public class MazeProgressiveController {
         startView.show(stage);
     }
 
-    @FXML //lancement automatique au chargement du FXML
-    public void initialize() {
-        
-    }
-
     @FXML
-    public void changeNiveau(ActionEvent event) throws Exception {
-        
+    public void initialize() {
+        // 1️⃣ Lier les boutons radio aux étapes
+        rbToStep.put(rbS1Easy,   Step.STEP1_EASY);
+        rbToStep.put(rbS1Medium, Step.STEP1_MEDIUM);
+        rbToStep.put(rbS1Hard,   Step.STEP1_HARD);
+
+        rbToStep.put(rbS2Easy,   Step.STEP2_EASY);
+        rbToStep.put(rbS2Medium, Step.STEP2_MEDIUM);
+        rbToStep.put(rbS2Hard,   Step.STEP2_HARD);
+
+        // 2️⃣ Coche le bon bouton par défaut
+        selectRadioFor(currentStep);
+        pendingStep = currentStep;
+
+        // 3️⃣ Met à jour le label de sélection
+        updateSelectedLabel(pendingStep);
+
+        // 4️⃣ Initialise une grille correspondant à l’étape actuelle
+        applyStep(currentStep, false);
+
+        // 5️⃣ Texte par défaut du label de statut (pour "GAGNÉ !" ensuite)
+        if (statusLabel != null && (defaultStatusText == null || defaultStatusText.isEmpty())) {
+            defaultStatusText = statusLabel.getText();
+        }
+
+        // 6️⃣ Focus sur la zone de jeu (empêche les flèches d’aller sur les boutons)
+        gameArea.setFocusTraversable(true);
+        gameArea.requestFocus();
+        gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
+
+        // 7️⃣ Gestion du clavier (même code que le mode libre)
+        gameArea.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.Z) {
+                tryMove(0, -1, false);
+                e.consume();
+                return;
+            }
+            if (e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.S) {
+                tryMove(0, 1, false);
+                e.consume();
+                return;
+            }
+            if (e.getCode() == KeyCode.LEFT || e.getCode() == KeyCode.Q) {
+                tryMove(-1, 0, false);
+                e.consume();
+                return;
+            }
+            if (e.getCode() == KeyCode.RIGHT || e.getCode() == KeyCode.D) {
+                tryMove(1, 0, false);
+                e.consume();
+            }
+
+        });
+
+        // 8️⃣ (Optionnel) désactive le focus sur les boutons
+        if (btnChangeDiff != null) btnChangeDiff.setFocusTraversable(false);
+        if (rbS1Easy != null) rbS1Easy.setFocusTraversable(false);
+        if (rbS1Medium != null) rbS1Medium.setFocusTraversable(false);
+        if (rbS1Hard != null) rbS1Hard.setFocusTraversable(false);
+        if (rbS2Easy != null) rbS2Easy.setFocusTraversable(false);
+        if (rbS2Medium != null) rbS2Medium.setFocusTraversable(false);
+        if (rbS2Hard != null) rbS2Hard.setFocusTraversable(false);
     }
 
-    
+
+    private boolean isWall(int x, int y) {
+        if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth()) return true;
+        return Cellule.WALL_TYPE.equals(model.getGrid()[y][x].getType());
+    }
+
+    private void checkWin() {
+        int x = model.getPlayer().getX();
+        int y = model.getPlayer().getY();
+        if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
+            if (statusLabel != null) statusLabel.setText("GAGNÉ !");
+            PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
+            delay.setOnFinished(e -> {
+                if (statusLabel != null) statusLabel.setText("");
+                genererNewMaze();
+                gameArea.setFocusTraversable(true);
+                gameArea.requestFocus();
+            });
+            delay.play();
+        }
+    }
+
+    private void changerMessage() {
+        // tu peux reprendre celui du mode libre, exemple :
+        if (statusLabel != null && hitCount % 5 == 0) {
+            statusLabel.setText("Aïe, encore un mur !");
+        }
+    }
+
+    private void tryMove(int dx, int dy, boolean isWindow) {
+        int cx = model.getPlayer().getX();
+        int cy = model.getPlayer().getY();
+        int nx = cx + dx;
+        int ny = cy + dy;
+
+        if (!isWall(nx, ny)) {
+            model.getPlayer().seDeplacer(nx, ny);
+            statusLabel.setText("");
+            hitCount = 0;
+            if (!isWindow) {
+                vue.dessiner();
+            } else if (isWindow && vueWindow != null) {
+                vueWindow.update();
+            }
+
+            checkWin();
+        } else {
+            if(hitCount == 20) {
+                if (statusLabel != null) statusLabel.setText("Non mais la t'abuse frérot c'est un mur tu vas pas passer");
+                ++hitCount;
+            } else {
+                ++hitCount;
+                changerMessage();
+            }
+
+        }
+
+    }
+
     public void genererNewMaze() {
         try {
             int percentWall = this.actualStep.getPercentWall();
@@ -72,8 +207,8 @@ public class MazeProgressiveController {
             int heigth = this.actualStep.getHeight();
 
             this.model = new Maze (percentWall, width, heigth, this.type);
-            this.vue = new MazeViewFX(model); 
-            this.gameArea.getChildren().add(vue); 
+            this.vue = new MazeViewFX(model);
+            this.gameArea.getChildren().setAll(vue);
         } catch (Exception e){
             System.out.println(e.getMessage());
         }
@@ -81,4 +216,111 @@ public class MazeProgressiveController {
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
     }
+
+    @FXML
+    private void onDifficultySelected(ActionEvent e) {
+        if (!(e.getSource() instanceof RadioButton rb)) return;
+        Step chosen = rbToStep.get(rb);
+        if (chosen == null) return;
+        pendingStep = chosen;
+        updateSelectedLabel(pendingStep);
+    }
+
+
+    @FXML
+    public void changeNiveau(ActionEvent e) {
+        currentStep = pendingStep;
+        applyStep(currentStep, true);
+        selectRadioFor(currentStep);
+        updateSelectedLabel(currentStep);
+        gameArea.setFocusTraversable(true);
+        gameArea.requestFocus();
+    }
+
+    private void selectRadioFor(Step step) {
+        for (Map.Entry<RadioButton, Step> e : rbToStep.entrySet()) {
+            e.getKey().setSelected(e.getValue() == step);
+        }
+    }
+
+    private void updateSelectedLabel(Step step) {
+        if (selectedLevelLabel == null || step == null) return;
+
+        String diffText = switch (step) {
+            case STEP1_EASY,  STEP2_EASY  -> "EASY";
+            case STEP1_MEDIUM,STEP2_MEDIUM-> "MEDIUM";
+            case STEP1_HARD,  STEP2_HARD  -> "HARD";
+        };
+        int stepNum = switch (step) {
+            case STEP1_EASY, STEP1_MEDIUM, STEP1_HARD -> 1;
+            default -> 2;
+        };
+
+        // TODO: relier à votre vrai état de progression
+        boolean completed = false;
+
+        selectedLevelLabel.setText(
+                "Niveau sélectionné : Step " + stepNum + " – " + diffText +
+                        " (" + (completed ? "complété" : "non complété") + ")"
+        );
+    }
+
+    private void applyStep(Step step, boolean withFeedback) {
+        if (step == null) return;
+
+        int w = step.getWidth();
+        int h = step.getHeight();
+        double percent = step.getPercentWall();
+        this.model = new Maze((int) percent, w, h, this.type);
+
+        this.vue = new MazeViewFX(this.model);
+        this.gameArea.getChildren().setAll(this.vue);
+        gameArea.setFocusTraversable(true);
+        gameArea.requestFocus();
+        if (withFeedback && statusLabel != null) {
+            statusLabel.setText("Niveau appliqué : " + w + "x" + h + " (" + percent + "% murs)");
+        }
+        if (txtNomEtape != null) {
+            txtNomEtape.setText("Étape actuelle : " + step.getToString());
+        }
+        gameArea.setFocusTraversable(true);
+        gameArea.requestFocus();
+    }
+
+
+    private void selectRadio(int step, String diff) {
+        RadioButton target = switch (step + "-" + diff) {
+            case "1-Easy"   -> rbS1Easy;
+            case "1-Medium" -> rbS1Medium;
+            case "1-Hard"   -> rbS1Hard;
+            case "2-Easy"   -> rbS2Easy;
+            case "2-Medium" -> rbS2Medium;
+            case "2-Hard"   -> rbS2Hard;
+            default -> null;
+        };
+        if (target != null) target.setSelected(true);
+    }
+
+    private void updateSelectedLabel(int step, String diff) {
+        boolean completed = false;
+        if (selectedLevelLabel != null) {
+            selectedLevelLabel.setText(
+                    "Niveau sélectionné : Step " + step + " - " + diff +
+                            " (" + (completed ? "complété" : "non complété") + ")"
+            );
+        }
+    }
+
+    private int[] parseStepDiffFromId(String fxId) {
+        if (fxId == null) return null;
+        // attend rbS{1..3}{Easy|Medium|Hard}
+        if (!fxId.startsWith("rbS")) return null;
+        int step = Character.getNumericValue(fxId.charAt(3));
+        int idx  = fxId.endsWith("Easy") ? 1 : fxId.endsWith("Medium") ? 2 : fxId.endsWith("Hard") ? 3 : 0;
+        if (step < 1 || step > 3 || idx == 0) return null;
+        return new int[]{step, idx};
+    }
+
+
+
 }
