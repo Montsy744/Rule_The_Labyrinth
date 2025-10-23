@@ -16,6 +16,11 @@ public class StartProgressiveController {
     @FXML
     private Label pseudoLabel;
 
+    /**
+     * Définit le joueur actuel et met à jour le label pseudo si nécessaire.
+     * 
+     * @param player le joueur à définir
+     */
     public void setPlayer(Player player) {
         this.player = player;
         if (pseudoLabel != null) {
@@ -23,6 +28,12 @@ public class StartProgressiveController {
         }
     }
     
+    /**
+     * Retourne à l'écran d'accueil.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -30,12 +41,18 @@ public class StartProgressiveController {
         startView.show(stage);
     }
 
+    /**
+     * Passe à l'écran du labyrinthe progressif.
+     * 
+     * @param event l'événement déclenché par l'utilisateur
+     * @throws Exception si une erreur survient lors du chargement de la vue
+     */
     @FXML
     public void goMaze(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            MazeProgressiveView MazeProgressiveView = new MazeProgressiveView();
-            MazeProgressiveController controller = MazeProgressiveView.show(stage);
-            controller.setPlayer(player);
+        MazeProgressiveView MazeProgressiveView = new MazeProgressiveView();
+        MazeProgressiveController controller = MazeProgressiveView.show(stage);
+        controller.setPlayer(player);
     }
 
     /*
