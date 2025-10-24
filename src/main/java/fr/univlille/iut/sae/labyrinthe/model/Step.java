@@ -12,12 +12,12 @@ package fr.univlille.iut.sae.labyrinthe.model;
  * - une description textuelle lisible (toString)
  */
 public enum Step {
-    STEP1_EASY(1, 1, 20, 10, 10, "étape 1, niveau facile"),
-    STEP1_MEDIUM(1, 2, 40, 25, 15,"étape 1, niveau moyen"),
-    STEP1_HARD(1, 3, 60, 30, 15,"étape 1, niveau difficile"),
-    STEP2_EASY(2, 1, 20, 40, 40,"étape 2, niveau facile"),
-    STEP2_MEDIUM(2, 2, 40, 40, 40,"étape 2, niveau moyen"),
-    STEP2_HARD(2, 3, 60, 40, 40,"étape 2, niveau difficile");
+    STEP1_EASY(1, 1, 40, 10, 10, "étape 1, niveau facile"),
+    STEP1_MEDIUM(1, 2, 60, 25, 15,"étape 1, niveau moyen"),
+    STEP1_HARD(1, 3, 100, 30, 15,"étape 1, niveau difficile"),
+    STEP2_EASY(2, 1, 40, 30, 20,"étape 2, niveau facile"),
+    STEP2_MEDIUM(2, 2, 60, 35, 35,"étape 2, niveau moyen"),
+    STEP2_HARD(2, 3, 100, 40, 40,"étape 2, niveau difficile");
 
     /**
      * Numéro de l'étape.
