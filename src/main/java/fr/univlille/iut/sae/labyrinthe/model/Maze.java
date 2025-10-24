@@ -1,6 +1,6 @@
-    package fr.univlille.iut.sae.labyrinthe.model;
+package fr.univlille.iut.sae.labyrinthe.model;
 
-    import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
@@ -190,36 +190,6 @@ public class Maze implements MazeObservable {
     }
 
     /**
-     * Retourne une représentation textuelle du labyrinthe en console.
-     * <p>
-     * Utilisé principalement pour les tests unitaires et le débogage.
-     * </p>
-     *
-     * @return une chaîne représentant le labyrinthe.
-     */
-    @Override
-    public String toString() {
-        String display = "";
-
-        for (int i = 0; i < this.height; i++) {
-            for (int j = 0; j < this.width; j++) {
-                if (this.player.getX() == j && this.player.getY() == i)
-                    display = display + "🚶 ";
-                else if (this.grid[i][j].getType().equals(Cellule.PATH_TYPE))
-                    display = display + "   ";
-                else if (this.grid[i][j].getType().equals(Cellule.WALL_TYPE))
-                    display = display + "■  ";
-                else if (this.grid[i][j].getType().equals(Cellule.END_TYPE))
-                    display = display + "🏁  ";
-                else
-                    display = display + "P ";
-            }
-            display = display + "\n";
-        }
-        return display;
-    }
-
-    /**
      * Vérifie si un labyrinthe est résolvable, c’est-à-dire s’il existe un chemin
      * entre la position du joueur et la sortie.
      *
@@ -267,32 +237,5 @@ public class Maze implements MazeObservable {
         return false;
     }
 
-    /**
-     * Méthode de test principale affichant différents labyrinthes
-     * selon le mode de génération et la difficulté.
-     *
-     * @param args arguments de ligne de commande (non utilisés)
-     */
-        public static void main(String[] args) {
-
-            System.out.println("===========================Génération aléatoire===========================");
-            Player p = new Player("Bob");
-            Maze lab = new Maze(Step.STEP1_EASY, p);
-            System.out.println(lab);
-            lab = new Maze(Step.STEP1_MEDIUM, p);
-            System.out.println(lab);
-
-            lab = new Maze(Step.STEP1_HARD, p);
-            System.out.println(lab);
-
-            System.out.println("===========================Génération par fusion de chemins===========================");
-            Player p2 = new Player("Hugo");
-            System.out.println(p2.getUsername());
-            Maze lab2 = new Maze(Step.STEP1_EASY, p2, GenerationType.PATH_MERGING);
-            System.out.println(lab2);
-            lab2 = new Maze(Step.STEP1_MEDIUM, p2, GenerationType.PATH_MERGING);
-            System.out.println(lab2);
-            lab2 = new Maze(Step.STEP1_HARD, p2, GenerationType.PATH_MERGING);
-            System.out.println(lab2);
-        }
-    }
+    
+}
