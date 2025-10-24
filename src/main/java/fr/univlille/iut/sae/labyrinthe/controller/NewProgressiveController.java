@@ -54,7 +54,10 @@ public class NewProgressiveController {
             lblMessage.setText("Pseudo trop long (supérieur à 32 caractères).");
             return;
         }
-        if (!pseudo.matches("^[a-zA-Z0-9_-]+$")){
+        if (!pseudo.matches("^[a-z0-9A-Z_-]+$")){
+            // Parcourt le String du début à la fin (^ et $),
+            // renvoie true s'il est uniquement composé de lettres de l'alphabet (a à z, A à Z), chiffres, tiret, underscore
+            // sinon, renvoie false (inversé avec le !) 
             lblMessage.setText("Attention ! Vous avez saisi des caractères invalides.");
             return;
         }
