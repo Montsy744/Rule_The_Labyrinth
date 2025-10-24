@@ -21,8 +21,14 @@ class StepTest {
         Step s = Step.STEP2_MEDIUM;
         assertEquals(2, s.getStep());
         assertEquals(2, s.getDiff());
-        assertEquals(40, s.getPercentWall());
-        assertEquals(40, s.getWidth());
-        assertEquals(40, s.getHeight());
+        assertEquals(90, s.getPercentWall());
+        assertEquals(35, s.getWidth());
+        assertEquals(35, s.getHeight());
+    }
+
+    @Test
+    void test_get_to_string() {
+        Step s = Step.STEP1_HARD;
+        assertEquals("étape 1, niveau difficile", s.getToString());
     }
 }
