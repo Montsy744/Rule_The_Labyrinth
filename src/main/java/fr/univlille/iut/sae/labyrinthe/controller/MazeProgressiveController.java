@@ -43,6 +43,7 @@ public class MazeProgressiveController {
 
     @FXML
     private Button btnChangeDiff;
+
     @FXML
     private VBox conrolPane;
     @FXML
@@ -86,12 +87,7 @@ public class MazeProgressiveController {
     private GenerationType type = GenerationType.PATH_MERGING;
 
     @FXML
-    private ToggleGroup allStepsGroup;
-    @FXML
     private Label selectedLevelLabel;
-
-    private java.util.List<String> phrasesColision = new java.util.ArrayList<>();
-    private final java.util.Random rng = new java.util.Random();
 
     private Step currentStep = Step.STEP1_EASY;
     private Step pendingStep = currentStep;
@@ -106,15 +102,6 @@ public class MazeProgressiveController {
             if (s.getStep() == 1 && Boolean.TRUE.equals(e.getValue())) {
                 return true;
             }
-        }
-        return false;
-    }
-
-    private boolean isStep3Unlocked() {
-        if (player == null || player.getHistorique() == null) return false;
-        for (var e : player.getHistorique().entrySet()) {
-            Step s = e.getKey();
-            if (s.getStep() == 2 && Boolean.TRUE.equals(e.getValue())) return true;
         }
         return false;
     }
@@ -149,22 +136,6 @@ public class MazeProgressiveController {
             updateSelectedLabel(pendingStep);
         }
     }
-
-
-
-
-    /**
-     * Met à jour l'état des boutons radio en fonction de la progression du joueur.
-
-    private void updateLockState() {
-        boolean unlocked = isStep2Unlocked();
-        if (rbS2Easy != null)
-            rbS2Easy.setDisable(!unlocked);
-        if (rbS2Medium != null)
-            rbS2Medium.setDisable(!unlocked);
-        if (rbS2Hard != null)
-            rbS2Hard.setDisable(!unlocked);
-    } */
 
     private void chargerPhrases() {
         try {
@@ -219,7 +190,7 @@ public class MazeProgressiveController {
         this.gameArea.getChildren().setAll(vue);
 
         if (txtNomEtape != null) {
-            this.txtNomEtape.setText("Etape actuel : " + this.currentStep.getToString());
+            this.txtNomEtape.setText("Étape actuelle : " + this.currentStep.getToString());
         }
 
         selectRadioFor(pendingStep);
@@ -262,7 +233,6 @@ public class MazeProgressiveController {
      */
     @FXML
     public void initialize() {
-        // updateLockState();
 
         chargerPhrases();
         rbToStep.put(rbS1Easy, Step.STEP1_EASY);
@@ -300,9 +270,6 @@ public class MazeProgressiveController {
                 tryMove(1, 0, isVueWindow);
                 e.consume();
             }
-
-
-
         });
 
         if (btnChangeDiff != null)
@@ -319,10 +286,8 @@ public class MazeProgressiveController {
             rbS2Medium.setFocusTraversable(false);
         if (rbS2Hard != null)
             rbS2Hard.setFocusTraversable(false);
-
         applyLocks();
         ajoutCss();
-
     }
 
     private void enableWindowView() {
@@ -330,7 +295,7 @@ public class MazeProgressiveController {
         windowVue.setVisible(true);
         windowVue.setManaged(true);
 
-        this.vue = new MazeViewFX(model, true);     // constructeur "sans perso" comme en libre
+        this.vue = new MazeViewFX(model, true);
         this.gameArea.getChildren().setAll(vue);
 
         this.vueWindow = new MazeViewWindowFX(model, windowVue);
@@ -345,7 +310,7 @@ public class MazeProgressiveController {
         windowVue.setVisible(false);
         windowVue.setManaged(false);
 
-        this.vue = new MazeViewFX(model);           // vue standard
+        this.vue = new MazeViewFX(model);
         this.gameArea.getChildren().setAll(vue);
 
         this.vueWindow = null;
@@ -432,7 +397,7 @@ public class MazeProgressiveController {
             hitCount = 0;
             if (!isWindow) {
                 vue.dessiner();
-            } else if (isWindow && vueWindow != null) {
+            } else if (vueWindow != null) {
                 vueWindow.update();
             }
 
@@ -440,7 +405,7 @@ public class MazeProgressiveController {
         } else {
             if (hitCount == 20) {
                 if (statusLabel != null)
-                    statusLabel.setText("Non mais la t'abuse frérot c'est un mur tu vas pas passer");
+                    statusLabel.setText("Non mais là t'abuses frérot c'est un mur tu vas pas passer");
                 ++hitCount;
             } else {
                 ++hitCount;
@@ -523,7 +488,7 @@ public class MazeProgressiveController {
         };
         int stepNum = step.getStep();
 
-        // Est-ce que ce niveau est complété pour CE joueur ?
+        // niveau complété pour ce joueur?
         boolean completed = false;
         if (player != null && player.getHistorique() != null) {
             Boolean ok = player.getHistorique().get(step);
@@ -553,29 +518,7 @@ public class MazeProgressiveController {
             }
             if (stepNum > max) max = stepNum;
         }
-        return max; // 0 si rien complété
-    }
-
-    private boolean anyCompleted(int stepNum) {
-        if (player == null || player.getHistorique() == null) return false;
-        for (var e : player.getHistorique().entrySet()) {
-            Step s = e.getKey();
-            Boolean done = e.getValue();
-            if (s != null && s.getStep() == stepNum && Boolean.TRUE.equals(done)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private int stepNumOf(Step s) {
-        if (s == null) return 1;
-        switch (s) {
-            case STEP1_EASY, STEP1_MEDIUM, STEP1_HARD: return 1;
-            case STEP2_EASY, STEP2_MEDIUM, STEP2_HARD: return 2;
-            case STEP3_EASY, STEP3_MEDIUM, STEP3_HARD: return 3;
-            default: return 1;
-        }
+        return max;
     }
 
     private void applyStep(Step step, boolean withFeedback) {
@@ -607,36 +550,6 @@ public class MazeProgressiveController {
             disableWindowView();
         }
 
-    }
-
-    private void selectRadio(int step, String diff) {
-        RadioButton target = switch (step + "-" + diff) {
-            case "1-Easy" -> rbS1Easy;
-            case "1-Medium" -> rbS1Medium;
-            case "1-Hard" -> rbS1Hard;
-            case "2-Easy" -> rbS2Easy;
-            case "2-Medium" -> rbS2Medium;
-            case "2-Hard" -> rbS2Hard;
-            case "3-Easy" -> rbS3Easy;
-            case "3-Medium" -> rbS3Medium;
-            case "3-Hard" -> rbS3Hard;
-            default -> null;
-        };
-        if (target != null)
-            target.setSelected(true);
-    }
-
-    private int[] parseStepDiffFromId(String fxId) {
-        if (fxId == null)
-            return null;
-        // attend rbS{1..3}{Easy|Medium|Hard}
-        if (!fxId.startsWith("rbS"))
-            return null;
-        int step = Character.getNumericValue(fxId.charAt(3));
-        int idx = fxId.endsWith("Easy") ? 1 : fxId.endsWith("Medium") ? 2 : fxId.endsWith("Hard") ? 3 : 0;
-        if (step < 1 || step > 3 || idx == 0)
-            return null;
-        return new int[] { step, idx };
     }
 
     public void ajoutCss() {
@@ -671,7 +584,5 @@ public class MazeProgressiveController {
 
         this.btnChangeNiv.setStyle(cssButton);
         this.btnGoHome.setStyle(cssButton);
-
     }
-
 }
