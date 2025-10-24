@@ -79,21 +79,21 @@
                                 <!-- Champ pour la largeur (x) -->
                                 <HBox alignment="CENTER" spacing="10.0">
                                     <children>
-                                        <Label text="x :" />
+                                        <Label fx:id="labelX" text="x :" />
                                         <TextField fx:id="tfX" prefWidth="80.0" promptText="ex : 20" />
                                     </children>
                                 </HBox>
                                 <!-- Champ pour la hauteur (y) -->
                                 <HBox alignment="CENTER" spacing="10.0">
                                     <children>
-                                        <Label text="y :" />
+                                        <Label fx:id="labelY" text="y :" />
                                         <TextField fx:id="tfY" prefWidth="80.0" promptText="ex : 20" />
                                     </children>
                                 </HBox>
                                 <!-- Champ pour le pourcentage de murs -->
                                 <HBox alignment="CENTER" spacing="10.0">
                                     <children>
-                                        <Label text="pourcentage :" />
+                                        <Label fx:id="labelP" text="pourcentage :" />
                                         <TextField fx:id="tfP" prefWidth="80.0" promptText="ex : 100" />
                                     </children>
                                 </HBox>

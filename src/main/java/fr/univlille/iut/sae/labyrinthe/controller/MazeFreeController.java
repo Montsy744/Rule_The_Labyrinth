@@ -17,6 +17,7 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -49,6 +50,16 @@ public class MazeFreeController {
     private CheckBox checkWindowVue;
     @FXML
     private VBox conrolPane;
+    @FXML
+    private Label labelP;
+    @FXML
+    private Label labelX;
+    @FXML
+    private Label labelY;
+    @FXML
+    private Button btnGoHome;
+    @FXML
+    private Button btnGenerer;
 
     private Maze model;
     private MazeViewFX vue;
@@ -296,22 +307,33 @@ public class MazeFreeController {
     }
 
     public void ajoutCss() {
+        String cssButton = "-fx-font-size: 14px;" +
+                "-fx-background-color: #404F39;" +
+                "-fx-border-color: #68603B;" +
+                "-fx-text-fill: #ffffff" +
+                "-fx-border-width: 2px;";
+
         this.gameArea.setStyle(
-                        "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
+                "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
                         + "-fx-background-position: center;"
-                        + "-fx-background-size: cover;" 
+                        + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
         this.conrolPane
                 .setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
                         + "-fx-background-position: center;"
-                        + "-fx-background-size: cover;" 
+                        + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
-        this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.jpg');" 
-                        +"-fx-background-position: center;"
-                        +"-fx-background-size: cover;");
-        this.statusLabel.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parcheminTexte.png');" 
-                        +"-fx-background-position: center;"
-                        +"-fx-background-size: cover;");
+        this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
+                + "-fx-background-position: center;"
+                + "-fx-background-size: cover;");
+        this.statusLabel.setStyle("-fx-text-fill: #ffffff");
+        this.labelP.setStyle("-fx-text-fill: #ffffff");
+        this.labelX.setStyle("-fx-text-fill: #ffffff");
+        this.labelY.setStyle("-fx-text-fill: #ffffff");
+
+        this.checkWindowVue.setStyle("-fx-text-fill: #ffffff");
+        this.btnGenerer.setStyle(cssButton);
+        this.btnGoHome.setStyle(cssButton);
     }
 
 }
