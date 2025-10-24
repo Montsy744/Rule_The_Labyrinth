@@ -6,18 +6,18 @@ import org.junit.jupiter.api.Test;
 class StepTest {
 
     @Test
-    public void testFromLevelAndDifficulty_ValidValues() {
+    public void test_from_level_and_difficulty() {
         assertEquals(Step.STEP1_EASY, Step.fromLevelAndDifficulty(1, 1));
         assertEquals(Step.STEP2_HARD, Step.fromLevelAndDifficulty(2, 3));
     }
 
     @Test
-    public void testFromLevelAndDifficulty_InvalidValues() {
+    public void test_from_level_and_difficulty_invalid() {
         assertEquals(Step.STEP1_EASY, Step.fromLevelAndDifficulty(3, 5));
     }
 
     @Test
-    void testGetters() {
+    void test_getters() {
         Step s = Step.STEP2_MEDIUM;
         assertEquals(2, s.getStep());
         assertEquals(2, s.getDiff());

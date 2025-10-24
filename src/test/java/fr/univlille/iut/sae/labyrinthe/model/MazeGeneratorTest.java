@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class MazeGeneratorTest {
 
     @Test
-    public void testAddWallsAlea() {
+    public void test_add_walls_alea() {
         Cellule[][] grid = MazeGenerator.addWallsAlea(10, 10, 30);
         assertNotNull(grid);
         assertEquals(10, grid.length);
@@ -15,7 +15,7 @@ class MazeGeneratorTest {
     }
 
     @Test
-    public void testWallContour() {
+    public void test_wall_contour() {
         Cellule[][] grid = MazeGenerator.addWallsAlea(10, 10, 0);
         grid = MazeGenerator.wallContour(grid);
 
@@ -31,10 +31,13 @@ class MazeGeneratorTest {
     }
 
     @Test
-    public void testGenerateByPathMerging() {
+    public void test_generate_by_path_merging() {
         Cellule[][] grid = MazeGenerator.generateByPathMerging(10, 10);
         assertNotNull(grid);
         assertEquals(10, grid.length);
         assertEquals(10, grid[0].length);
     }
+
+    @Test
+    public void test_gere_percent_wall(){}
 }

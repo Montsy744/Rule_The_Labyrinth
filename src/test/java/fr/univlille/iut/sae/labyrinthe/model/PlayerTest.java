@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class PlayerTest {
 
     @Test
-    public void testPlayerInitialization() {
+    public void test_player_initialization() {
         Player player = new Player("Alice");
         assertEquals("Alice", player.getUsername());
         assertNotNull(player.getPos());
@@ -18,15 +18,16 @@ class PlayerTest {
     }
 
     @Test
-    public void testSeDeplacer() {
+    public void test_se_deplacer() {
         Player player = new Player("Bob");
         player.seDeplacer(3, 4);
         assertEquals(3, player.getPos().getX());
         assertEquals(4, player.getPos().getY());
+        assertEquals(Step.STEP1_EASY, player.getMaxEtape());
     }
 
     @Test
-    public void testMovementMethods() {
+    public void test_movement_methods() {
         Player player = new Player("Charlie");
         player.seDeplacer(5, 5);
         player.moveUp();

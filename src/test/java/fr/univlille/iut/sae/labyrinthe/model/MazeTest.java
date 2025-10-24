@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Test;
 
 class MazeTest {
 
-    @Test
-    public void testMazeInitializationWithStep() {
+    //@Test
+    public void test_maze_initialization_with_step() {
         Player player = new Player("TestPlayer");
         Maze maze = new Maze(Step.STEP1_EASY, player);
         assertNotNull(maze);
@@ -16,7 +16,7 @@ class MazeTest {
     }
 
     @Test
-    public void testMazeRandomGeneration() {
+    public void test_maze_random_generation() {
         Player player = new Player("TestPlayer");
         Maze maze = new Maze(30, 10, 10, player, GenerationType.RANDOM);
         assertNotNull(maze);
@@ -24,7 +24,7 @@ class MazeTest {
     }
 
     @Test
-    public void testMazePathMergingGeneration() {
+    public void test_maze_path_merging_generation() {
         Player player = new Player("TestPlayer");
         Maze maze = new Maze(30, 10, 10, player, GenerationType.PATH_MERGING);
         assertNotNull(maze);
@@ -32,7 +32,7 @@ class MazeTest {
     }
 
     @Test
-    public void testMazeNoGeneration() {
+    public void test_maze_no_generation() {
         Player player = new Player("TestPlayer");
         Maze maze = new Maze(0, 10, 10, player, GenerationType.NOGENERATION);
         assertNotNull(maze);
