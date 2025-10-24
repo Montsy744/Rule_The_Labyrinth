@@ -60,7 +60,6 @@ public class MazeProgressiveController {
     private MazeViewFX vue;
 
     private GenerationType type = GenerationType.PATH_MERGING;
-    private Step actualStep;
 
     @FXML private ToggleGroup allStepsGroup;
     @FXML private Label selectedLevelLabel;
@@ -126,16 +125,21 @@ public class MazeProgressiveController {
     public void setPlayer(Player player) {
         this.player = player;
 
-        this.actualStep = this.player.getMaxEtape();
-        this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth()/2, this.actualStep.getHeight()/2, this.type); 
+        this.currentStep = this.player.getMaxEtape();
+        this.model = new Maze(this.currentStep.getPercentWall(), this.currentStep.getWidth()/2, this.currentStep.getHeight()/2, this.type); 
         this.vue = new MazeViewFX(model); 
         // Ajout de la vue dans le StackPane 
         this.gameArea.getChildren().add(vue); 
-        this.txtNomEtape.setText("Etape actuel : "+ this.actualStep.getToString());
-        this.currentStep = this.actualStep;
-        selectRadioFor(this.currentStep);
-        updateSelectedLabel(this.currentStep);
+        this.txtNomEtape.setText("Etape actuel : "+ this.currentStep.getToString());
         updateLockState();
+
+        selectRadioFor(currentStep);
+        pendingStep = currentStep;
+        updateSelectedLabel(pendingStep);
+        applyStep(currentStep, false);
+        if (statusLabel != null && (defaultStatusText == null || defaultStatusText.isEmpty())) {
+            defaultStatusText = statusLabel.getText();
+        }
     }
 
     /**
@@ -159,7 +163,8 @@ public class MazeProgressiveController {
      */
     @FXML
     public void initialize() {
-
+        updateLockState();
+        
         chargerPhrases();
         rbToStep.put(rbS1Easy,   Step.STEP1_EASY);
         rbToStep.put(rbS1Medium, Step.STEP1_MEDIUM);
@@ -168,14 +173,7 @@ public class MazeProgressiveController {
         rbToStep.put(rbS2Easy,   Step.STEP2_EASY);
         rbToStep.put(rbS2Medium, Step.STEP2_MEDIUM);
         rbToStep.put(rbS2Hard,   Step.STEP2_HARD);
-        selectRadioFor(currentStep);
-        pendingStep = currentStep;
-        updateSelectedLabel(pendingStep);
-        updateLockState();
-        applyStep(currentStep, false);
-        if (statusLabel != null && (defaultStatusText == null || defaultStatusText.isEmpty())) {
-            defaultStatusText = statusLabel.getText();
-        }
+        
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
         gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
@@ -345,7 +343,6 @@ public class MazeProgressiveController {
     @FXML
     public void changeNiveau(ActionEvent e) {
         currentStep = pendingStep;
-        this.actualStep = this.currentStep;
         applyStep(currentStep, true);
         selectRadioFor(currentStep);
         updateSelectedLabel(currentStep);
@@ -391,7 +388,6 @@ public class MazeProgressiveController {
         if (step == null) return;
 
         this.currentStep = step;
-        this.actualStep = step;
 
         int w = step.getWidth();
         int h = step.getHeight();
