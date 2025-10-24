@@ -64,6 +64,8 @@ public class MazeProgressiveController {
 
     private MazeViewWindowFX vueWindow;
 
+    @FXML private StackPane windowVue;
+
     private boolean isVueWindow = false;
 
     @FXML
@@ -224,6 +226,12 @@ public class MazeProgressiveController {
         updateSelectedLabel(pendingStep);
         applyLocks();
         applyStep(currentStep, false);
+        if (currentStep.getStep() == 3) {
+            enableWindowView();
+        } else {
+            disableWindowView();
+        }
+
 
         if (statusLabel != null && (defaultStatusText == null || defaultStatusText.isEmpty())) {
             defaultStatusText = statusLabel.getText();
@@ -274,22 +282,22 @@ public class MazeProgressiveController {
         gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
         gameArea.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.Z) {
-                tryMove(0, -1, false);
+                tryMove(0, -1, isVueWindow);
                 e.consume();
                 return;
             }
             if (e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.S) {
-                tryMove(0, 1, false);
+                tryMove(0, 1, isVueWindow);
                 e.consume();
                 return;
             }
             if (e.getCode() == KeyCode.LEFT || e.getCode() == KeyCode.Q) {
-                tryMove(-1, 0, false);
+                tryMove(-1, 0, isVueWindow);
                 e.consume();
                 return;
             }
             if (e.getCode() == KeyCode.RIGHT || e.getCode() == KeyCode.D) {
-                tryMove(1, 0, false);
+                tryMove(1, 0, isVueWindow);
                 e.consume();
             }
 
@@ -316,6 +324,35 @@ public class MazeProgressiveController {
         ajoutCss();
 
     }
+
+    private void enableWindowView() {
+        if (windowVue == null || gameArea == null || model == null) return;
+        windowVue.setVisible(true);
+        windowVue.setManaged(true);
+
+        this.vue = new MazeViewFX(model, true);     // constructeur "sans perso" comme en libre
+        this.gameArea.getChildren().setAll(vue);
+
+        this.vueWindow = new MazeViewWindowFX(model, windowVue);
+        this.vueWindow.update();
+
+        this.isVueWindow = true;
+        gameArea.requestFocus();
+    }
+
+    private void disableWindowView() {
+        if (windowVue == null || gameArea == null || model == null) return;
+        windowVue.setVisible(false);
+        windowVue.setManaged(false);
+
+        this.vue = new MazeViewFX(model);           // vue standard
+        this.gameArea.getChildren().setAll(vue);
+
+        this.vueWindow = null;
+        this.isVueWindow = false;
+        gameArea.requestFocus();
+    }
+
 
     private boolean isWall(int x, int y) {
         if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth())
@@ -426,6 +463,11 @@ public class MazeProgressiveController {
             this.model = new Maze(percentWall, width / 2, heigth / 2, this.type);
             this.vue = new MazeViewFX(model);
             this.gameArea.getChildren().setAll(vue);
+            if (currentStep.getStep() == 3) {
+                enableWindowView();
+            } else {
+                disableWindowView();
+            }
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -559,6 +601,12 @@ public class MazeProgressiveController {
         }
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
+        if (step.getStep() == 3) {
+            enableWindowView();
+        } else {
+            disableWindowView();
+        }
+
     }
 
     private void selectRadio(int step, String diff) {
@@ -609,6 +657,10 @@ public class MazeProgressiveController {
                         + "-fx-background-position: center;"
                         + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
+        this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
+                + "-fx-background-position: center;"
+                + "-fx-background-size: cover;");
+        this.statusLabel.setStyle("-fx-text-fill: #ffffff");
         this.statusLabel.setStyle(cssLabel);
         this.easy.setStyle(cssLabel);
         this.medium.setStyle(cssLabel);
