@@ -14,6 +14,7 @@ public class MazeViewWindowFX implements MazeObserver{
 
     public MazeViewWindowFX(Maze model, StackPane container) {
         this.model = model;
+        this.model.addObserver(this); // S'enregistrer comme observer
         this.container = container;
     }
 
