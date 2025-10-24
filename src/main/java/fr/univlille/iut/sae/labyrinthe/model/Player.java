@@ -17,6 +17,8 @@ public class Player implements Serializable{
     private Progress prog;
     private HashMap<Step,Boolean> historique;
 
+    private Maze maze; // Référence au labyrinthe
+
     /**
      * Crée un joueur avec un nom d'utilisateur donné.
      * <p>
@@ -37,6 +39,10 @@ public class Player implements Serializable{
     public Position getPos() {return pos;}
     public Progress getProg() {return prog;}
 
+    public void setMaze(Maze maze) {
+        this.maze = maze;
+    }
+
     /**
      * Permert de donner une nouvelle position au joueur
      * 
@@ -46,6 +52,9 @@ public class Player implements Serializable{
     public void seDeplacer(int x, int y) {
         this.getPos().setX(x);
         this.getPos().setY(y);
+        if (maze != null) {
+            maze.notifyObservers(); // Notifier après déplacement
+        }
     }
 
     public void moveUp()   {this.pos.addY(-1);}

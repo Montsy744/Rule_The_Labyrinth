@@ -6,13 +6,17 @@ import javafx.scene.paint.Color;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Cellule;
 
-public class MazeViewFX extends Canvas{
+public class MazeViewFX extends Canvas implements MazeObserver{
     private final Maze model;
     private static final double TAILLE_CELLULE = 10.0;
     private double coef_taille;
+    private boolean isVueWindow;
 
     public MazeViewFX(Maze model, boolean isVueWindow) {
         this.model = model;
+        this.model.addObserver(this); // S'enregistrer comme observer
+
+        this.isVueWindow = isVueWindow;
 
         coef_taille = 1.0 - Math.max(0.0, Math.max(this.model.getWidth()-40, this.model.getHeight()-40)) * 0.01;
         if (this.coef_taille < 0.5) this.coef_taille = 0.5;
@@ -113,43 +117,14 @@ public class MazeViewFX extends Canvas{
             }
         }
     }
-    /*
-        public void dessiner() {
-        GraphicsContext gc = getGraphicsContext2D();
-        int w = model.getWidth();
-        int h = model.getHeight();
 
-        // Effacer le canvas
-        gc.clearRect(0, 0, getWidth(), getHeight());
-
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                double posX = x * TAILLE_CELLULE;
-                double posY = y * TAILLE_CELLULE;
-                
-                Cellule cellule = model.getGrid()[y][x];
-
-                if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                    // Dessiner un mur (noir)
-                    gc.setFill(Color.BLACK);
-                    gc.fillRect(posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
-                } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    // Dessiner la sortie (vert)
-                    gc.setFill(Color.GREEN);
-                    gc.fillRect(posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
-                } else {
-                    // Dessiner un passage (blanc)
-                    gc.setFill(Color.WHITE);
-                    gc.fillRect(posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
-                }
-                
-                // Dessiner le joueur
-                if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
-                    gc.setFill(Color.BLUE);
-                    gc.fillOval(posX + 2, posY + 2, TAILLE_CELLULE*0.75 , TAILLE_CELLULE*0.75);
-                }
-            }
+    @Override
+    public void update(){
+        if (isVueWindow) {
+            dessinerSansPerso();
+        } else {
+            dessiner();
         }
     }
-    */
+
 }
