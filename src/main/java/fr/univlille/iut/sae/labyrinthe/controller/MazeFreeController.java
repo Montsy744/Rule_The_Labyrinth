@@ -310,7 +310,7 @@ public class MazeFreeController {
         String cssButton = "-fx-font-size: 14px;" +
                 "-fx-background-color: #404F39;" +
                 "-fx-border-color: #68603B;" +
-                "-fx-text-fill: #ffffff" +
+                "-fx-text-fill: #ffffff;" +
                 "-fx-border-width: 2px;";
 
         this.gameArea.setStyle(
