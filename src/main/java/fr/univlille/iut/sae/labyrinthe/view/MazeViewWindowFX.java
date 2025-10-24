@@ -32,26 +32,30 @@ public class MazeViewWindowFX {
                 int x = px + dx;
                 int y = py + dy;
 
+                String type = model.getGrid()[y][x].getType();
                 Rectangle cell = new Rectangle(30, 30);
-                if (x < 0 || y < 0 || x >= model.getWidth() || y >= model.getHeight()) {
-                    cell.setFill(Color.GRAY);
+
+                if (Cellule.WALL_TYPE.equals(type)) {
+                    cell.setFill(Color.web("#403618"));
+                } else if (Cellule.END_TYPE.equals(type)) {
+                    cell.setFill(Color.web("#78DAED"));
                 } else {
-                    String type = model.getGrid()[y][x].getType();
-                    if (Cellule.WALL_TYPE.equals(type)) {
-                        cell.setFill(Color.web("#403618"));
-                    } else if (Cellule.END_TYPE.equals(type)) {
-                        cell.setFill(Color.web("#78DAED"));
-                    } else if (x == px && y == py) {
-                        cell.setFill(Color.web("#0D4C2B"));
-                    } else {
-                        cell.setFill(Color.web("#68603B"));
-                    }
+                    cell.setFill(Color.web("#68603B"));
                 }
 
-                grid.add(cell, dx + 1, dy + 1);
+                if (x == px && y == py) {
+                    javafx.scene.shape.Circle circle = new javafx.scene.shape.Circle(8, Color.web("#0D4C2B"));
+
+                    StackPane playerPane = new StackPane();
+                    playerPane.getChildren().addAll(cell, circle);
+
+                    grid.add(playerPane, dx + 1, dy + 1);
+                } else {
+                    grid.add(cell, dx + 1, dy + 1);
+                }
+
             }
         }
-
         container.getChildren().add(grid);
     }
 }
