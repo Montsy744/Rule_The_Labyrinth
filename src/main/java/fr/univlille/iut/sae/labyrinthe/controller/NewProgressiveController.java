@@ -50,7 +50,7 @@ public class NewProgressiveController {
             lblMessage.setText("Pseudo trop court (inférieur/égal à 3 caractères).");
             return;
         }
-        if (pseudo.length() < 33) {
+        if (pseudo.length() > 33) {
             lblMessage.setText("Pseudo trop long (supérieur à 32 caractères).");
             return;
         }
