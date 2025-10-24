@@ -23,28 +23,28 @@
 
     <!-- Section inférieure : Options et informations -->
     <bottom>
-        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+        <VBox fx:id="conrolPane" spacing="12.0" BorderPane.alignment="CENTER">
             <children>
 
-                <Separator />
+                
 
                 <!-- Label pour afficher le niveau sélectionné -->
                 <Label fx:id="selectedLevelLabel" alignment="CENTER" maxWidth="Infinity"
                        text="Niveau sélectionné : —"/>
 
-                <Separator />
+                
 
                 <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity"
                        text="Bon courage à toi aventurier" />
 
-                <Separator />
+                
 
                 <!-- Section des boutons et options -->
                 <HBox alignment="CENTER_LEFT" spacing="16.0">
                     <children>
 
                         <!-- Bouton pour retourner au menu principal -->
-                        <Button onAction="#goHome" text="Retour au menu" />
+                        <Button fx:id="btnGoHome" onAction="#goHome" text="Retour au menu" />
 
                         <Region HBox.hgrow="ALWAYS" />
 
@@ -54,7 +54,7 @@
 
                                 <VBox alignment="CENTER" spacing="20.0">
                                     <children>
-                                        <Button onAction="#changeNiveau" text="Changer de niveau" />
+                                        <Button fx:id="btnChangeNiv" onAction="#changeNiveau" text="Changer de niveau" />
                                     </children>
                                 </VBox>
 
@@ -65,16 +65,16 @@
                                         <!-- Labels pour les niveaux de difficulté -->
                                         <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
-                                                <Label text="Easy" />
-                                                <Label text="Medium" />
-                                                <Label text="Hard" />
+                                                <Label fx:id="easy" text="Easy" />
+                                                <Label fx:id="medium" text="Medium" />
+                                                <Label fx:id="hard" text="Hard" />
                                             </children>
                                         </HBox>
 
                                         <!-- Boutons radio pour l’étape 1 -->
                                         <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
-                                                <Label text="Step 1" />
+                                                <Label fx:id="stepUn" text="Step 1" />
                                                 <HBox spacing="40.0">
                                                     <children>
                                                         <RadioButton fx:id="rbS1Easy" toggleGroup="$allStepsGroup" onAction="#onDifficultySelected"/>
@@ -88,7 +88,7 @@
                                         <!-- Boutons radio pour l’étape 2 -->
                                         <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                             <children>
-                                                <Label text="Step 2" />
+                                                <Label fx:id="stepDeux" text="Step 2" />
                                                 <HBox spacing="40.0">
                                                     <children>
                                                         <RadioButton fx:id="rbS2Easy" toggleGroup="$allStepsGroup" onAction="#onDifficultySelected"/>
