@@ -127,7 +127,7 @@ public class MazeProgressiveController {
         this.player = player;
 
         this.actualStep = this.player.getMaxEtape();
-        this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth(), this.actualStep.getHeight(), this.type); 
+        this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth()/2, this.actualStep.getHeight()/2, this.type); 
         this.vue = new MazeViewFX(model); 
         // Ajout de la vue dans le StackPane 
         this.gameArea.getChildren().add(vue); 
@@ -317,7 +317,7 @@ public class MazeProgressiveController {
             int width       = this.currentStep.getWidth();
             int heigth      = this.currentStep.getHeight();
 
-            this.model = new Maze(percentWall, width, heigth, this.type);
+            this.model = new Maze(percentWall, width/2, heigth/2, this.type);
             this.vue   = new MazeViewFX(model);
             this.gameArea.getChildren().setAll(vue);
         } catch (Exception e) {
@@ -396,7 +396,7 @@ public class MazeProgressiveController {
         int w = step.getWidth();
         int h = step.getHeight();
         double percent = step.getPercentWall();
-        this.model = new Maze((int) percent, w, h, this.type);
+        this.model = new Maze((int) percent, w/2, h/2, this.type);
 
         this.vue = new MazeViewFX(this.model);
         this.gameArea.getChildren().setAll(this.vue);
