@@ -251,6 +251,9 @@ public class MazeFreeController {
                 statusLabel
                         .setText("La valeur du pourcentage ne peut pas être supérieure à 100 ni être inférieure a 0");
                 return;
+            } else if (this.width > 300 || this.height > 125) {
+                statusLabel.setText("Tu as rajouté un chiffre sans faire exprès ou tu essaies de casser le code?");
+                return;
             }
 
             this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.type);
