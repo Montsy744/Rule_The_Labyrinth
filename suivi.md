@@ -108,6 +108,7 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
   - Code pour faire passer le player entre les page fxml
 
 - **Martin Morenvillé :**
+  - création de test pour la couverture des models soit meilleur
   - résolution de **bug sur les tests**
   - Code de **sérialisation** du joueur
 
