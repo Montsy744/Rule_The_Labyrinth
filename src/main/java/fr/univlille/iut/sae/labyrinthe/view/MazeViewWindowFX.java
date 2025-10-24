@@ -7,18 +7,17 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class MazeViewWindowFX implements MazeObserver{
+public class MazeViewWindowFX {
 
     private final Maze model;
     private final StackPane container;
 
     public MazeViewWindowFX(Maze model, StackPane container) {
         this.model = model;
-        this.model.addObserver(this); // S'enregistrer comme observer
         this.container = container;
     }
 
-    public void dessiner() {
+    public void update() {
         container.getChildren().clear();
 
         int px = model.getPlayer().getX();
@@ -58,10 +57,5 @@ public class MazeViewWindowFX implements MazeObserver{
             }
         }
         container.getChildren().add(grid);
-    }
-
-    @Override
-    public void update() {
-        dessiner();
     }
 }
