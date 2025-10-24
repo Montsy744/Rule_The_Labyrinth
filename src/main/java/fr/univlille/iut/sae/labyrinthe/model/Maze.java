@@ -1,7 +1,10 @@
     package fr.univlille.iut.sae.labyrinthe.model;
 
     import java.util.ArrayList;
-    import java.util.Stack;
+import java.util.List;
+import java.util.Stack;
+
+import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
 
 /**
  * Représente un labyrinthe composé d'une grille de cellules.
@@ -15,7 +18,9 @@
  * Le labyrinthe contient un joueur, une position de sortie et vérifie toujours la possibilité d’un chemin.
  * </p>
  */
-public class Maze {
+public class Maze implements MazeObservable {
+
+    private List<MazeObserver> observers = new ArrayList<>();
 
     /** Pourcentage de murs à générer dans le labyrinthe. */
     private int percentWall;
@@ -165,6 +170,23 @@ public class Maze {
     /** @return la grille représentant le labyrinthe */
     public Cellule[][] getGrid() {
         return grid;
+    }
+
+    @Override
+    public void addObserver(MazeObserver observer) {
+        observers.add(observer);
+    }
+
+    @Override    
+    public void removeObserver(MazeObserver observer) {
+        observers.remove(observer);
+    }
+    
+    @Override
+    public void notifyObservers() {
+        for (MazeObserver observer : observers) {
+            observer.update();
+        }
     }
 
     /**
