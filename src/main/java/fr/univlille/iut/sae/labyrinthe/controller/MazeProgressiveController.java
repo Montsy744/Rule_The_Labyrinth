@@ -38,6 +38,8 @@ public class MazeProgressiveController {
     private RadioButton rbS1Easy, rbS1Medium, rbS1Hard;
     @FXML
     private RadioButton rbS2Easy, rbS2Medium, rbS2Hard;
+    @FXML
+    private RadioButton rbS3Easy, rbS3Medium, rbS3Hard;
 
     @FXML
     private Button btnChangeDiff;
@@ -61,6 +63,8 @@ public class MazeProgressiveController {
     private int hitCount = 0;
 
     private MazeViewWindowFX vueWindow;
+
+    private boolean isVueWindow = false;
 
     @FXML
     private StackPane gameArea;
@@ -94,7 +98,6 @@ public class MazeProgressiveController {
     private boolean isStep2Unlocked() {
         if (player == null || player.getHistorique() == null)
             return false;
-        // Débloqué si au moins un niveau du Step 1 est marqué vrai
         for (java.util.Map.Entry<fr.univlille.iut.sae.labyrinthe.model.Step, Boolean> e : player.getHistorique()
                 .entrySet()) {
             fr.univlille.iut.sae.labyrinthe.model.Step s = e.getKey();
@@ -105,9 +108,52 @@ public class MazeProgressiveController {
         return false;
     }
 
+    private boolean isStep3Unlocked() {
+        if (player == null || player.getHistorique() == null) return false;
+        for (var e : player.getHistorique().entrySet()) {
+            Step s = e.getKey();
+            if (s.getStep() == 2 && Boolean.TRUE.equals(e.getValue())) return true;
+        }
+        return false;
+    }
+
+    private void applyLocks() {
+        int hist = highestCompletedStepFromHistorique();
+        int unlocked = 1;
+        if (hist >= 1) unlocked = 2;  // au moins un step1 fini -> step2 débloqué
+        if (hist >= 2) unlocked = 3;  // au moins un step2 fini -> step3 débloqué
+
+        if (rbS1Easy   != null) rbS1Easy.setDisable(false);
+        if (rbS1Medium != null) rbS1Medium.setDisable(false);
+        if (rbS1Hard   != null) rbS1Hard.setDisable(false);
+
+        boolean s2 = unlocked >= 2;
+        if (rbS2Easy   != null) { rbS2Easy.setDisable(!s2);   if (s2) { rbS2Easy.setOpacity(1);   rbS2Easy.setMouseTransparent(false); } }
+        if (rbS2Medium != null) { rbS2Medium.setDisable(!s2); if (s2) { rbS2Medium.setOpacity(1); rbS2Medium.setMouseTransparent(false); } }
+        if (rbS2Hard   != null) { rbS2Hard.setDisable(!s2);   if (s2) { rbS2Hard.setOpacity(1);   rbS2Hard.setMouseTransparent(false); } }
+
+        boolean s3 = unlocked >= 3;
+        if (rbS3Easy   != null) { rbS3Easy.setDisable(!s3);   if (s3) { rbS3Easy.setOpacity(1);   rbS3Easy.setMouseTransparent(false); } }
+        if (rbS3Medium != null) { rbS3Medium.setDisable(!s3); if (s3) { rbS3Medium.setOpacity(1); rbS3Medium.setMouseTransparent(false); } }
+        if (rbS3Hard   != null) { rbS3Hard.setDisable(!s3);   if (s3) { rbS3Hard.setOpacity(1);   rbS3Hard.setMouseTransparent(false); } }
+
+        RadioButton btn = null;
+        for (var entry : rbToStep.entrySet()) {
+            if (entry.getValue() == pendingStep) { btn = entry.getKey(); break; }
+        }
+        if (btn != null && btn.isDisable()) {
+            pendingStep = s3 ? Step.STEP3_EASY : s2 ? Step.STEP2_EASY : Step.STEP1_EASY;
+            selectRadioFor(pendingStep);
+            updateSelectedLabel(pendingStep);
+        }
+    }
+
+
+
+
     /**
      * Met à jour l'état des boutons radio en fonction de la progression du joueur.
-     */
+
     private void updateLockState() {
         boolean unlocked = isStep2Unlocked();
         if (rbS2Easy != null)
@@ -116,7 +162,7 @@ public class MazeProgressiveController {
             rbS2Medium.setDisable(!unlocked);
         if (rbS2Hard != null)
             rbS2Hard.setDisable(!unlocked);
-    }
+    } */
 
     private void chargerPhrases() {
         try {
@@ -151,23 +197,41 @@ public class MazeProgressiveController {
     public void setPlayer(Player player) {
         this.player = player;
 
-        this.currentStep = this.player.getMaxEtape();
-        this.model = new Maze(this.currentStep.getPercentWall(), this.currentStep.getWidth() / 2,
-                this.currentStep.getHeight() / 2, this.type);
-        this.vue = new MazeViewFX(model);
-        // Ajout de la vue dans le StackPane
-        this.gameArea.getChildren().add(vue);
-        this.txtNomEtape.setText("Etape actuel : " + this.currentStep.getToString());
-        updateLockState();
+        if (this.player.getHistorique() == null) {
+            this.player.setHistorique(new java.util.HashMap<Step, Boolean>());
+        }
 
-        selectRadioFor(currentStep);
-        pendingStep = currentStep;
+        int hist = highestCompletedStepFromHistorique();
+        // on se place automatiquement sur la première étape disponible :
+        this.currentStep =
+                (hist >= 2) ? Step.STEP3_EASY :
+                        (hist >= 1) ? Step.STEP2_EASY :
+                                Step.STEP1_EASY;
+        this.pendingStep = this.currentStep;
+
+        this.model = new Maze(this.currentStep.getPercentWall(),
+                this.currentStep.getWidth() / 2,
+                this.currentStep.getHeight() / 2,
+                this.type);
+        this.vue = new MazeViewFX(model);
+        this.gameArea.getChildren().setAll(vue);
+
+        if (txtNomEtape != null) {
+            this.txtNomEtape.setText("Etape actuel : " + this.currentStep.getToString());
+        }
+
+        selectRadioFor(pendingStep);
         updateSelectedLabel(pendingStep);
+        applyLocks();
         applyStep(currentStep, false);
+
         if (statusLabel != null && (defaultStatusText == null || defaultStatusText.isEmpty())) {
             defaultStatusText = statusLabel.getText();
         }
     }
+
+
+
 
     /**
      * Retourne à l'écran d'accueil.
@@ -190,7 +254,7 @@ public class MazeProgressiveController {
      */
     @FXML
     public void initialize() {
-        updateLockState();
+        // updateLockState();
 
         chargerPhrases();
         rbToStep.put(rbS1Easy, Step.STEP1_EASY);
@@ -201,11 +265,13 @@ public class MazeProgressiveController {
         rbToStep.put(rbS2Medium, Step.STEP2_MEDIUM);
         rbToStep.put(rbS2Hard, Step.STEP2_HARD);
 
+        rbToStep.put(rbS3Easy,   Step.STEP3_EASY);
+        rbToStep.put(rbS3Medium, Step.STEP3_MEDIUM);
+        rbToStep.put(rbS3Hard,   Step.STEP3_HARD);
+
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
         gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
-
-        // 7️⃣ Gestion du clavier (même code que le mode libre)
         gameArea.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.Z) {
                 tryMove(0, -1, false);
@@ -227,9 +293,10 @@ public class MazeProgressiveController {
                 e.consume();
             }
 
+
+
         });
 
-        // 8️⃣ (Optionnel) désactive le focus sur les boutons
         if (btnChangeDiff != null)
             btnChangeDiff.setFocusTraversable(false);
         if (rbS1Easy != null)
@@ -245,7 +312,9 @@ public class MazeProgressiveController {
         if (rbS2Hard != null)
             rbS2Hard.setFocusTraversable(false);
 
+        applyLocks();
         ajoutCss();
+
     }
 
     private boolean isWall(int x, int y) {
@@ -267,18 +336,16 @@ public class MazeProgressiveController {
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
             boolean wasUnlocked = isStep2Unlocked();
 
-            if (statusLabel != null)
-                statusLabel.setText("GAGNÉ !");
+            if (statusLabel != null) statusLabel.setText("GAGNÉ !");
 
             PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
             delay.setOnFinished(e -> {
-                if (statusLabel != null)
-                    statusLabel.setText("");
+                if (statusLabel != null) statusLabel.setText("");
                 if (player != null && player.getHistorique() != null) {
                     player.getHistorique().put(currentStep, true);
                 }
                 updateSelectedLabel(currentStep);
-                updateLockState();
+                applyLocks();
 
                 boolean nowUnlocked = isStep2Unlocked();
                 if (!wasUnlocked && nowUnlocked && statusLabel != null) {
@@ -292,6 +359,7 @@ public class MazeProgressiveController {
             delay.play();
         }
     }
+
 
     private void afficherPhraseAleatoire() {
         if (!phrases.isEmpty()) {
@@ -407,11 +475,11 @@ public class MazeProgressiveController {
             return;
 
         String diffText = switch (step) {
-            case STEP1_EASY, STEP2_EASY -> "EASY";
-            case STEP1_MEDIUM, STEP2_MEDIUM -> "MEDIUM";
-            case STEP1_HARD, STEP2_HARD -> "HARD";
+            case STEP1_EASY, STEP2_EASY, STEP3_EASY -> "EASY";
+            case STEP1_MEDIUM, STEP2_MEDIUM, STEP3_MEDIUM -> "MEDIUM";
+            case STEP1_HARD, STEP2_HARD, STEP3_HARD -> "HARD";
         };
-        int stepNum = (step.getStep() == 1) ? 1 : 2;
+        int stepNum = step.getStep();
 
         // Est-ce que ce niveau est complété pour CE joueur ?
         boolean completed = false;
@@ -423,6 +491,49 @@ public class MazeProgressiveController {
         selectedLevelLabel.setText(
                 "Niveau sélectionné : Step " + stepNum + " – " + diffText +
                         " (" + (completed ? "complété" : "non complété") + ")");
+    }
+
+    private int highestCompletedStepFromHistorique() {
+        if (player == null || player.getHistorique() == null) return 0;
+        int max = 0;
+        for (var e : player.getHistorique().entrySet()) {
+            Object key = e.getKey();
+            Boolean done = e.getValue();
+            if (!Boolean.TRUE.equals(done)) continue;
+            int stepNum = 0;
+            if (key instanceof Step s) {
+                stepNum = s.getStep(); // 1,2,3
+            } else {
+                String k = String.valueOf(key).toUpperCase();
+                if (k.contains("STEP3")) stepNum = 3;
+                else if (k.contains("STEP2")) stepNum = 2;
+                else if (k.contains("STEP1")) stepNum = 1;
+            }
+            if (stepNum > max) max = stepNum;
+        }
+        return max; // 0 si rien complété
+    }
+
+    private boolean anyCompleted(int stepNum) {
+        if (player == null || player.getHistorique() == null) return false;
+        for (var e : player.getHistorique().entrySet()) {
+            Step s = e.getKey();
+            Boolean done = e.getValue();
+            if (s != null && s.getStep() == stepNum && Boolean.TRUE.equals(done)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int stepNumOf(Step s) {
+        if (s == null) return 1;
+        switch (s) {
+            case STEP1_EASY, STEP1_MEDIUM, STEP1_HARD: return 1;
+            case STEP2_EASY, STEP2_MEDIUM, STEP2_HARD: return 2;
+            case STEP3_EASY, STEP3_MEDIUM, STEP3_HARD: return 3;
+            default: return 1;
+        }
     }
 
     private void applyStep(Step step, boolean withFeedback) {
@@ -458,6 +569,9 @@ public class MazeProgressiveController {
             case "2-Easy" -> rbS2Easy;
             case "2-Medium" -> rbS2Medium;
             case "2-Hard" -> rbS2Hard;
+            case "3-Easy" -> rbS3Easy;
+            case "3-Medium" -> rbS3Medium;
+            case "3-Hard" -> rbS3Hard;
             default -> null;
         };
         if (target != null)

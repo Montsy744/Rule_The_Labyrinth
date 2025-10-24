@@ -2,6 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.io.Serializable;
 import java.util.HashMap;
+import java.util.Map;
 
 
 /**
@@ -81,5 +82,16 @@ public class Player implements Serializable{
             }
         }
         return maxStep;
+    }
+
+    public void setHistorique(Map<Step, Boolean> historique) {
+        // on accepte null, et on normalise en HashMap vide
+        if (historique == null) {
+            this.historique = new HashMap<>();
+        } else if (historique instanceof HashMap) {
+            this.historique = (HashMap<Step, Boolean>) historique;
+        } else {
+            this.historique = new HashMap<>(historique); // copie défensive
+        }
     }
 }

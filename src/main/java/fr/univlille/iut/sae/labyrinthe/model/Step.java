@@ -17,7 +17,10 @@ public enum Step {
     STEP1_HARD(1, 3, 100, 30, 20,"étape 1, niveau difficile"),
     STEP2_EASY(2, 1, 80, 30, 30,"étape 2, niveau facile"),
     STEP2_MEDIUM(2, 2, 90, 35, 35,"étape 2, niveau moyen"),
-    STEP2_HARD(2, 3, 100, 40, 40,"étape 2, niveau difficile");
+    STEP2_HARD(2, 3, 100, 40, 40,"étape 2, niveau difficile"),
+    STEP3_EASY(3, 1, 80, 30, 30,"étape 3, niveau facile"),
+    STEP3_MEDIUM(3, 2, 90, 35, 35,"étape 3, niveau moyen"),
+    STEP3_HARD(3, 3, 100, 40, 40,"étape 3, niveau difficile");
 
     /**
      * Numéro de l'étape.

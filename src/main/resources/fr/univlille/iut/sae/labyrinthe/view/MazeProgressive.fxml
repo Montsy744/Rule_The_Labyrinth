@@ -99,6 +99,19 @@
                                             </children>
                                         </HBox>
 
+                                        <HBox alignment="CENTER_RIGHT" spacing="20.0">
+                                            <children>
+                                                <Label fx:id="stepTrois" text="Step 3" />
+                                                <HBox spacing="40.0">
+                                                    <children>
+                                                        <RadioButton fx:id="rbS3Easy" toggleGroup="$allStepsGroup" onAction="#onDifficultySelected"/>
+                                                        <RadioButton fx:id="rbS3Medium" toggleGroup="$allStepsGroup" onAction="#onDifficultySelected"/>
+                                                        <RadioButton fx:id="rbS3Hard" toggleGroup="$allStepsGroup" onAction="#onDifficultySelected"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+
                                     </children>
                                 </VBox>
 
