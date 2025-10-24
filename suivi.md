@@ -111,5 +111,7 @@ Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail
 
 - **Sewan Hamida :**
   - **amélioration du déplacement** sur le labyrinthe
-  - **résolution de bugs** sur la vue, on peut plus traversé les murs.
+  - **résolution de bugs** sur la vue, on ne peut plus traverser les murs.
+  - ajout de l'étape 3, sa vue etc
+  - correction de problèmes de sauvegarde d'étapes
 ***
