@@ -126,7 +126,6 @@ public class MazeProgressiveController {
     public void setPlayer(Player player) {
         this.player = player;
 
-        //code a lancer automatiquement a chaque changement de player
         this.actualStep = this.player.getMaxEtape();
         this.model = new Maze(this.actualStep.getPercentWall(), this.actualStep.getWidth(), this.actualStep.getHeight(), this.type); 
         this.vue = new MazeViewFX(model); 
@@ -160,6 +159,7 @@ public class MazeProgressiveController {
      */
     @FXML
     public void initialize() {
+
         chargerPhrases();
         rbToStep.put(rbS1Easy,   Step.STEP1_EASY);
         rbToStep.put(rbS1Medium, Step.STEP1_MEDIUM);
