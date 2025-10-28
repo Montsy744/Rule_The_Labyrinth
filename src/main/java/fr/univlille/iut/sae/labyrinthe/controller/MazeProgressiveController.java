@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-
 import fr.univlille.iut.sae.labyrinthe.model.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
@@ -24,7 +23,6 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
-import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
@@ -60,34 +58,32 @@ public class MazeProgressiveController {
     private Label stepUn;
     @FXML
     private Label stepDeux;
-
-    private int hitCount = 0;
-
-    private MazeViewWindowFX vueWindow;
-
-    @FXML private StackPane windowVue;
-
-    private boolean isVueWindow = false;
-
+    @FXML 
+    private StackPane windowVue;
     @FXML
     private StackPane gameArea;
-
-    private String defaultStatusText;
-
     @FXML
     private Label txtNomEtape, statusLabel;
+    @FXML
+    private Label selectedLevelLabel;
 
+    private int hitCount = 0;
+   
+    private boolean isVueWindow = false;
+
+    private String defaultStatusText;
+    
+    //pour la génération des phrases de colisions avec un mur stocké dans le csv
     private List<String> phrases = new ArrayList<>();
     private Random random = new Random();
 
     private Player player;
     private Maze model;
     private MazeViewFX vue;
+    private MazeViewWindowFX vueWindow;
 
     private GenerationType type = GenerationType.PATH_MERGING;
 
-    @FXML
-    private Label selectedLevelLabel;
 
     private Step currentStep = Step.STEP1_EASY;
     private Step pendingStep = currentStep;
@@ -185,6 +181,7 @@ public class MazeProgressiveController {
         this.model = new Maze(this.currentStep.getPercentWall(),
                 this.currentStep.getWidth() / 2,
                 this.currentStep.getHeight() / 2,
+                this.player,
                 this.type);
         this.vue = new MazeViewFX(model);
         this.gameArea.getChildren().setAll(vue);
@@ -392,28 +389,18 @@ public class MazeProgressiveController {
 
         if (!isWall(nx, ny)) {
             model.getPlayer().seDeplacer(nx, ny);
-            if (statusLabel != null)
-                statusLabel.setText("");
+            statusLabel.setText("");
             hitCount = 0;
-            if (!isWindow) {
-                vue.dessiner();
-            } else if (vueWindow != null) {
-                vueWindow.update();
-            }
-
             checkWin();
         } else {
             if (hitCount == 20) {
-                if (statusLabel != null)
-                    statusLabel.setText("Non mais là t'abuses frérot c'est un mur tu vas pas passer");
+                statusLabel.setText("Non mais la t'abuse frérot c'est un mur tu vas pas passer");
                 ++hitCount;
             } else {
                 ++hitCount;
                 changerMessage();
             }
-
         }
-
     }
 
     /**
@@ -425,7 +412,7 @@ public class MazeProgressiveController {
             int width = this.currentStep.getWidth();
             int heigth = this.currentStep.getHeight();
 
-            this.model = new Maze(percentWall, width / 2, heigth / 2, this.type);
+            this.model = new Maze(percentWall, width / 2, heigth / 2, this.player, this.type);
             this.vue = new MazeViewFX(model);
             this.gameArea.getChildren().setAll(vue);
             if (currentStep.getStep() == 3) {
@@ -530,7 +517,7 @@ public class MazeProgressiveController {
         int w = step.getWidth();
         int h = step.getHeight();
         double percent = step.getPercentWall();
-        this.model = new Maze((int) percent, w / 2, h / 2, this.type);
+        this.model = new Maze((int) percent, w / 2, h / 2,this.player, this.type);
 
         this.vue = new MazeViewFX(this.model);
         this.gameArea.getChildren().setAll(this.vue);
