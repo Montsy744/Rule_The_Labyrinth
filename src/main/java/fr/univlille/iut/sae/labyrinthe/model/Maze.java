@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
 
 /**
@@ -67,6 +69,14 @@ public class Maze implements MazeObservable {
 
         this.generationType = type;
         this.grid = new Cellule[height][width];
+
+        // Initialiser avec des cellules par défaut
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                this.grid[i][j] = CelluleFactory.PATH;
+            }
+        }
+
         int nb_essai = 0;
 
         switch (generationType) {
@@ -76,9 +86,9 @@ public class Maze implements MazeObservable {
                     this.height = height + 1;
                     this.grid = MazeGenerator.addWallsAlea(this.width, this.height, this.percentWall);
                     this.player.seDeplacer(1, 1);
-                    this.grid[player.getY()][player.getX()] = Cellule.PATH;
+                    this.grid[player.getY()][player.getX()] = CelluleFactory.PATH;
                     this.endPosition = new Position(this.width - 2, this.height - 2);
-                    this.grid[endPosition.getY()][endPosition.getX()] = Cellule.END;
+                    this.grid[endPosition.getY()][endPosition.getX()] = CelluleFactory.END;
                     this.possible = estPossible(this);
                     nb_essai++;
                 } while (!possible);
@@ -91,7 +101,7 @@ public class Maze implements MazeObservable {
                 this.player.seDeplacer(1, 1);
                 this.endPosition = new Position(this.width - 2, this.height - 2);
                 this.grid = MazeGenerator.generateByPathMerging(this.width, this.height);
-                this.grid[this.endPosition.getY()][this.endPosition.getX()] = new Cellule(Cellule.END_TYPE);
+                this.grid[this.endPosition.getY()][this.endPosition.getX()] = CelluleFactory.END;
                 this.centPercentWall = MazeGenerator.getAllWalls(this.grid);
                 this.grid = MazeGenerator.gerePercentWall(this.grid, this.centPercentWall, this.percentWall);
                 break;

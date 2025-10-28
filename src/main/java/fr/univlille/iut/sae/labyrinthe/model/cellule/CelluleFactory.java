@@ -27,10 +27,6 @@ package fr.univlille.iut.sae.labyrinthe.model.cellule;
  */
 public class CelluleFactory {
     
-    // ─────────────────────────────────────────────
-    // 🔹 Instances prédéfinies (singletons)
-    // ─────────────────────────────────────────────
-    
     /** Instance prédéfinie d'une cellule mur. */
     public static final Cellule WALL = new MurCellule(0);
     
@@ -46,9 +42,6 @@ public class CelluleFactory {
     /** Instance prédéfinie d'une cellule contenant un objet. */
     public static final Cellule ITEM = new ItemCellule(0);
     
-    // ─────────────────────────────────────────────
-    // 🔹 Méthodes de création
-    // ─────────────────────────────────────────────
     
     /**
      * Crée une cellule en fonction de son type et de son ID.

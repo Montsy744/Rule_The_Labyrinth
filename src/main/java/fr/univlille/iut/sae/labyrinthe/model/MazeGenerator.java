@@ -1,6 +1,8 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.util.*;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 
 /**
  * Classe utilitaire pour générer des labyrinthes de manière aléatoire ou par fusion de chemins.
@@ -18,7 +20,7 @@ public class MazeGenerator {
         Cellule[][] grid = new Cellule[height][width];
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = new Cellule(Cellule.PATH_TYPE);
+                grid[i][j] = CelluleFactory.PATH;
             }
         }
         return grid;
@@ -38,7 +40,7 @@ public class MazeGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (rdm.nextInt(100) < percentWall) {
-                    grid[i][j] = new Cellule(Cellule.WALL_TYPE);
+                    grid[i][j] = CelluleFactory.WALL;
                 }
             }
         }
@@ -53,12 +55,12 @@ public class MazeGenerator {
      */
     public static Cellule[][] wallContour(Cellule[][] grid) {
         for (int i = 0; i < grid.length; i++) {
-            grid[i][0] = new Cellule(Cellule.WALL_TYPE);
-            grid[i][grid[0].length - 1] = new Cellule(Cellule.WALL_TYPE);
+            grid[i][0] = CelluleFactory.WALL;
+            grid[i][grid[0].length - 1] = CelluleFactory.WALL;
         }
         for (int j = 0; j < grid[0].length; j++) {
-            grid[0][j] = new Cellule(Cellule.WALL_TYPE);
-            grid[grid.length - 1][j] = new Cellule(Cellule.WALL_TYPE);
+            grid[0][j] = CelluleFactory.WALL;
+            grid[grid.length - 1][j] = CelluleFactory.WALL;
         }
         return grid;
     }
@@ -86,14 +88,14 @@ public class MazeGenerator {
                 if (grid[y][x + 1].getType().equals(Cellule.PATH_TYPE)
                         && grid[y][x - 1].getType().equals(Cellule.PATH_TYPE)
                         && grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
-                    grid[y][x] = new Cellule(Cellule.PATH_TYPE);
+                    grid[y][x] = CelluleFactory.PATH;
                     grid[y][x].setId(grid[y][x + 1].getId());
                     fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId(), mur);
                     nbChemin--;
                 } else if (grid[y - 1][x].getType().equals(Cellule.PATH_TYPE)
                         && grid[y + 1][x].getType().equals(Cellule.PATH_TYPE)
                         && grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
-                    grid[y][x] = new Cellule(Cellule.PATH_TYPE);
+                    grid[y][x] = CelluleFactory.PATH;
                     grid[y][x].setId(grid[y + 1][x].getId());
                     fusionChemin(grid, grid[y - 1][x].getId(), grid[y + 1][x].getId(), mur);
                     nbChemin--;
@@ -118,7 +120,7 @@ public class MazeGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (i % 2 == 0 || j % 2 == 0) {
-                    grid[i][j] = new Cellule(Cellule.WALL_TYPE);
+                    grid[i][j] = CelluleFactory.WALL;
                 } else {
                     grid[i][j].setId(idx++);
                 }
@@ -227,7 +229,7 @@ public class MazeGenerator {
             x = lWall.get(idx).getX();
             y = lWall.get(idx).getY();
 
-            grid[y][x] = new Cellule(Cellule.PATH_TYPE);
+            grid[y][x] = CelluleFactory.PATH;
             lWall.remove(idx);
         }
         

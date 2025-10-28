@@ -4,7 +4,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
-import fr.univlille.iut.sae.labyrinthe.model.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 
 public class MazeViewFX extends Canvas implements MazeObserver{
     private final Maze model;
