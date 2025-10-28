@@ -6,10 +6,10 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
 import fr.univlille.iut.sae.labyrinthe.model.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
+import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
@@ -75,6 +75,8 @@ public class MazeFreeController {
 
     private boolean isVueWindow;
 
+    private Player player = new Player("playerFree");
+
     @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -88,7 +90,7 @@ public class MazeFreeController {
         chargerPhrases(); // charge les phrases de colision
 
         // Crée le modèle par défaut + la vue
-        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.type);
+        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2,this.player, this.type);
         this.vue = new MazeViewFX(model);
 
         // Ajout de la vue dans le StackPane
@@ -130,9 +132,19 @@ public class MazeFreeController {
             if (newValue) {// Si coché, on rend le StackPane visible
                 windowVue.setVisible(newValue);
                 windowVue.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
+
                 gameArea.getChildren().clear();
+
+                // Supprimer l'ancienne vue comme observer
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
                 this.vue = new MazeViewFX(model, true);
                 this.gameArea.getChildren().add(vue);
+
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
                 this.vueWindow = new MazeViewWindowFX(model, windowVue);
                 this.vueWindow.update();
                 this.isVueWindow = true;
@@ -140,6 +152,14 @@ public class MazeFreeController {
                 windowVue.setVisible(false);
                 windowVue.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
                 gameArea.getChildren().clear();
+
+                // Supprimer les observers
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
                 this.vue = new MazeViewFX(model);
                 this.gameArea.getChildren().add(vue);
                 this.vueWindow = null;
@@ -188,11 +208,6 @@ public class MazeFreeController {
             model.getPlayer().seDeplacer(nx, ny);
             statusLabel.setText("");
             hitCount = 0;
-            if (!isWindow) {
-                vue.dessiner();
-            } else if (isWindow && vueWindow != null) {
-                vueWindow.update();
-            }
             checkWin();
         } else {
             if (hitCount == 20) {
@@ -256,7 +271,14 @@ public class MazeFreeController {
                 return;
             }
 
-            this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.type);
+            if (this.vue != null) {
+                this.model.removeObserver(this.vue);
+            }
+            if (this.vueWindow != null) {
+                this.model.removeObserver(this.vueWindow);
+            }
+
+            this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
             this.vue = new MazeViewFX(model, this.isVueWindow);
             statusLabel.setText("Génération ...");
             if (isVueWindow) {

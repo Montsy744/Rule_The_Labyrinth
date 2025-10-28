@@ -61,6 +61,10 @@ public class Maze implements MazeObservable {
     public Maze(int percentWall, int width, int height, Player player, GenerationType type) {
         this.percentWall = percentWall;
         this.player = player;
+
+        //sassurer que le maze soit bien implenter au joueur pour les notify 
+        this.player.setMaze(this);
+
         this.generationType = type;
         this.grid = new Cellule[height][width];
         int nb_essai = 0;

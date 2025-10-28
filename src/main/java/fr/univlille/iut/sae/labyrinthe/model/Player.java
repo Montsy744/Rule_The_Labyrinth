@@ -53,15 +53,14 @@ public class Player implements Serializable{
     public void seDeplacer(int x, int y) {
         this.getPos().setX(x);
         this.getPos().setY(y);
-        if (maze != null) {
-            maze.notifyObservers(); // Notifier après déplacement
+        
+        // S'assurer que le maze est bien défini
+        if (maze == null) {
+            throw new IllegalStateException("Le joueur doit être associé à un labyrinthe avant de se déplacer!");
         }
+        
+        maze.notifyObservers();
     }
-
-    public void moveUp()   {this.pos.addY(-1);}
-    public void moveDown() {this.pos.addY(1);}
-    public void moveLeft() {this.pos.addX(-1);}
-    public void moveRight(){this.pos.addX(1);}
 
     public HashMap<Step, Boolean> getHistorique() {
         return historique;
