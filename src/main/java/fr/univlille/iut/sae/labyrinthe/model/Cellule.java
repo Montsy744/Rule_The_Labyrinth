@@ -17,8 +17,7 @@ package fr.univlille.iut.sae.labyrinthe.model;
  * }</pre>
  * </p>
  * 
- * @author tonNom
- * @version 1.0
+ *
  */
 public class Cellule {
 
