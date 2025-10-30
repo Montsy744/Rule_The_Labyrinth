@@ -18,9 +18,11 @@ public class MazeGenerator {
      */
     private static Cellule[][] initiateMaze(int width, int height) {
         Cellule[][] grid = new Cellule[height][width];
+        int id = 1;
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = CelluleFactory.PATH;
+                grid[i][j] = CelluleFactory.createPath(id);
+                id ++;
             }
         }
         return grid;
@@ -40,7 +42,7 @@ public class MazeGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (rdm.nextInt(100) < percentWall) {
-                    grid[i][j] = CelluleFactory.WALL;
+                    grid[i][j] = CelluleFactory.createWall(0);
                 }
             }
         }
@@ -55,12 +57,12 @@ public class MazeGenerator {
      */
     public static Cellule[][] wallContour(Cellule[][] grid) {
         for (int i = 0; i < grid.length; i++) {
-            grid[i][0] = CelluleFactory.WALL;
-            grid[i][grid[0].length - 1] = CelluleFactory.WALL;
+            grid[i][0] = CelluleFactory.createWall(0);
+            grid[i][grid[0].length - 1] = CelluleFactory.createWall(0);
         }
         for (int j = 0; j < grid[0].length; j++) {
-            grid[0][j] = CelluleFactory.WALL;
-            grid[grid.length - 1][j] = CelluleFactory.WALL;
+            grid[0][j] = CelluleFactory.createWall(0);
+            grid[grid.length - 1][j] = CelluleFactory.createWall(0);
         }
         return grid;
     }
@@ -85,19 +87,28 @@ public class MazeGenerator {
                 int x = mur.getX();
                 int y = mur.getY();
 
-                if (grid[y][x + 1].getType().equals(Cellule.PATH_TYPE)
+                if (x > 0 && x < grid[0].length - 1
+                        && grid[y][x + 1].getType().equals(Cellule.PATH_TYPE)
                         && grid[y][x - 1].getType().equals(Cellule.PATH_TYPE)
                         && grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
-                    grid[y][x] = CelluleFactory.PATH;
-                    grid[y][x].setId(grid[y][x + 1].getId());
-                    fusionChemin(grid, grid[y][x - 1].getId(), grid[y][x + 1].getId(), mur);
+                    int oldId = grid[y][x - 1].getId();
+                    int newId = grid[y][x + 1].getId();
+
+                    grid[y][x] = CelluleFactory.createPath(newId);
+
+                    fusionChemin(grid, oldId, newId, mur);
                     nbChemin--;
-                } else if (grid[y - 1][x].getType().equals(Cellule.PATH_TYPE)
+                } else if ( y > 0 && y < grid.length - 1
+                        && grid[y - 1][x].getType().equals(Cellule.PATH_TYPE)
                         && grid[y + 1][x].getType().equals(Cellule.PATH_TYPE)
                         && grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
-                    grid[y][x] = CelluleFactory.PATH;
-                    grid[y][x].setId(grid[y + 1][x].getId());
-                    fusionChemin(grid, grid[y - 1][x].getId(), grid[y + 1][x].getId(), mur);
+                    
+                    int oldId = grid[y - 1][x].getId();
+                    int newId = grid[y + 1][x].getId();
+                    
+                    grid[y][x] = CelluleFactory.createPath(newId);
+
+                    fusionChemin(grid, oldId, newId, mur);
                     nbChemin--;
                 }
             }
@@ -120,9 +131,9 @@ public class MazeGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (i % 2 == 0 || j % 2 == 0) {
-                    grid[i][j] = CelluleFactory.WALL;
+                    grid[i][j] = CelluleFactory.createWall(0);
                 } else {
-                    grid[i][j].setId(idx++);
+                    grid[i][j] = CelluleFactory.createPath(idx++);
                 }
             }
         }
@@ -204,7 +215,7 @@ public class MazeGenerator {
                 if (x >= 0 && x < grid[0].length &&
                     y >= 0 && y < grid.length &&
                     grid[y][x].getId() == oldVal) {
-                    grid[y][x].setId(newVal);
+                    grid[y][x] = CelluleFactory.createPath(newVal);
                     pile.push(neighbor);
                 }
             }
@@ -229,7 +240,7 @@ public class MazeGenerator {
             x = lWall.get(idx).getX();
             y = lWall.get(idx).getY();
 
-            grid[y][x] = CelluleFactory.PATH;
+            grid[y][x] = CelluleFactory.createPath(0);
             lWall.remove(idx);
         }
         

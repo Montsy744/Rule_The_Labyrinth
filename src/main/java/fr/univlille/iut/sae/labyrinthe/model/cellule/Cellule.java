@@ -23,9 +23,6 @@ public interface Cellule {
     /** Type représentant un chemin accessible. */
     String PATH_TYPE = "path";
     
-    /** Type représentant la cellule de départ. */
-    String START_TYPE = "start";
-    
     /** Type représentant la cellule d'arrivée. */
     String END_TYPE = "end";
     

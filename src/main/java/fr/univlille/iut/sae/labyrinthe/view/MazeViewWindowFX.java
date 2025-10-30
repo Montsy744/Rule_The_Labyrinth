@@ -1,7 +1,6 @@
 package fr.univlille.iut.sae.labyrinthe.view;
 
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
-import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;

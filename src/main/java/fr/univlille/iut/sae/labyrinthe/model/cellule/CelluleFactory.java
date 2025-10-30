@@ -22,8 +22,6 @@ package fr.univlille.iut.sae.labyrinthe.model.cellule;
  * }</pre>
  * </p>
  * 
- * @author tonNom
- * @version 2.0
  */
 public class CelluleFactory {
     
