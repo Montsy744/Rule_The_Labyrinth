@@ -10,25 +10,24 @@ date: 2025
 Durant ces premières semaines, nous avons entamé la **phase d’analyse** du projet.  
 L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation** ainsi que sur les **fiches descriptives** demandées par Mme Boneva.  
 
-
-##  Contributions de l’équipe
+## Contributions de l’équipe
 
 - **Hugo Straseele :**  
   - Rédaction des premiers **README**  
-  - Contribution au **rapport du projet d'Analyse**  
+  - Contribution au **rapport du projet d’analyse**  
   - Participation aux **fiches descriptives**  
-  - Ecriture des premières **classes Java**
-  - Participation a la création du **diagramme de classe**  
+  - Écriture des premières **classes Java**  
+  - Participation à la création du **diagramme de classes**  
 
 - **Valentino Paganin :**  
   - Réalisation des **fiches descriptives**  
-  - Contribution des **prototypes d’interface**
-  - Participation a la création du **diagramme de classe**  
+  - Contribution aux **prototypes d’interface**  
+  - Participation à la création du **diagramme de classes**  
 
-- **Martin Morenvillé :**  
+- **Martin Morenville :**  
   - Conception du **diagramme de cas d’utilisation**  
-  - Contribution aux **prototypes d’interface** 
-  - Participation a la création du **diagramme de classe**   
+  - Contribution aux **prototypes d’interface**  
+  - Participation à la création du **diagramme de classes**  
 
 - **Sewan Hamida :**  
   - Absent ces semaines - justifié
@@ -36,27 +35,26 @@ L’accent a été mis sur la réalisation du **diagramme de cas d’utilisation
 ***
 
 # Semaine 3
- 
-Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du projet pour ensuite commencé avec la **phase de développement**.
 
+Durant cette troisième semaine, nous avons terminé la **phase d’analyse** du projet pour ensuite commencer la **phase de développement**.
 
-##  Contributions de l’équipe
+## Contributions de l’équipe
 
 - **Hugo Straseele :**
-  - Participation a la modification du **diagramme de classe** suite au retour du professeur.
-  - commencement du model **Progression et joueur**
-  - mise en place de **l'architecture MVC**
-  - Création des fichier **.fxml** avec **SceneBuilder**
+  - Participation à la modification du **diagramme de classes** suite au retour du professeur.  
+  - Commencement du modèle **Progression et Joueur**  
+  - Mise en place de **l’architecture MVC**  
+  - Création des fichiers **.fxml** avec **SceneBuilder**
 
 - **Valentino Paganin :**
-  - Participation a la modification du **diagramme de classe** suite au retour du professeur.
-  - Commencement du model **Labyrinth**
-  - Développement du premiere **algorithme de création de labyrinthe**
+  - Participation à la modification du **diagramme de classes** suite au retour du professeur.  
+  - Commencement du modèle **Labyrinth**  
+  - Développement du premier **algorithme de création de labyrinthe**
 
-- **Martin Morenvillé :**
-  - Participation a la modification du **diagramme de classe** suite au retour du professeur.
-  - Design Figma des **prototypes d’interface**.
-  - Création des classe de **test**.
+- **Martin Morenville :**
+  - Participation à la modification du **diagramme de classes** suite au retour du professeur.  
+  - Design Figma des **prototypes d’interface**  
+  - Création des classes de **test**
 
 - **Sewan Hamida :**
   - Absent cette semaine - justifié
@@ -64,58 +62,78 @@ Durant cette troisième semaine, nous avons terminez la **phase d'analyse** du p
 ***
 
 # Semaine 4
- 
-Durant cette quatrième semaine, nous nous somme répartit le travail entre le model la vue le controler et les tests.
 
+Durant cette quatrième semaine, nous nous sommes répartis le travail entre le modèle, la vue, le contrôleur et les tests.
 
-##  Contributions de l’équipe
+## Contributions de l’équipe
 
 - **Hugo Straseele :**
-  - Création du code de l'**algorithme de fusion de chemin** pour créer des labyrinthes
-  - **Fix** des probleme lier au model (nom de class invalide, mauvais import, mauvais typage ou mauvaise visibilité)
+  - Création du code de l’**algorithme de fusion de chemins** pour créer des labyrinthes  
+  - **Fix** des problèmes liés au modèle (nom de classe invalide, mauvais import, mauvais typage ou mauvaise visibilité)
 
 - **Valentino Paganin :**
-  - Séparation distincte entre **les Controller & les View**
+  - Séparation distincte entre **les Controllers & les Views**  
   - Ajout de petits **"todo"** dans certains **controllers**
 
-- **Martin Morenvillé :**
-  - Création de class de **test**
+- **Martin Morenville :**
+  - Création de classes de **test**
 
 - **Sewan Hamida :**
-  - développement de la **vue** en JavaFX et FXML
+  - Développement de la **vue** en JavaFX et FXML
 
 ***
+
 # Semaine 5
- 
-Durant cette cinquième semaine, nous nous somme de nouveau répartit le travail entre le model la vue le controler et les tests.
 
+Durant cette cinquième semaine, nous nous sommes de nouveau répartis le travail entre le modèle, la vue, le contrôleur et les tests.
 
-##  Contributions de l’équipe
+## Contributions de l’équipe
 
 - **Hugo Straseele :**
-  - affichage du labyrinth dans la **vue**
-  - participation a la **modification de la taille** du lab depuis la vue
-  - Code pour **déplacer le joueur**
-  - Code pour pouvoir **choisir le pourcentage de mur** du lab
-  - Code pour pouvoir changer de vue : choix entre vue compléte ou vue fenetre.
+  - Affichage du labyrinthe dans la **vue**  
+  - Participation à la **modification de la taille** du lab depuis la vue  
+  - Code pour **déplacer le joueur**  
+  - Code pour pouvoir **choisir le pourcentage de murs** du lab  
+  - Code pour pouvoir changer de vue : choix entre vue complète ou vue fenêtre  
   - Ajout de style sur certaines pages
 
 - **Valentino Paganin :**
-  - participation a la **modification de la taille** du lab depuis la vue
-  - indication des taches restantes pour le reste de l'équipe
-  - résolution de bugs
-  - crash test + prévention de bugs
-  - Code pour faire passer le player entre les page fxml
+  - Participation à la **modification de la taille** du lab depuis la vue  
+  - Indication des tâches restantes pour le reste de l’équipe  
+  - Résolution de bugs  
+  - Crash test + prévention de bugs  
+  - Code pour faire passer le player entre les pages fxml
 
-- **Martin Morenvillé :**
-  - création de test pour la couverture des models soit meilleur
-  - résolution de **bug sur les tests**
+- **Martin Morenville :**
+  - Création de tests pour que la couverture des modèles soit meilleure  
+  - Résolution de **bugs sur les tests**  
   - Code de **sérialisation** du joueur
 
 - **Sewan Hamida :**
-  - **amélioration du déplacement** sur le labyrinthe
-  - **résolution de bugs** sur la vue, on ne peut plus traverser les murs.
-  - ajout de l'étape 3, sa vue etc
-  - correction de problèmes de sauvegarde d'étapes
+  - **Amélioration du déplacement** sur le labyrinthe  
+  - **Résolution de bugs** sur la vue, on ne peut plus traverser les murs  
+  - Ajout de l’étape 3, sa vue, etc.  
+  - Correction de problèmes de sauvegarde d’étapes
+
+***
+
+# Semaine 6
+
+Durant cette sixième semaine, nous nous sommes concentrés à appliquer les conseils d’implémentation que M. Claviez nous avait fournis lors de notre TP de la semaine précédente.
+
+## Contributions de l’équipe
+
+- **Hugo Straseele :**
+  - Propreté du code en retirant ce qui est inutile  
+  - Code pour rendre le déplacement du joueur faisable avec le design pattern **Observable/Observateur**  
+  - Ajout de CSS  
+  - Transformation de **Cellule.java** en une interface avec plusieurs petites classes dans un sous-package *cellule* et correction des bugs liés à cette transformation
+
+- **Valentino Paganin :**
+
+- **Martin Morenville :**
+
+- **Sewan Hamida :**
+
 
 ***
