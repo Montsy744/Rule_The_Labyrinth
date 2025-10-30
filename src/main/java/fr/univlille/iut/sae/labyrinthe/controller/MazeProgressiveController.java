@@ -58,6 +58,8 @@ public class MazeProgressiveController {
     private Label stepUn;
     @FXML
     private Label stepDeux;
+    @FXML
+    private Label stepTrois;
     @FXML 
     private StackPane windowVue;
     @FXML
@@ -544,7 +546,8 @@ public class MazeProgressiveController {
                 "-fx-background-color: #404F39;" +
                 "-fx-border-color: #68603B;" +
                 "-fx-text-fill: #ffffff;" +
-                "-fx-border-width: 2px;";
+                "-fx-border-width: 2px;" + 
+                "-fx-effect: dropshadow(gaussian, #68603B, 10, 0, 0, 0);";
         String cssLabel = "-fx-text-fill: #ffffff";
 
         this.gameArea.setStyle(
@@ -567,6 +570,7 @@ public class MazeProgressiveController {
         this.hard.setStyle(cssLabel);
         this.stepUn.setStyle(cssLabel);
         this.stepDeux.setStyle(cssLabel);
+        this.stepTrois.setStyle(cssLabel);
         this.selectedLevelLabel.setStyle(cssLabel);
 
         this.btnChangeNiv.setStyle(cssButton);
