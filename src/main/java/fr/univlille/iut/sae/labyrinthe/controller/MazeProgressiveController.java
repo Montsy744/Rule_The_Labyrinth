@@ -471,9 +471,9 @@ public class MazeProgressiveController {
             return;
 
         String diffText = switch (step) {
-            case STEP1_EASY, STEP2_EASY, STEP3_EASY -> "EASY";
-            case STEP1_MEDIUM, STEP2_MEDIUM, STEP3_MEDIUM -> "MEDIUM";
-            case STEP1_HARD, STEP2_HARD, STEP3_HARD -> "HARD";
+            case STEP1_EASY, STEP2_EASY, STEP3_EASY, STEP4_EASY, STEP5_EASY, STEP6_EASY -> "EASY";
+            case STEP1_MEDIUM, STEP2_MEDIUM, STEP3_MEDIUM, STEP4_MEDIUM, STEP5_MEDIUM, STEP6_MEDIUM  -> "MEDIUM";
+            case STEP1_HARD, STEP2_HARD, STEP3_HARD, STEP4_HARD, STEP5_HARD, STEP6_HARD -> "HARD";
         };
         int stepNum = step.getStep();
 
