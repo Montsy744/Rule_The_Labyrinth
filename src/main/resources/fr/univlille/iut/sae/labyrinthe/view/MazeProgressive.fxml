@@ -126,48 +126,36 @@
                                               </HBox>
                                     <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="149.0" spacing="20.0">
                                        <children>
-                                          <Label fx:id="stepTrois1" text="Step 4" />
+                                          <Label fx:id="stepQuatre" text="Step 4" />
                                           <HBox spacing="40.0">
                                              <children>
-                                                <RadioButton fx:id="rbS3Easy1" onAction="#onDifficultySelected">
-                                                   <toggleGroup>
-                                                      <ToggleGroup fx:id="allStepsGroup1" />
-                                                   </toggleGroup>
-                                                </RadioButton>
-                                                <RadioButton fx:id="rbS3Medium1" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup1" />
-                                                <RadioButton fx:id="rbS3Hard1" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup1" />
+                                                <RadioButton fx:id="rbS4Easy" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup"/>
+                                                <RadioButton fx:id="rbS4Medium" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
+                                                <RadioButton fx:id="rbS4Hard" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                              </children>
                                           </HBox>
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="162.0" spacing="20.0">
                                        <children>
-                                          <Label fx:id="stepTrois11" text="Step 5" />
+                                          <Label fx:id="stepCinq" text="Step 5" />
                                           <HBox spacing="40.0">
                                              <children>
-                                                <RadioButton fx:id="rbS3Easy11" onAction="#onDifficultySelected">
-                                                   <toggleGroup>
-                                                      <ToggleGroup fx:id="allStepsGroup11" />
-                                                   </toggleGroup>
-                                                </RadioButton>
-                                                <RadioButton fx:id="rbS3Medium11" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup11" />
-                                                <RadioButton fx:id="rbS3Hard11" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup11" />
+                                                <RadioButton fx:id="rbS3Easy11" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
+                                                <RadioButton fx:id="rbS5Medium" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
+                                                <RadioButton fx:id="rbS5Hard" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                              </children>
                                           </HBox>
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="176.0" spacing="20.0">
                                        <children>
-                                          <Label fx:id="stepTrois111" text="Step 6" />
+                                          <Label fx:id="stepSix" text="Step 6" />
                                           <HBox spacing="40.0">
                                              <children>
-                                                <RadioButton fx:id="rbS3Easy111" onAction="#onDifficultySelected">
-                                                   <toggleGroup>
-                                                      <ToggleGroup fx:id="allStepsGroup111" />
-                                                   </toggleGroup>
-                                                </RadioButton>
-                                                <RadioButton fx:id="rbS3Medium111" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup111" />
-                                                <RadioButton fx:id="rbS3Hard111" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup111" />
+                                                <RadioButton fx:id="rbS6Easy" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
+                                                <RadioButton fx:id="rbS6Medium" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
+                                                <RadioButton fx:id="rbS6Hard" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                              </children>
                                           </HBox>
                                        </children>
