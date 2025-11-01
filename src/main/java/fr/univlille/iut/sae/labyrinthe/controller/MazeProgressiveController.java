@@ -495,15 +495,19 @@ public class MazeProgressiveController {
         for (var e : player.getHistorique().entrySet()) {
             Object key = e.getKey();
             Boolean done = e.getValue();
-            if (!Boolean.TRUE.equals(done)) continue;
+            if (!Boolean.TRUE.equals(done)) continue; // Change d'iterration dans la boucle si donne n'est pas true
+            // Ce code n'est exécuté QUE si done == true
             int stepNum = 0;
             if (key instanceof Step s) {
                 stepNum = s.getStep(); // 1,2,3
             } else {
                 String k = String.valueOf(key).toUpperCase();
-                if (k.contains("STEP3")) stepNum = 3;
+                if (k.contains("STEP1")) stepNum = 1;
                 else if (k.contains("STEP2")) stepNum = 2;
-                else if (k.contains("STEP1")) stepNum = 1;
+                else if (k.contains("STEP3")) stepNum = 3;
+                else if (k.contains("STEP4")) stepNum = 4;
+                else if (k.contains("STEP5")) stepNum = 5;
+                else if (k.contains("STEP6")) stepNum = 6;
             }
             if (stepNum > max) max = stepNum;
         }
