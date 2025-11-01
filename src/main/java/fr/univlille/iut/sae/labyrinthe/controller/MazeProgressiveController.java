@@ -537,9 +537,11 @@ public class MazeProgressiveController {
         }
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
-        if (step.getStep() == 3) {
+        if (step.getStep() == 3 || step.getStep() == 5) {
             enableWindowView();
-        } else {
+        } /*else if(step.getStep() == 6){
+            code pour affichage de la step 6
+        } */else {
             disableWindowView();
         }
 
