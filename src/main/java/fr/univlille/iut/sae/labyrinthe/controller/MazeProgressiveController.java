@@ -49,25 +49,13 @@ public class MazeProgressiveController {
     @FXML
     private Button btnGoHome;
     @FXML
-    private Label easy;
+    private Label easy, medium, hard;
     @FXML
-    private Label medium;
-    @FXML
-    private Label hard;
-    @FXML
-    private Label stepUn;
-    @FXML
-    private Label stepDeux;
-    @FXML
-    private Label stepTrois;
+    private Label stepUn,stepDeux,stepTrois,stepQuatre,stepCinq,stepSix;
     @FXML 
-    private StackPane windowVue;
+    private StackPane windowVue, gameArea;
     @FXML
-    private StackPane gameArea;
-    @FXML
-    private Label txtNomEtape, statusLabel;
-    @FXML
-    private Label selectedLevelLabel;
+    private Label txtNomEtape, statusLabel, selectedLevelLabel;
 
     private int hitCount = 0;
    
@@ -577,6 +565,9 @@ public class MazeProgressiveController {
         this.stepUn.setStyle(cssLabel);
         this.stepDeux.setStyle(cssLabel);
         this.stepTrois.setStyle(cssLabel);
+        this.stepQuatre.setStyle(cssLabel);
+        this.stepCinq.setStyle(cssLabel);
+        this.stepSix.setStyle(cssLabel);
         this.selectedLevelLabel.setStyle(cssLabel);
 
         this.btnChangeNiv.setStyle(cssButton);
