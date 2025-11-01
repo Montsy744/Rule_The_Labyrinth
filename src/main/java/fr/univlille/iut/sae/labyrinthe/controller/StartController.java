@@ -33,11 +33,19 @@ public class StartController {
 
     @FXML
     private void initialize() {
-        panePrincipal.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.png');"
-                                    + "-fx-background-repeat: no-repeat;"
-                                    + "-fx-background-position: center top;"
-                                    + "-fx-background-size: cover;");
-        title.setStyle("-fx-text-fill: #404F39;");
+        panePrincipal.setStyle("-fx-background-color: #0D0E0D;"
+                                + "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.jpg');"
+                                + "-fx-background-repeat: no-repeat;"
+                                + "-fx-background-position: center top;"
+                                + "-fx-background-size: cover;");
+
+        title.setStyle("-fx-text-fill: #425239;"
+                        + "-fx-background-color: rgba(3, 27, 15, 0.6);"
+                        + "-fx-border-color: #425239;"
+                        +"-fx-border-width: 5px;"
+                        + "-fx-border-radius: 10px;");
+                        
+        
         btnChargerProfil.setStyle(cssButton);
         btnModeLibre.setStyle(cssButton);
         btnModeProgression.setStyle(cssButton);

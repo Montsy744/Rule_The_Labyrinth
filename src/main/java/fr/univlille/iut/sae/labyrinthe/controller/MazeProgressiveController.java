@@ -557,7 +557,6 @@ public class MazeProgressiveController {
         this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
                 + "-fx-background-position: center;"
                 + "-fx-background-size: cover;");
-        this.statusLabel.setStyle("-fx-text-fill: #ffffff");
         this.statusLabel.setStyle(cssLabel);
         this.easy.setStyle(cssLabel);
         this.medium.setStyle(cssLabel);
