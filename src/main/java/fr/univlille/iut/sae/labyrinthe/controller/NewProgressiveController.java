@@ -47,7 +47,18 @@ public class NewProgressiveController {
             return;
         }
         if (pseudo.length() < 3) {
-            lblMessage.setText("Pseudo trop court (>= 3 caractères).");
+            lblMessage.setText("Pseudo trop court (inférieur/égal à 3 caractères).");
+            return;
+        }
+        if (pseudo.length() > 33) {
+            lblMessage.setText("Pseudo trop long (supérieur à 32 caractères).");
+            return;
+        }
+        if (!pseudo.matches("^[a-z0-9A-Z_-]+$")){
+            // Parcourt le String du début à la fin (^ et $),
+            // renvoie true (+) s'il est uniquement composé de lettres de l'alphabet (a à z, A à Z), chiffres, tiret, underscore
+            // sinon, renvoie false (inversé avec le !) 
+            lblMessage.setText("Attention ! Vous avez saisi des caractères invalides.");
             return;
         }
 

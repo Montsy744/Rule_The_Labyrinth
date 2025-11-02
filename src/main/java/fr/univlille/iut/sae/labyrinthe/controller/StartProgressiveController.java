@@ -51,8 +51,7 @@ public class StartProgressiveController {
     public void goMaze(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         MazeProgressiveView MazeProgressiveView = new MazeProgressiveView();
-        MazeProgressiveController controller = MazeProgressiveView.show(stage);
-        controller.setPlayer(player);
+        MazeProgressiveView.show(stage).setPlayer(this.player);;
     }
 
     /*

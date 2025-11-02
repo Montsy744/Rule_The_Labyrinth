@@ -12,12 +12,30 @@ package fr.univlille.iut.sae.labyrinthe.model;
  * - une description textuelle lisible (toString)
  */
 public enum Step {
-    STEP1_EASY(1, 1, 20, 10, 10, "étape 1, niveau facile"),
-    STEP1_MEDIUM(1, 2, 40, 25, 15,"étape 1, niveau moyen"),
-    STEP1_HARD(1, 3, 60, 30, 15,"étape 1, niveau difficile"),
-    STEP2_EASY(2, 1, 20, 40, 40,"étape 2, niveau facile"),
-    STEP2_MEDIUM(2, 2, 40, 40, 40,"étape 2, niveau moyen"),
-    STEP2_HARD(2, 3, 60, 40, 40,"étape 2, niveau difficile");
+    STEP1_EASY(1, 1, 90, 20, 10, "étape 1, niveau facile"),
+    STEP1_MEDIUM(1, 2, 95, 30, 15,"étape 1, niveau moyen"),
+    STEP1_HARD(1, 3, 100, 30, 20,"étape 1, niveau difficile"),
+
+    STEP2_EASY(2, 1, 80, 30, 30,"étape 2, niveau facile"),
+    STEP2_MEDIUM(2, 2, 90, 35, 35,"étape 2, niveau moyen"),
+    STEP2_HARD(2, 3, 95, 40, 40,"étape 2, niveau difficile"),
+
+    STEP3_EASY(3, 1, 80, 30, 30,"étape 3, niveau facile"),
+    STEP3_MEDIUM(3, 2, 90, 35, 35,"étape 3, niveau moyen"),
+    STEP3_HARD(3, 3, 100, 40, 40,"étape 3, niveau difficile"),
+
+    // Jalon 2
+    STEP4_EASY(4, 1, 100, 20, 10, "étape 4, niveau facile"),
+    STEP4_MEDIUM(4, 2,100, 20, 15,"étape 4, niveau moyen"),
+    STEP4_HARD(4, 3, 100, 20, 20,"étape 4, niveau difficile"),
+
+    STEP5_EASY(5, 1, 100, 30, 30,"étape 5, niveau facile"),
+    STEP5_MEDIUM(5, 2, 100, 35, 35,"étape 5, niveau moyen"),
+    STEP5_HARD(5, 3, 100, 100, 30,"étape 5, niveau difficile"),
+
+    STEP6_EASY(6, 1, 100, 35, 35,"étape 6, niveau facile"),
+    STEP6_MEDIUM(6, 2, 100, 50, 45,"étape 6, niveau moyen"),
+    STEP6_HARD(6, 3, 100, 100, 50,"étape 6, niveau difficile");
 
     /**
      * Numéro de l'étape.

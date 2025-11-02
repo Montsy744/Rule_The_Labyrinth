@@ -4,10 +4,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.AfterEach;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerLoginTest {
 
@@ -39,21 +39,22 @@ class PlayerLoginTest {
     }
 
     @Test
-    void testAddPlayerWithExistingUsername() {
+    void test_add_player_with_existing_username() {
         Player player1 = new Player("testUser");
         Player player2 = new Player("testUser");
         playerLogin.addPlayer(player1);
         assertFalse(playerLogin.addPlayer(player2));
+        assertTrue(PlayerLogin.getInstance().usernameExists("testUser"));
     }
 
     @Test
-    void testAddPlayerWithInvalidUsername() {
+    void test_add_player_with_invalid_username() {
         Player player = new Player("");
         assertFalse(playerLogin.addPlayer(player));
     }
 
     @Test
-    void testUpdatePlayer() {
+    void test_update_player() {
         Player player = new Player("testUser");
         playerLogin.addPlayer(player);
         playerLogin.updatePlayer(player);

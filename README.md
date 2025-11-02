@@ -17,17 +17,23 @@ Deux **modes de jeu** sont proposés : un **mode libre** et un **mode progressio
 Le labyrinthe est généré sous forme de **grille rectangulaire** composée de cellules séparées par des murs.  
 La génération est **aléatoire** tout en garantissant **l’existence d’un chemin entre l’entrée et la sortie**.
 
+Dans le **jalon 2**, deux types de labyrinthes sont disponibles :
+- **Labyrinthes aléatoires** : avec pourcentage de murs personnalisable
+- **Labyrinthes parfaits** : où il existe un chemin unique entre toutes les cellules, caractérisés par la distance minimale entrée-sortie
+
 ---
 
 ## 🕹️ Modes de jeu
 
 ### Mode libre
 Le joueur peut définir :
+- Le **type de labyrinthe** : aléatoire ou parfait
 - La **taille** du labyrinthe (largeur et hauteur)
-- Le **pourcentage de murs**
+- Pour les labyrinthes **aléatoires** : le pourcentage de murs
+- Pour les labyrinthes **parfaits** : la distance minimale entre l'entrée et la sortie
 - Le **type de vue** souhaité
 
-L’objectif est simplement d’atteindre la sortie, sans contrainte particulière.
+L'objectif est simplement d'atteindre la sortie, sans contrainte particulière.
 
 ---
 
@@ -39,6 +45,26 @@ Chaque étape comporte **trois défis** (facile, moyen, difficile) avec des cont
 - **Visibilité limitée** (à partir de l’étape 3)
 
 Pour débloquer l’étape suivante, le joueur doit réussir **au moins un défi par étape**.
+
+#### Nouvelles étapes (Jalon 2) :
+
+**Étape 4 – Labyrinthes parfaits (vue totale)**
+- Labyrinthes parfaits de taille réduite (ex : 7×10)
+- Difficulté basée sur la **distance minimale** entrée-sortie
+- Vue complète du labyrinthe
+
+**Étape 5 – Labyrinthes parfaits (vue limitée)**
+- Labyrinthes parfaits de grande taille
+- **Vue à portée limitée** (varie selon le défi)
+- Navigation plus complexe
+
+**Étape 6 – Exploration et cartographie**
+- Vue locale autour du joueur
+- **Carte globale dynamique** :
+  - Position du joueur affichée
+  - Sortie et murs **non visibles** initialement
+  - Mise à jour progressive lors de l'exploration
+- Difficulté variable : distance entrée-sortie et portée de vue
 
 ---
 
@@ -73,10 +99,12 @@ labyrinthe/
 
 ## Fonctionnalités principales
 
-- **Génération aléatoire** de labyrinthes avec :
-  - Taille personnalisable  
-  - Pourcentage de murs défini  
-  - Chemin garanti entre entrée et sortie  
+- **Deux types de labyrinthes :**
+  - **Aléatoires** : avec murs positionnés aléatoirement
+  - **Parfaits** : chemin unique entre toutes les cellules
+- **Système de cartographie dynamique** (étape 6) :
+  - Exploration progressive du labyrinthe
+  - Mise à jour en temps réel de la carte
 - **Affichage du labyrinthe :**
   - En **console** (pour les tests)
   - En **JavaFX**, avec deux vues :
@@ -84,7 +112,6 @@ labyrinthe/
     - **Vue centrée** : affichage autour du joueur (fenêtre 3×3) + mini-carte du labyrinthe complet  
 - **Deux modes de jeu complets** (libre & progression)  
 - **Sauvegarde et suivi** de la progression du joueur  
-- [À venir] Nouveaux défis dans le **jalon 2**
 
 ---
 
@@ -126,17 +153,22 @@ Des tests unitaires assurent la fiabilité du projet :
 
 ## Livrables
 
-### 🔹 Jalon 1
-- Implémentation du mode libre  
-- Implémentation des 2 premières étapes du mode progression  
-- Génération des labyrinthes (pourcentage de murs personnalisable)  
-- Déplacement du joueur dans le labyrinthe  
+### 🔹 Jalon 1 ✅
+- Implémentation du mode libre (labyrinthes aléatoires)
+- Implémentation des **3 premières étapes** du mode progression
+- Génération de labyrinthes aléatoires (pourcentage de murs)
+- Système de déplacement et de visibilité
 
-### 🔹 Jalon 2 *(à venir)*
-- Nouvelles étapes et contraintes supplémentaires  
+### 🔹 Jalon 2 🚧
+- Labyrinthes **parfaits** (chemin unique entre toutes les cellules)
+- **Étapes 4, 5 et 6** du mode progression
+- Système de **cartographie dynamique** (étape 6)
+- Gestion de la **distance minimale** entrée-sortie
+- Fonctionnalités originales (bonus/malus, nouveaux types de labyrinthes...)
 
 ### 🔹 Rendu final
-- Présentation et soutenance du projet complet  
+- Présentation et soutenance du projet complet
+- Démonstration des fonctionnalités avancées
 
 ---
 

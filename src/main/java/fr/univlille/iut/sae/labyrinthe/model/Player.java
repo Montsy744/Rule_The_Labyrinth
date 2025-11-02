@@ -2,6 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.io.Serializable;
 import java.util.HashMap;
+import java.util.Map;
 
 
 /**
@@ -16,6 +17,8 @@ public class Player implements Serializable{
     private Position pos;
     private Progress prog;
     private HashMap<Step,Boolean> historique;
+
+    private Maze maze; // Référence au labyrinthe
 
     /**
      * Crée un joueur avec un nom d'utilisateur donné.
@@ -37,6 +40,10 @@ public class Player implements Serializable{
     public Position getPos() {return pos;}
     public Progress getProg() {return prog;}
 
+    public void setMaze(Maze maze) {
+        this.maze = maze;
+    }
+
     /**
      * Permert de donner une nouvelle position au joueur
      * 
@@ -46,12 +53,14 @@ public class Player implements Serializable{
     public void seDeplacer(int x, int y) {
         this.getPos().setX(x);
         this.getPos().setY(y);
+        
+        // S'assurer que le maze est bien défini
+        if (maze == null) {
+            throw new IllegalStateException("Le joueur doit être associé à un labyrinthe avant de se déplacer!");
+        }
+        
+        maze.notifyObservers();
     }
-
-    public void moveUp()   {this.pos.addY(-1);}
-    public void moveDown() {this.pos.addY(1);}
-    public void moveLeft() {this.pos.addX(-1);}
-    public void moveRight(){this.pos.addX(1);}
 
     public HashMap<Step, Boolean> getHistorique() {
         return historique;
@@ -72,5 +81,16 @@ public class Player implements Serializable{
             }
         }
         return maxStep;
+    }
+
+    public void setHistorique(Map<Step, Boolean> historique) {
+        // on accepte null, et on normalise en HashMap vide
+        if (historique == null) {
+            this.historique = new HashMap<>();
+        } else if (historique instanceof HashMap) {
+            this.historique = (HashMap<Step, Boolean>) historique;
+        } else {
+            this.historique = new HashMap<>(historique); // copie défensive
+        }
     }
 }

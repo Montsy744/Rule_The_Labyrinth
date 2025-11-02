@@ -1,23 +1,24 @@
 package fr.univlille.iut.sae.labyrinthe.view;
 
-import fr.univlille.iut.sae.labyrinthe.model.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class MazeViewWindowFX {
+public class MazeViewWindowFX implements MazeObserver{
 
     private final Maze model;
     private final StackPane container;
 
     public MazeViewWindowFX(Maze model, StackPane container) {
         this.model = model;
+        this.model.addObserver(this); // S'enregistrer comme observer
         this.container = container;
     }
 
-    public void update() {
+    public void dessiner() {
         container.getChildren().clear();
 
         int px = model.getPlayer().getX();
@@ -32,26 +33,35 @@ public class MazeViewWindowFX {
                 int x = px + dx;
                 int y = py + dy;
 
+                String type = model.getGrid()[y][x].getType();
                 Rectangle cell = new Rectangle(30, 30);
-                if (x < 0 || y < 0 || x >= model.getWidth() || y >= model.getHeight()) {
-                    cell.setFill(Color.GRAY);
+
+                if (Cellule.WALL_TYPE.equals(type)) {
+                    cell.setFill(Color.web("#403618"));
+                } else if (Cellule.END_TYPE.equals(type)) {
+                    cell.setFill(Color.web("#78DAED"));
                 } else {
-                    String type = model.getGrid()[y][x].getType();
-                    if (Cellule.WALL_TYPE.equals(type)) {
-                        cell.setFill(Color.web("#403618"));
-                    } else if (Cellule.END_TYPE.equals(type)) {
-                        cell.setFill(Color.web("#78DAED"));
-                    } else if (x == px && y == py) {
-                        cell.setFill(Color.web("#0D4C2B"));
-                    } else {
-                        cell.setFill(Color.web("#68603B"));
-                    }
+                    cell.setFill(Color.web("#68603B"));
                 }
 
-                grid.add(cell, dx + 1, dy + 1);
+                if (x == px && y == py) {
+                    javafx.scene.shape.Circle circle = new javafx.scene.shape.Circle(8, Color.web("#0D4C2B"));
+
+                    StackPane playerPane = new StackPane();
+                    playerPane.getChildren().addAll(cell, circle);
+
+                    grid.add(playerPane, dx + 1, dy + 1);
+                } else {
+                    grid.add(cell, dx + 1, dy + 1);
+                }
+
             }
         }
-
         container.getChildren().add(grid);
+    }
+
+    @Override
+    public void update() {
+        dessiner();
     }
 }

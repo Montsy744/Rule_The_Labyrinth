@@ -1,26 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="panePrincipal" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: 194D33;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.StartController">
-<!--
-    Fichier FXML pour la vue Start.
-
-    Cette vue représente l'écran d'accueil principal de l'application.
-    Elle inclut un titre et trois boutons permettant de naviguer vers différents modes :
-    - Mode Libre : Permet de jouer librement sans progression.
-    - Mode Progression : Permet de jouer en mode progressif avec des étapes.
-    - Charger Profil : Permet de charger un profil utilisateur existant.
--->
-
-<BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: 194D33;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.StartController">
-   
-   <!-- Section supérieure : Titre de la vue -->
    <top>
       <Label id="title" fx:id="title" alignment="CENTER" prefHeight="60.0" prefWidth="640.0" text="Rule the Labyrinth" BorderPane.alignment="CENTER">
          <font>

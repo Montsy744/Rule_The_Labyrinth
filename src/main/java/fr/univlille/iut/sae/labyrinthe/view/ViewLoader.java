@@ -17,6 +17,7 @@ public abstract class ViewLoader {
             Scene scene = new Scene(root);
             stage.setScene(scene);
             stage.setTitle(title);
+            stage.setMaximized(true);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -30,6 +31,7 @@ public abstract class ViewLoader {
 
             stage.setTitle(title);
             stage.setScene(new Scene(root));
+            stage.setMaximized(true);
             stage.show();
             return loader.getController();
         } catch (IOException e) {

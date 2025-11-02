@@ -1,7 +1,12 @@
-    package fr.univlille.iut.sae.labyrinthe.model;
+package fr.univlille.iut.sae.labyrinthe.model;
 
-    import java.util.ArrayList;
-    import java.util.Stack;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
+
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
+import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
 
 /**
  * Représente un labyrinthe composé d'une grille de cellules.
@@ -15,7 +20,9 @@
  * Le labyrinthe contient un joueur, une position de sortie et vérifie toujours la possibilité d’un chemin.
  * </p>
  */
-public class Maze {
+public class Maze implements MazeObservable {
+
+    private List<MazeObserver> observers = new ArrayList<>();
 
     /** Pourcentage de murs à générer dans le labyrinthe. */
     private int percentWall;
@@ -56,8 +63,20 @@ public class Maze {
     public Maze(int percentWall, int width, int height, Player player, GenerationType type) {
         this.percentWall = percentWall;
         this.player = player;
+
+        //sassurer que le maze soit bien implenter au joueur pour les notify 
+        this.player.setMaze(this);
+
         this.generationType = type;
         this.grid = new Cellule[height][width];
+
+        // Initialiser avec des cellules par défaut
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                this.grid[i][j] = CelluleFactory.PATH;
+            }
+        }
+
         int nb_essai = 0;
 
         switch (generationType) {
@@ -67,9 +86,9 @@ public class Maze {
                     this.height = height + 1;
                     this.grid = MazeGenerator.addWallsAlea(this.width, this.height, this.percentWall);
                     this.player.seDeplacer(1, 1);
-                    this.grid[player.getY()][player.getX()] = Cellule.PATH;
+                    this.grid[player.getY()][player.getX()] = CelluleFactory.PATH;
                     this.endPosition = new Position(this.width - 2, this.height - 2);
-                    this.grid[endPosition.getY()][endPosition.getX()] = Cellule.END;
+                    this.grid[endPosition.getY()][endPosition.getX()] = CelluleFactory.END;
                     this.possible = estPossible(this);
                     nb_essai++;
                 } while (!possible);
@@ -82,7 +101,7 @@ public class Maze {
                 this.player.seDeplacer(1, 1);
                 this.endPosition = new Position(this.width - 2, this.height - 2);
                 this.grid = MazeGenerator.generateByPathMerging(this.width, this.height);
-                this.grid[this.endPosition.getY()][this.endPosition.getX()] = new Cellule(Cellule.END_TYPE);
+                this.grid[this.endPosition.getY()][this.endPosition.getX()] = CelluleFactory.END;
                 this.centPercentWall = MazeGenerator.getAllWalls(this.grid);
                 this.grid = MazeGenerator.gerePercentWall(this.grid, this.centPercentWall, this.percentWall);
                 break;
@@ -167,34 +186,21 @@ public class Maze {
         return grid;
     }
 
-    /**
-     * Retourne une représentation textuelle du labyrinthe en console.
-     * <p>
-     * Utilisé principalement pour les tests unitaires et le débogage.
-     * </p>
-     *
-     * @return une chaîne représentant le labyrinthe.
-     */
     @Override
-    public String toString() {
-        String display = "";
+    public void addObserver(MazeObserver observer) {
+        observers.add(observer);
+    }
 
-        for (int i = 0; i < this.height; i++) {
-            for (int j = 0; j < this.width; j++) {
-                if (this.player.getX() == j && this.player.getY() == i)
-                    display = display + "🚶 ";
-                else if (this.grid[i][j].getType().equals(Cellule.PATH_TYPE))
-                    display = display + "   ";
-                else if (this.grid[i][j].getType().equals(Cellule.WALL_TYPE))
-                    display = display + "■  ";
-                else if (this.grid[i][j].getType().equals(Cellule.END_TYPE))
-                    display = display + "🏁  ";
-                else
-                    display = display + "P ";
-            }
-            display = display + "\n";
+    @Override    
+    public void removeObserver(MazeObserver observer) {
+        observers.remove(observer);
+    }
+    
+    @Override
+    public void notifyObservers() {
+        for (MazeObserver observer : observers) {
+            observer.update();
         }
-        return display;
     }
 
     /**
@@ -245,32 +251,5 @@ public class Maze {
         return false;
     }
 
-    /**
-     * Méthode de test principale affichant différents labyrinthes
-     * selon le mode de génération et la difficulté.
-     *
-     * @param args arguments de ligne de commande (non utilisés)
-     */
-        public static void main(String[] args) {
-
-            System.out.println("===========================Génération aléatoire===========================");
-            Player p = new Player("Bob");
-            Maze lab = new Maze(Step.STEP1_EASY, p);
-            System.out.println(lab);
-            lab = new Maze(Step.STEP1_MEDIUM, p);
-            System.out.println(lab);
-
-            lab = new Maze(Step.STEP1_HARD, p);
-            System.out.println(lab);
-
-            System.out.println("===========================Génération par fusion de chemins===========================");
-            Player p2 = new Player("Hugo");
-            System.out.println(p2.getUsername());
-            Maze lab2 = new Maze(Step.STEP1_EASY, p2, GenerationType.PATH_MERGING);
-            System.out.println(lab2);
-            lab2 = new Maze(Step.STEP1_MEDIUM, p2, GenerationType.PATH_MERGING);
-            System.out.println(lab2);
-            lab2 = new Maze(Step.STEP1_HARD, p2, GenerationType.PATH_MERGING);
-            System.out.println(lab2);
-        }
-    }
+    
+}

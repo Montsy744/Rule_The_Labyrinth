@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 class PositionTest {
 
     @Test
-    public void testPositionInitialization() {
+    public void test_position_initialization() {
         Position pos = new Position(5, 5);
         assertEquals(5, pos.getX());
         assertEquals(5, pos.getY());
     }
 
     @Test
-    public void testAddX() {
+    public void test_addX() {
         Position pos = new Position(2, 3);
         pos.addX(4);
         assertEquals(6, pos.getX());
@@ -23,7 +23,7 @@ class PositionTest {
     }
 
     @Test
-    public void testAddY() {
+    public void test_addY() {
         Position pos = new Position(2, 3);
         pos.addY(5);
         assertEquals(2, pos.getX());
@@ -31,7 +31,7 @@ class PositionTest {
     }
 
     @Test
-    public void testEquals() {
+    public void test_equals() {
         Position pos1 = new Position(3, 4);
         Position pos2 = new Position(3, 4);
         Position pos3 = new Position(5, 6);
@@ -41,7 +41,7 @@ class PositionTest {
     }
 
     @Test
-    public void testToString() {
+    public void test_to_string() {
         Position pos = new Position(7, 8);
         assertEquals("x :7| y :8", pos.toString());
     }

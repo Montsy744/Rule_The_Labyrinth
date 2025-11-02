@@ -6,10 +6,10 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
-import fr.univlille.iut.sae.labyrinthe.model.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
+import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
@@ -17,8 +17,7 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -26,13 +25,12 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.SVGPath;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class MazeFreeController {
-    
+
     @FXML
     private StackPane gameArea;
     @FXML
@@ -43,28 +41,40 @@ public class MazeFreeController {
     private TextField tfP;
     @FXML
     private Label statusLabel;
-    @FXML 
+    @FXML
     private BorderPane gamePane;
     @FXML
     private StackPane windowVue;
     @FXML
     private CheckBox checkWindowVue;
-    
+    @FXML
+    private VBox conrolPane;
+    @FXML
+    private Label labelP;
+    @FXML
+    private Label labelX;
+    @FXML
+    private Label labelY;
+    @FXML
+    private Button btnGoHome;
+    @FXML
+    private Button btnGenerer;
+
     private Maze model;
     private MazeViewFX vue;
     private MazeViewWindowFX vueWindow;
-    private int width = 20, height = 20, percentWall = 100; //valeur par defaut
+    private int width = 20, height = 20, percentWall = 100; // valeur par defaut
     private GenerationType type = GenerationType.PATH_MERGING;
 
     private int hitCount = 0;
 
-    //pour les phrases du csv
+    // pour les phrases du csv
     private List<String> phrases = new ArrayList<>();
     private Random random = new Random();
 
     private boolean isVueWindow;
 
-
+    private Player player = new Player("playerFree");
 
     @FXML
     public void goHome(ActionEvent event) throws Exception {
@@ -76,11 +86,11 @@ public class MazeFreeController {
     @FXML
     public void initialize() {
         ajoutCss();
-        chargerPhrases(); //charge les phrases de colision
+        chargerPhrases(); // charge les phrases de colision
 
         // Crée le modèle par défaut + la vue
-        this.model = new Maze(this.percentWall, this.width/2, this.height/2, this.type);
-        this.vue   = new MazeViewFX(model);
+        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2,this.player, this.type);
+        this.vue = new MazeViewFX(model);
 
         // Ajout de la vue dans le StackPane
         this.gameArea.getChildren().clear();
@@ -93,9 +103,11 @@ public class MazeFreeController {
         gameArea.setOnMouseClicked(e -> gameArea.requestFocus());
 
         var btnGoHome = gamePane.lookup("#btnGoHome");
-        if (btnGoHome != null) btnGoHome.setFocusTraversable(false);
+        if (btnGoHome != null)
+            btnGoHome.setFocusTraversable(false);
         var btnGenerer = gamePane.lookup("#btnGenerer");
-        if (btnGenerer != null) btnGenerer.setFocusTraversable(false);
+        if (btnGenerer != null)
+            btnGenerer.setFocusTraversable(false);
 
         gameArea.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             KeyCode code = e.getCode();
@@ -113,15 +125,25 @@ public class MazeFreeController {
             e.consume(); // empêche le focus de descendre sur les boutons
         });
 
-        //code pour afficher la vue en mode fenetre
+        // code pour afficher la vue en mode fenetre
         // On écoute les changements de l'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
                 windowVue.setVisible(newValue);
                 windowVue.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
+
                 gameArea.getChildren().clear();
+
+                // Supprimer l'ancienne vue comme observer
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
                 this.vue = new MazeViewFX(model, true);
                 this.gameArea.getChildren().add(vue);
+
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
                 this.vueWindow = new MazeViewWindowFX(model, windowVue);
                 this.vueWindow.update();
                 this.isVueWindow = true;
@@ -129,13 +151,21 @@ public class MazeFreeController {
                 windowVue.setVisible(false);
                 windowVue.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
                 gameArea.getChildren().clear();
+
+                // Supprimer les observers
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
                 this.vue = new MazeViewFX(model);
                 this.gameArea.getChildren().add(vue);
                 this.vueWindow = null;
                 this.isVueWindow = false;
             }
             this.gameArea.requestFocus();
-            
+
         });
 
         // Optionnel : cacher le StackPane au démarrage
@@ -151,7 +181,8 @@ public class MazeFreeController {
      * @return true si la position est un mur, false sinon
      */
     private boolean isWall(int x, int y) {
-        if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth()) return true;
+        if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth())
+            return true;
         return Cellule.WALL_TYPE.equals(model.getGrid()[y][x].getType());
     }
 
@@ -162,8 +193,8 @@ public class MazeFreeController {
      * Si le déplacement est bloqué par un mur, affiche un message approprié.
      * </p>
      * 
-     * @param dx déplacement en x
-     * @param dy déplacement en y
+     * @param dx       déplacement en x
+     * @param dy       déplacement en y
      * @param isWindow indique si la vue en mode fenêtre est activée
      */
     private void tryMove(int dx, int dy, boolean isWindow) {
@@ -176,14 +207,9 @@ public class MazeFreeController {
             model.getPlayer().seDeplacer(nx, ny);
             statusLabel.setText("");
             hitCount = 0;
-            if (!isWindow) {
-                vue.dessiner();
-            } else if (isWindow && vueWindow != null) {
-                vueWindow.update();
-            }
             checkWin();
         } else {
-            if(hitCount == 20) {
+            if (hitCount == 20) {
                 statusLabel.setText("Non mais la t'abuse frérot c'est un mur tu vas pas passer");
                 ++hitCount;
             } else {
@@ -197,10 +223,12 @@ public class MazeFreeController {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
-            if (statusLabel != null) statusLabel.setText("GAGNÉ !");
+            if (statusLabel != null)
+                statusLabel.setText("GAGNÉ !");
             PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
             delay.setOnFinished(e -> {
-                if (statusLabel != null) statusLabel.setText("");
+                if (statusLabel != null)
+                    statusLabel.setText("");
                 genererNewMaze();
                 gameArea.setFocusTraversable(true);
                 gameArea.requestFocus();
@@ -208,17 +236,6 @@ public class MazeFreeController {
             delay.play();
         }
     }
-
-    /*
-    private PauseTransition statusClearer;
-    private void showWinMessage() {
-        if (statusLabel == null) return;
-        statusLabel.setText("GAGNÉ !");
-        if (statusClearer != null) statusClearer.stop();
-        statusClearer = new PauseTransition(Duration.seconds(1.5));
-        statusClearer.setOnFinished(e -> statusLabel.setText(""));
-        statusClearer.play();
-    }*/
 
     @FXML
     public void genererNewMaze() {
@@ -228,28 +245,39 @@ public class MazeFreeController {
             } else {
                 this.height = Integer.parseInt(this.tfY.getText());
             }
-            
+
             if (this.tfX.getText().isEmpty()) {
                 this.width = 20; // valeur par défaut
             } else {
                 this.width = Integer.parseInt(this.tfX.getText());
             }
-            
+
             if (this.tfP.getText().isEmpty()) {
                 this.percentWall = 100; // valeur par défaut
             } else {
                 this.percentWall = Integer.parseInt(this.tfP.getText());
             }
-            
+
             if (this.width <= 4 || this.height <= 4) {
                 statusLabel.setText("Les valeurs de X et Y doivent être supérieures à 4 pour générer un labyrinthe.");
-                return; 
+                return;
             } else if (this.percentWall > 100 || this.percentWall < 0) {
-                statusLabel.setText("La valeur du pourcentage ne peut pas être supérieure à 100 ni être inférieure a 0");
+                statusLabel
+                        .setText("La valeur du pourcentage ne peut pas être supérieure à 100 ni être inférieure a 0");
+                return;
+            } else if (this.width > 300 || this.height > 125) {
+                statusLabel.setText("Tu as rajouté un chiffre sans faire exprès ou tu essaies de casser le code?");
                 return;
             }
-            
-            this.model = new Maze(this.percentWall, this.width/2, this.height/2, this.type);
+
+            if (this.vue != null) {
+                this.model.removeObserver(this.vue);
+            }
+            if (this.vueWindow != null) {
+                this.model.removeObserver(this.vueWindow);
+            }
+
+            this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
             this.vue = new MazeViewFX(model, this.isVueWindow);
             statusLabel.setText("Génération ...");
             if (isVueWindow) {
@@ -257,16 +285,15 @@ public class MazeFreeController {
                 this.vueWindow.update();
             }
             this.gameArea.getChildren().clear();
-            this.gameArea.getChildren().add(vue); 
+            this.gameArea.getChildren().add(vue);
 
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
         }
 
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
     }
-
 
     public void changerMessage() {
         afficherPhraseAleatoire();
@@ -284,9 +311,9 @@ public class MazeFreeController {
             // Charger depuis resources
             InputStream is = getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/view/phraseColision.csv");
             BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-            
+
             String ligne;
-            
+
             while ((ligne = reader.readLine()) != null) {
                 ligne = ligne.trim();
                 if (!ligne.isEmpty()) {
@@ -294,19 +321,43 @@ public class MazeFreeController {
                 }
             }
             reader.close();
-            
+
         } catch (Exception e) {
             System.err.println("Erreur chargement phrases: " + e.getMessage());
             // Phrases par défaut en cas d'erreur
             phrases.add("Aïe !");
-            
+
         }
     }
+
     public void ajoutCss() {
+        String cssButton = "-fx-font-size: 14px;" +
+                "-fx-background-color: #404F39;" +
+                "-fx-border-color: #68603B;" +
+                "-fx-text-fill: #ffffff;" +
+                "-fx-border-width: 2px;";
+
         this.gameArea.setStyle(
-            "-fx-background-color: #202B2E;" +
-            "-fx-padding: 40px;"
-        );
+                "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
+                        + "-fx-background-position: center;"
+                        + "-fx-background-size: cover;"
+                        + "-fx-border-radius : 10px;");
+        this.conrolPane
+                .setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
+                        + "-fx-background-position: center;"
+                        + "-fx-background-size: cover;"
+                        + "-fx-border-radius : 10px;");
+        this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
+                + "-fx-background-position: center;"
+                + "-fx-background-size: cover;");
+        this.statusLabel.setStyle("-fx-text-fill: #ffffff");
+        this.labelP.setStyle("-fx-text-fill: #ffffff");
+        this.labelX.setStyle("-fx-text-fill: #ffffff");
+        this.labelY.setStyle("-fx-text-fill: #ffffff");
+
+        this.checkWindowVue.setStyle("-fx-text-fill: #ffffff");
+        this.btnGenerer.setStyle(cssButton);
+        this.btnGoHome.setStyle(cssButton);
     }
 
 }
