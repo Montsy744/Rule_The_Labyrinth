@@ -7,9 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<<<<<<< HEAD
 <BorderPane fx:id="panePrincipal" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: 194D33;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.StartController">
-=======
 <!--
     Fichier FXML pour la vue Start.
 
@@ -23,7 +21,6 @@
 <BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: 194D33;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.StartController">
    
    <!-- Section supérieure : Titre de la vue -->
->>>>>>> a4b45d27f947bb087f951dbd7bd5f0fd7d378528
    <top>
       <Label id="title" fx:id="title" alignment="CENTER" prefHeight="60.0" prefWidth="640.0" text="Rule the Labyrinth" BorderPane.alignment="CENTER">
          <font>
@@ -42,35 +39,17 @@
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
-<<<<<<< HEAD
             <Button id="btnLib" fx:id="btnModeLibre" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goModeLibre" text="Mode Libre" textFill="#f8f7f7">
-=======
-            
-            <!-- Bouton pour accéder au Mode Libre -->
-            <Button id="btnLib" fx:id="btnModeLibre" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goModeLibre" style="-fx-background-color: #000000; -fx-border-color: #ffffff; -fx-border-radius: 20px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 10, 0, 2, 2);" text="Mode Libre" textFill="#f8f7f7">
->>>>>>> a4b45d27f947bb087f951dbd7bd5f0fd7d378528
                <font>
                   <Font name="Comic Sans MS Bold" size="24.0" />
                </font>
             </Button>
-<<<<<<< HEAD
             <Button id="btnProg" fx:id="btnModeProgression" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goModeProgression" text="Mode Progression" textFill="#f8f7f7">
-=======
-            
-            <!-- Bouton pour accéder au Mode Progression -->
-            <Button id="btnProg" fx:id="btnModeProgression" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goModeProgression" style="-fx-background-color: #000000; -fx-border-color: #ffffff; -fx-border-radius: 20px; -fx-alignment: center; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 10, 0, 2, 2);" text="Mode Progression" textFill="#f8f7f7">
->>>>>>> a4b45d27f947bb087f951dbd7bd5f0fd7d378528
                <font>
                   <Font name="Comic Sans MS Bold" size="24.0" />
                </font>
             </Button>
-<<<<<<< HEAD
             <Button id="btnProfil" fx:id="btnChargerProfil" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goChargerProfil" text="Charger Profil" textFill="#f8f7f7">
-=======
-            
-            <!-- Bouton pour charger un profil utilisateur -->
-            <Button id="btnProfil" fx:id="btnChargerProfil" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goChargerProfil" style="-fx-background-color: #000000; -fx-border-color: #ffffff; -fx-border-radius: 20px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 10, 0, 2, 2);" text="Charger Profil" textFill="#f8f7f7">
->>>>>>> a4b45d27f947bb087f951dbd7bd5f0fd7d378528
                <font>
                   <Font name="Comic Sans MS Bold" size="24.0" />
                </font>
