@@ -3,7 +3,7 @@ package fr.univlille.iut.sae.labyrinthe.model.cellule;
  * Représente une cellule obstacle (non traversable).
  * - pas encore implémenter dans le jeu 
  */
-class ObstacleCellule extends AbstractCellule {
+public class ObstacleCellule extends AbstractCellule {
     
     public ObstacleCellule(int id) {
         super(id);

@@ -4,7 +4,7 @@ package fr.univlille.iut.sae.labyrinthe.model.cellule;
  * Représente une cellule contenant un objet à ramasser.
  * - pas encor implémenter dans le jeu
  */
-class ItemCellule extends AbstractCellule {
+public class ItemCellule extends AbstractCellule {
     
     private String itemName;
     
