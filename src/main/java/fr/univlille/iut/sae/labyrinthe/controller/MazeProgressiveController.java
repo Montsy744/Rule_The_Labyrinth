@@ -38,10 +38,14 @@ public class MazeProgressiveController {
     private RadioButton rbS2Easy, rbS2Medium, rbS2Hard;
     @FXML
     private RadioButton rbS3Easy, rbS3Medium, rbS3Hard;
-
+    @FXML
+    private RadioButton rbS4Easy, rbS4Medium, rbS4Hard;
+    @FXML
+    private RadioButton rbS5Easy, rbS5Medium, rbS5Hard;
+    @FXML
+    private RadioButton rbS6Easy, rbS6Medium, rbS6Hard;
     @FXML
     private Button btnChangeDiff;
-
     @FXML
     private VBox conrolPane;
     @FXML
@@ -58,7 +62,7 @@ public class MazeProgressiveController {
     private Label txtNomEtape, statusLabel, selectedLevelLabel;
 
     private int hitCount = 0;
-   
+
     private boolean isVueWindow = false;
 
     private String defaultStatusText;
@@ -95,8 +99,9 @@ public class MazeProgressiveController {
     private void applyLocks() {
         int hist = highestCompletedStepFromHistorique();
         int unlocked = 1;
-        if (hist >= 1) unlocked = 2;  // au moins un step1 fini -> step2 débloqué
-        if (hist >= 2) unlocked = 3;  // au moins un step2 fini -> step3 débloqué
+        for(int i = 1; i<=5; i++){
+            if (hist >= i) unlocked = i + 1; // au moins un stepi fini -> stepi+1 débloqué
+        }
 
         if (rbS1Easy   != null) rbS1Easy.setDisable(false);
         if (rbS1Medium != null) rbS1Medium.setDisable(false);
@@ -112,12 +117,32 @@ public class MazeProgressiveController {
         if (rbS3Medium != null) { rbS3Medium.setDisable(!s3); if (s3) { rbS3Medium.setOpacity(1); rbS3Medium.setMouseTransparent(false); } }
         if (rbS3Hard   != null) { rbS3Hard.setDisable(!s3);   if (s3) { rbS3Hard.setOpacity(1);   rbS3Hard.setMouseTransparent(false); } }
 
+        boolean s4 = unlocked >= 4;
+        if (rbS4Easy   != null) { rbS4Easy.setDisable(!s4);   if (s4) { rbS4Easy.setOpacity(1);   rbS4Easy.setMouseTransparent(false); } }
+        if (rbS4Medium != null) { rbS4Medium.setDisable(!s4); if (s4) { rbS4Medium.setOpacity(1); rbS4Medium.setMouseTransparent(false); } }
+        if (rbS4Hard   != null) { rbS4Hard.setDisable(!s4);   if (s4) { rbS4Hard.setOpacity(1);   rbS4Hard.setMouseTransparent(false); } }
+
+        boolean s5 = unlocked >= 5;
+        if (rbS5Easy   != null) { rbS5Easy.setDisable(!s5);   if (s5) { rbS5Easy.setOpacity(1);   rbS5Easy.setMouseTransparent(false); } }
+        if (rbS5Medium != null) { rbS5Medium.setDisable(!s5); if (s5) { rbS5Medium.setOpacity(1); rbS5Medium.setMouseTransparent(false); } }
+        if (rbS5Hard   != null) { rbS5Hard.setDisable(! s5);   if (s5) { rbS5Hard.setOpacity(1);   rbS5Hard.setMouseTransparent(false); } }
+
+        boolean s6 = unlocked >= 6;
+        if (rbS6Easy   != null) { rbS6Easy.setDisable(!s6);   if (s6) { rbS6Easy.setOpacity(1);   rbS6Easy.setMouseTransparent(false); } }
+        if (rbS6Medium != null) { rbS6Medium.setDisable(!s6); if (s6) { rbS6Medium.setOpacity(1); rbS6Medium.setMouseTransparent(false); } }
+        if (rbS6Hard   != null) { rbS6Hard.setDisable(!s6);   if (s6) { rbS6Hard.setOpacity(1);   rbS6Hard.setMouseTransparent(false); } }
+
+        // si l'étape en attente est verrouillée, on la remplace par la première étape déverrouillée   
+
         RadioButton btn = null;
         for (var entry : rbToStep.entrySet()) {
-            if (entry.getValue() == pendingStep) { btn = entry.getKey(); break; }
+            if (entry.getValue() == pendingStep) { 
+                btn = entry.getKey(); 
+                break; 
+            }
         }
         if (btn != null && btn.isDisable()) {
-            pendingStep = s3 ? Step.STEP3_EASY : s2 ? Step.STEP2_EASY : Step.STEP1_EASY;
+            pendingStep = s6 ? Step.STEP6_EASY : s5 ? Step.STEP5_EASY : s4 ? Step.STEP4_EASY : s3 ? Step.STEP3_EASY : s2 ? Step.STEP2_EASY : Step.STEP1_EASY;
             selectRadioFor(pendingStep);
             updateSelectedLabel(pendingStep);
         }
