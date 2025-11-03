@@ -16,6 +16,7 @@ import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -24,6 +25,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -59,6 +62,8 @@ public class MazeFreeController {
     private Button btnGoHome;
     @FXML
     private Button btnGenerer;
+    @FXML 
+    private HBox containerLabel;
 
     private Maze model;
     private MazeViewFX vue;
@@ -125,12 +130,18 @@ public class MazeFreeController {
             e.consume(); // empêche le focus de descendre sur les boutons
         });
 
+        //Ajout de la vue window dans une HBox pour l'aligner à gauche et ne pas qu'elle prenne toute la place
+        HBox wrapper = new HBox(windowVue);
+        wrapper.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(wrapper, Priority.NEVER);
+
+        this.containerLabel.getChildren().add(wrapper);
         // code pour afficher la vue en mode fenetre
         // On écoute les changements de l'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
-                windowVue.setVisible(newValue);
-                windowVue.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
+                wrapper.setVisible(newValue);
+                wrapper.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
 
                 gameArea.getChildren().clear();
 
@@ -148,8 +159,8 @@ public class MazeFreeController {
                 this.vueWindow.update();
                 this.isVueWindow = true;
             } else { // Si décoché
-                windowVue.setVisible(false);
-                windowVue.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
+                wrapper.setVisible(false);
+                wrapper.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
@@ -168,9 +179,11 @@ public class MazeFreeController {
 
         });
 
-        // Optionnel : cacher le StackPane au démarrage
-        windowVue.setVisible(false);
-        windowVue.setManaged(false);
+        // Optionnel : cacher la HBox au démarrage
+        wrapper.setVisible(false);
+        wrapper.setManaged(false);
+        windowVue.setMaxWidth(200); 
+        windowVue.setPrefWidth(100);
     }
 
     /**
