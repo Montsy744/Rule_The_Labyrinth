@@ -130,9 +130,29 @@ Durant cette sixième semaine, nous nous sommes concentrés à appliquer les con
   - Transformation de **Cellule.java** en une interface avec plusieurs petites classes dans un sous-package *cellule* et correction des bugs liés à cette transformation
 
 - **Valentino Paganin :**
+  - En vaccances
 
 - **Martin Morenville :**
+  - En vaccances
 
+- **Sewan Hamida :**
+  - En vaccances
+
+***
+
+# Semaine 7
+
+
+
+## Contributions de l’équipe
+
+- **Hugo Straseele :**
+  - Coup de propre donné au code qui n'avait pas été nétoyé la semaine d'avant.
+
+- **Valentino Paganin :**
+
+- **Martin Morenville :**
+  
 - **Sewan Hamida :**
 
 
