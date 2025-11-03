@@ -35,33 +35,21 @@ import javafx.util.Duration;
 public class MazeFreeController {
 
     @FXML
-    private StackPane gameArea;
+    private StackPane gameArea, windowVue;
     @FXML
-    private TextField tfX;
-    @FXML
-    private TextField tfY;
-    @FXML
-    private TextField tfP;
+    private TextField tfX, tfY, tfP;
     @FXML
     private Label statusLabel;
     @FXML
     private BorderPane gamePane;
     @FXML
-    private StackPane windowVue;
-    @FXML
     private CheckBox checkWindowVue;
     @FXML
     private VBox conrolPane;
     @FXML
-    private Label labelP;
+    private Label labelP, labelX, labelY;
     @FXML
-    private Label labelX;
-    @FXML
-    private Label labelY;
-    @FXML
-    private Button btnGoHome;
-    @FXML
-    private Button btnGenerer;
+    private Button btnGoHome, btnGenerer;
     @FXML 
     private HBox containerLabel;
 
