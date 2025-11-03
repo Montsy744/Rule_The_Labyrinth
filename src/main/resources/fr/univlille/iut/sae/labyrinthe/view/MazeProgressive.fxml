@@ -141,7 +141,7 @@
                                           <Label fx:id="stepCinq" text="Step 5" />
                                           <HBox spacing="40.0">
                                              <children>
-                                                <RadioButton fx:id="rbS3Easy11" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
+                                                <RadioButton fx:id="rbS5Easy" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                                 <RadioButton fx:id="rbS5Medium" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                                 <RadioButton fx:id="rbS5Hard" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                              </children>
