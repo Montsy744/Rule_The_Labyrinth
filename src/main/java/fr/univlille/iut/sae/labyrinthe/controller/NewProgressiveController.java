@@ -7,15 +7,61 @@ import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 public class NewProgressiveController {
 
     @FXML private TextField tfPseudo;
-    @FXML private Label lblMessage;
+    @FXML private Label lblMessage, title, newGame, explication, pseudo;
+    @FXML private Button btnGoHome, btnConfirmer;
+    @FXML private BorderPane paneGeneral;
 
+    private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
+                                "-fx-font-size: 19px;" +
+                                "-fx-background-color: #404F39;" +
+                                "-fx-border-color: #000000;" +
+                                "-fx-border-radius: 10px;" +
+                                "-fx-border-width: 2px;" + 
+                                "-fx-text-fill: #FFFFFF;";
+    
+    private String cssBackground = "-fx-background-color: #0D0E0D;"
+                                + "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.jpg');"
+                                + "-fx-background-repeat: no-repeat;"
+                                + "-fx-background-position: center top;"
+                                + "-fx-background-size: cover;";
+
+    private String cssTitre = "-fx-text-fill: #425239;"
+                        + "-fx-background-color: rgba(3, 27, 15, 0.6);"
+                        + "-fx-border-color: #425239;"
+                        +"-fx-border-width: 5px;"
+                        + "-fx-border-radius: 10px;";
+
+    private String cssLabel = "-fx-text-fill: #FFFFFF;";
+
+    private String cssTextField = "-fx-border-color: #425239";
+    
+    @FXML
+    private void initialize() {
+        paneGeneral.setStyle(cssBackground);
+
+        btnConfirmer.setStyle(cssButton);
+        btnGoHome.setStyle(cssButton);
+
+        title.setStyle(cssTitre);
+
+        lblMessage.setStyle(cssLabel);
+        newGame.setStyle(cssLabel);
+        explication.setStyle(cssLabel);
+        pseudo.setStyle(cssLabel);
+
+        tfPseudo.setStyle(cssTextField);
+    }
+    
+    
     /**
      * Retourne à l'écran d'accueil.
      * 
