@@ -5,9 +5,7 @@ import java.util.Stack;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
-import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 import fr.univlille.iut.sae.labyrinthe.model.Position;
-import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -54,6 +52,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
 
     @Override
     public void update() {
+        marqueNewCellule();
         dessinerMap();
     }
 
@@ -82,11 +81,11 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                         }
                     } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                        // Dessiner la sortie (vert)
+                        // Dessiner la sortie 
                         gc.setFill(Color.web("#78DAED"));
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     } else {
-                        // Dessiner un passage (blanc)
+                        // Dessiner un passage 
                         gc.setFill(Color.web("#68603B"));
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     }
