@@ -12,6 +12,7 @@ import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -65,6 +66,7 @@ public class MazeFreeController {
     private Maze model;
     private MazeViewFX vue;
     private MazeViewWindowFX vueWindow;
+    private MazeViewMapFX vueMap;
     private int width = 20, height = 20, percentWall = 100; // valeur par defaut
     private GenerationType type = GenerationType.PATH_MERGING;
 
@@ -155,16 +157,19 @@ public class MazeFreeController {
 
                 gameArea.getChildren().clear();
 
-                // Supprimer l'ancienne vue comme observer
-                if (this.vue != null) {
+                // Supprimer les observers
+                if (this.vue != null ) {
                     this.model.removeObserver(this.vue);
                 }
-                this.vue = new MazeViewFX(model, true);
-                this.gameArea.getChildren().add(vue);
-
                 if (this.vueWindow != null) {
                     this.model.removeObserver(this.vueWindow);
                 }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
+                this.vue = new MazeViewFX(model, true);
+                this.gameArea.getChildren().add(vue);
                 this.vueWindow = new MazeViewWindowFX(model, windowVue);
                 this.vueWindow.update();
                 this.isVueWindow = true;
@@ -174,14 +179,19 @@ public class MazeFreeController {
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
-                if (this.vue != null) {
+                if (this.vue != null ) {
                     this.model.removeObserver(this.vue);
                 }
                 if (this.vueWindow != null) {
                     this.model.removeObserver(this.vueWindow);
                 }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
                 this.vue = new MazeViewFX(model);
                 this.gameArea.getChildren().add(vue);
+
                 this.vueWindow = null;
                 this.isVueWindow = false;
             }
@@ -202,16 +212,20 @@ public class MazeFreeController {
 
                 gameArea.getChildren().clear();
 
-                // Supprimer l'ancienne vue comme observer
-                if (this.vue != null) {
+                // Supprimer les observers
+                if (this.vue != null ) {
                     this.model.removeObserver(this.vue);
                 }
-                this.vue = new MazeViewMapFX(model);
-                this.gameArea.getChildren().add(vue);
-
                 if (this.vueWindow != null) {
                     this.model.removeObserver(this.vueWindow);
                 }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
+                this.vueMap = new MazeViewMapFX(model);
+                this.gameArea.getChildren().add(vue);
+
                 this.vueWindow = null;
                 this.isVueWindow = false;
                 
@@ -221,12 +235,16 @@ public class MazeFreeController {
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
-                if (this.vue != null) {
+                if (this.vue != null ) {
                     this.model.removeObserver(this.vue);
                 }
                 if (this.vueWindow != null) {
                     this.model.removeObserver(this.vueWindow);
                 }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+                
                 this.vue = new MazeViewFX(model);
                 this.gameArea.getChildren().add(vue);
                 this.vueWindow = null;
