@@ -13,6 +13,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+/**
+ * Contrôleur pour la création d'un nouveau joueur en mode progressif.
+ * <p>
+ * Permet de saisir un pseudo, de vérifier sa validité, de créer le joueur
+ * et de rediriger vers l'écran de progression.
+ * </p>
+ */
 public class NewProgressiveController {
 
     @FXML private TextField tfPseudo;
@@ -44,6 +51,13 @@ public class NewProgressiveController {
 
     private String cssTextField = "-fx-border-color: #425239";
     
+    /**
+     * Initialise le contrôleur.
+     * <p>
+     * Configure le style CSS des composants et prépare l'interface utilisateur.
+     * Cette méthode est appelée automatiquement après le chargement de la vue FXML.
+     * </p>
+     */
     @FXML
     private void initialize() {
         paneGeneral.setStyle(cssBackground);

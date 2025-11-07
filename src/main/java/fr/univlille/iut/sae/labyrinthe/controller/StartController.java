@@ -11,6 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+/**
+ * Contrôleur de l'écran d'accueil.
+ * <p>
+ * Permet à l'utilisateur de choisir entre le mode libre, le mode progression
+ * ou de charger un profil existant.
+ * </p>
+ */
 public class StartController {
 
     @FXML
@@ -31,6 +38,13 @@ public class StartController {
                                 "-fx-border-radius: 10px;" +
                                 "-fx-border-width: 2px;";
 
+    /**
+     * Initialise le contrôleur.
+     * <p>
+     * Applique le style CSS aux boutons et aux composants de l'interface.
+     * Cette méthode est appelée automatiquement après le chargement de la vue FXML.
+     * </p>
+     */                            
     @FXML
     private void initialize() {
         panePrincipal.setStyle("-fx-background-color: #0D0E0D;"

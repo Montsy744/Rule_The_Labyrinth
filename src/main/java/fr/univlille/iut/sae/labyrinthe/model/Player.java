@@ -33,13 +33,50 @@ public class Player implements Serializable{
         this.pos = new Position(0, 0);
         this.historique = new HashMap<>();
     }
-    
+
+    /**
+     * Retourne le nom d'utilisateur du joueur.
+     *
+     * @return le nom du joueur
+     */
     public String getUsername() {return this.username;}
+
+    /**
+     * Retourne la coordonnée X actuelle du joueur.
+     *
+     * @return position X
+     */
     public int getX() {return this.pos.getX();}
+
+    /**
+     * Retourne la coordonnée Y actuelle du joueur.
+     *
+     * @return position Y
+     */
     public int getY() {return this.pos.getY();}
+
+    /**
+     * Retourne la position actuelle du joueur.
+     *
+     * @return objet Position
+     */
     public Position getPos() {return pos;}
+
+    /**
+     * Retourne la progression du joueur.
+     *
+     * @return objet Progress
+     */
     public Progress getProg() {return prog;}
 
+    /**
+     * Associe un labyrinthe au joueur.
+     * <p>
+     * Nécessaire pour notifier les observateurs lorsque le joueur se déplace.
+     * </p>
+     *
+     * @param maze le labyrinthe à associer
+     */
     public void setMaze(Maze maze) {
         this.maze = maze;
     }
@@ -62,9 +99,15 @@ public class Player implements Serializable{
         maze.notifyObservers();
     }
 
+    /**
+     * Retourne l'historique des étapes franchies par le joueur.
+     *
+     * @return HashMap contenant les étapes et leur état (gagné ou non)
+     */
     public HashMap<Step, Boolean> getHistorique() {
         return historique;
     }
+
     /**
      * Donne l'étape la plus avancé auquel le joueur a jouer et gagné
      * 
@@ -83,6 +126,14 @@ public class Player implements Serializable{
         return maxStep;
     }
 
+    /**
+     * Définit l'historique des étapes du joueur.
+     * <p>
+     * Accepte null (normalisé en HashMap vide) et effectue une copie défensive si nécessaire.
+     * </p>
+     *
+     * @param historique Map des étapes et leur état
+     */
     public void setHistorique(Map<Step, Boolean> historique) {
         // on accepte null, et on normalise en HashMap vide
         if (historique == null) {

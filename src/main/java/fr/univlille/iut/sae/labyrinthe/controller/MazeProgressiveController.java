@@ -30,6 +30,13 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * Contrôleur pour le mode "Progressif" du labyrinthe.
+ * <p>
+ * Permet au joueur de progresser à travers plusieurs étapes (steps) de difficulté croissante.
+ * Gère la sélection du niveau et la progression du joueur, la vue principale et la vue fenêtrée.
+ * </p>
+ */
 public class MazeProgressiveController {
 
     @FXML
@@ -83,6 +90,11 @@ public class MazeProgressiveController {
     private Step pendingStep = currentStep;
     private final Map<RadioButton, Step> rbToStep = new HashMap<>();
 
+    /**
+     * Vérifie si l'étape 2 est débloquée pour le joueur.
+     *
+     * @return true si l'étape 2 est débloquée
+     */
     private boolean isStep2Unlocked() {
         if (player == null || player.getHistorique() == null)
             return false;
@@ -96,6 +108,9 @@ public class MazeProgressiveController {
         return false;
     }
 
+    /**
+     * Applique les verrous/déverrouillage des étapes selon la progression du joueur.
+     */
     private void applyLocks() {
         int hist = highestCompletedStepFromHistorique();
         int unlocked = 1;
@@ -148,6 +163,9 @@ public class MazeProgressiveController {
         }
     }
 
+    /**
+     * Charge les phrases de collisions depuis un fichier CSV.
+     */
     private void chargerPhrases() {
         try {
             // Charger depuis resources
@@ -258,6 +276,19 @@ public class MazeProgressiveController {
         rbToStep.put(rbS3Easy,   Step.STEP3_EASY);
         rbToStep.put(rbS3Medium, Step.STEP3_MEDIUM);
         rbToStep.put(rbS3Hard,   Step.STEP3_HARD);
+        
+        rbToStep.put(rbS4Easy, Step.STEP4_EASY);
+        rbToStep.put(rbS4Medium, Step.STEP4_MEDIUM);
+        rbToStep.put(rbS4Hard, Step.STEP4_HARD);
+
+        rbToStep.put(rbS5Easy, Step.STEP5_EASY);
+        rbToStep.put(rbS5Medium, Step.STEP5_MEDIUM);
+        rbToStep.put(rbS5Hard, Step.STEP5_HARD);
+
+        rbToStep.put(rbS6Easy,   Step.STEP6_EASY);
+        rbToStep.put(rbS6Medium, Step.STEP6_MEDIUM);
+        rbToStep.put(rbS6Hard,   Step.STEP6_HARD);
+
 
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
@@ -302,6 +333,9 @@ public class MazeProgressiveController {
         ajoutCss();
     }
 
+    /**
+     * Active la vue fenêtrée pour l'étape correspondante.
+     */
     private void enableWindowView() {
         if (windowVue == null || gameArea == null || model == null) return;
         windowVue.setVisible(true);
@@ -317,6 +351,9 @@ public class MazeProgressiveController {
         gameArea.requestFocus();
     }
 
+    /**
+     * Désactive la vue fenêtrée.
+     */
     private void disableWindowView() {
         if (windowVue == null || gameArea == null || model == null) return;
         windowVue.setVisible(false);
@@ -330,7 +367,13 @@ public class MazeProgressiveController {
         gameArea.requestFocus();
     }
 
-
+    /**
+     * Vérifie si une position correspond à un mur.
+     *
+     * @param x coordonnée x
+     * @param y coordonnée y
+     * @return true si c'est un mur
+     */
     private boolean isWall(int x, int y) {
         if (y < 0 || y >= model.getHeight() || x < 0 || x >= model.getWidth())
             return true;
@@ -374,7 +417,7 @@ public class MazeProgressiveController {
         }
     }
 
-
+    /** Affiche une phrase aléatoire de collision */
     private void afficherPhraseAleatoire() {
         if (!phrases.isEmpty()) {
             String phraseAleatoire = phrases.get(random.nextInt(phrases.size()));
@@ -382,6 +425,7 @@ public class MazeProgressiveController {
         }
     }
 
+    /** Change le message affiché lors d'une collision. */
     public void changerMessage() {
         afficherPhraseAleatoire();
     }
@@ -418,9 +462,7 @@ public class MazeProgressiveController {
         }
     }
 
-    /**
-     * Génère un nouveau labyrinthe pour l'étape actuelle.
-     */
+    /** Génère un nouveau labyrinthe pour l'étape actuelle. */
     public void genererNewMaze() {
         try {
             int percentWall = this.currentStep.getPercentWall();
@@ -442,6 +484,11 @@ public class MazeProgressiveController {
         gameArea.requestFocus();
     }
 
+    /**
+     * Gère la sélection d'une difficulté via un RadioButton.
+     *
+     * @param e l'événement déclenché
+     */
     @FXML
     private void onDifficultySelected(ActionEvent e) {
         if (!(e.getSource() instanceof RadioButton rb))
@@ -468,6 +515,11 @@ public class MazeProgressiveController {
         gameArea.requestFocus();
     }
 
+    /**
+     * Sélectionne le RadioButton correspondant à une étape donnée.
+     *
+     * @param step étape à sélectionner
+     */
     private void selectRadioFor(Step step) {
         for (Map.Entry<RadioButton, Step> e : rbToStep.entrySet()) {
             e.getKey().setSelected(e.getValue() == step);
@@ -502,6 +554,11 @@ public class MazeProgressiveController {
                         " (" + (completed ? "complété" : "non complété") + ")");
     }
 
+    /**
+     * Retourne l'étape la plus élevée complétée à partir de l'historique du joueur.
+     *
+     * @return numéro de l'étape la plus élevée complétée
+     */
     private int highestCompletedStepFromHistorique() {
         if (player == null || player.getHistorique() == null) return 0;
         int max = 0;
@@ -527,6 +584,12 @@ public class MazeProgressiveController {
         return max;
     }
 
+    /**
+     * Applique une étape spécifique et met à jour le labyrinthe.
+     *
+     * @param step étape à appliquer
+     * @param withFeedback indique si un message de feedback doit être affiché
+     */
     private void applyStep(Step step, boolean withFeedback) {
         if (step == null)
             return;
@@ -560,6 +623,7 @@ public class MazeProgressiveController {
 
     }
 
+    /** Applique le style CSS aux composants de l'interface. */
     public void ajoutCss() {
         String cssButton = "-fx-font-size: 14px;" +
                 "-fx-background-color: #404F39;" +

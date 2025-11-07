@@ -12,6 +12,7 @@ import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -32,6 +33,14 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * Contrôleur pour le mode "Libre" du labyrinthe.
+ * <p>
+ * Permet de générer un labyrinthe libre, déplacer le joueur,
+ * afficher des messages de collision, et gérer la vue principale et la vue
+ * fenêtrée.
+ * </p>
+ */
 public class MazeFreeController {
 
     @FXML
@@ -43,19 +52,22 @@ public class MazeFreeController {
     @FXML
     private BorderPane gamePane;
     @FXML
-    private CheckBox checkWindowVue;
+    private CheckBox checkWindowVue, checkVueMap;
+    @FXML
+    private Label checkVueMapLabel, checkWindowVueLabel;
     @FXML
     private VBox conrolPane;
     @FXML
     private Label labelP, labelX, labelY;
     @FXML
     private Button btnGoHome, btnGenerer;
-    @FXML 
+    @FXML
     private HBox containerLabel;
 
     private Maze model;
     private MazeViewFX vue;
     private MazeViewWindowFX vueWindow;
+    private MazeViewMapFX vueMap;
     private int width = 20, height = 20, percentWall = 100; // valeur par defaut
     private GenerationType type = GenerationType.PATH_MERGING;
 
@@ -69,6 +81,12 @@ public class MazeFreeController {
 
     private Player player = new Player("playerFree");
 
+    /**
+     * Retourne à l'écran d'accueil.
+     * 
+     * @param event l'événement déclenché par le bouton
+     * @throws Exception si la vue d'accueil ne peut pas être chargée
+     */
     @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -76,13 +94,20 @@ public class MazeFreeController {
         startView.show(stage);
     }
 
+    /**
+     * Initialisation du contrôleur.
+     * <p>
+     * Configure la vue, le modèle, les listeners clavier et la vue fenêtrée.
+     * Charge également les phrases aléatoires pour les collisions.
+     * </p>
+     */
     @FXML
     public void initialize() {
         ajoutCss();
         chargerPhrases(); // charge les phrases de colision
 
         // Crée le modèle par défaut + la vue
-        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2,this.player, this.type);
+        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
         this.vue = new MazeViewFX(model);
 
         // Ajout de la vue dans le StackPane
@@ -118,7 +143,8 @@ public class MazeFreeController {
             e.consume(); // empêche le focus de descendre sur les boutons
         });
 
-        //Ajout de la vue window dans une HBox pour l'aligner à gauche et ne pas qu'elle prenne toute la place
+        // Ajout de la vue window dans une HBox pour l'aligner à gauche et ne pas
+        // qu'elle prenne toute la place
         HBox wrapper = new HBox(windowVue);
         wrapper.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(wrapper, Priority.NEVER);
@@ -128,25 +154,32 @@ public class MazeFreeController {
         // On écoute les changements de l'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
+                checkWindowVue.setSelected(true);
+                checkVueMap.setSelected(false);
                 wrapper.setVisible(newValue);
                 wrapper.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
 
                 gameArea.getChildren().clear();
 
-                // Supprimer l'ancienne vue comme observer
+                // Supprimer les observers
                 if (this.vue != null) {
                     this.model.removeObserver(this.vue);
                 }
-                this.vue = new MazeViewFX(model, true);
-                this.gameArea.getChildren().add(vue);
-
                 if (this.vueWindow != null) {
                     this.model.removeObserver(this.vueWindow);
                 }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
+                this.vue = new MazeViewFX(model, true);
+                this.gameArea.getChildren().add(vue);
                 this.vueWindow = new MazeViewWindowFX(model, windowVue);
                 this.vueWindow.update();
                 this.isVueWindow = true;
             } else { // Si décoché
+                checkWindowVue.setSelected(false);
+                checkVueMap.setSelected(false);
                 wrapper.setVisible(false);
                 wrapper.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
                 gameArea.getChildren().clear();
@@ -158,8 +191,13 @@ public class MazeFreeController {
                 if (this.vueWindow != null) {
                     this.model.removeObserver(this.vueWindow);
                 }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
                 this.vue = new MazeViewFX(model);
                 this.gameArea.getChildren().add(vue);
+
                 this.vueWindow = null;
                 this.isVueWindow = false;
             }
@@ -170,8 +208,61 @@ public class MazeFreeController {
         // Optionnel : cacher la HBox au démarrage
         wrapper.setVisible(false);
         wrapper.setManaged(false);
-        windowVue.setMaxWidth(200); 
+        windowVue.setMaxWidth(200);
         windowVue.setPrefWidth(100);
+
+        checkVueMap.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue) {// Si coché, on rend le StackPane visible
+                checkWindowVue.setSelected(false);
+                checkVueMap.setSelected(true);
+                wrapper.setVisible(false);
+                wrapper.setManaged(false);
+
+                gameArea.getChildren().clear();
+
+                // Supprimer les observers
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
+                this.vueMap = new MazeViewMapFX(model);
+                this.gameArea.getChildren().add(vueMap);
+
+                this.vueWindow = null;
+                this.isVueWindow = false;
+
+            } else { // Si décoché
+                checkWindowVue.setSelected(false);
+                checkVueMap.setSelected(false);
+                wrapper.setVisible(false);
+                wrapper.setManaged(false);
+                gameArea.getChildren().clear();
+
+                // Supprimer les observers
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
+                if (this.vueMap != null) {
+                    this.model.removeObserver(this.vueMap);
+                }
+
+                this.vue = new MazeViewFX(model);
+                this.gameArea.getChildren().add(vue);
+                this.vueWindow = null;
+                this.isVueWindow = false;
+            }
+            this.gameArea.requestFocus();
+
+        });
     }
 
     /**
@@ -220,6 +311,11 @@ public class MazeFreeController {
         }
     }
 
+    /**
+     * Vérifie si le joueur a atteint la fin du labyrinthe.
+     * Si gagné, affiche un message puis génère un nouveau labyrinthe après un
+     * délai.
+     */
     private void checkWin() {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
@@ -238,6 +334,10 @@ public class MazeFreeController {
         }
     }
 
+    /**
+     * Génère un nouveau labyrinthe selon les valeurs saisies par l'utilisateur.
+     * Vérifie la validité des entrées avant génération.
+     */
     @FXML
     public void genererNewMaze() {
         try {
@@ -279,14 +379,21 @@ public class MazeFreeController {
             }
 
             this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
-            this.vue = new MazeViewFX(model, this.isVueWindow);
-            statusLabel.setText("Génération ...");
-            if (isVueWindow) {
-                this.vueWindow = new MazeViewWindowFX(model, windowVue);
-                this.vueWindow.update();
-            }
             this.gameArea.getChildren().clear();
-            this.gameArea.getChildren().add(vue);
+            statusLabel.setText("Génération ...");
+            if (checkVueMap.isSelected()) {
+                this.vueMap = new MazeViewMapFX(model);
+                this.gameArea.getChildren().add(vueMap);
+                statusLabel.setText("");
+            } else {
+                statusLabel.setText("");
+                this.vue = new MazeViewFX(model, this.isVueWindow);
+                if (isVueWindow) {
+                    this.vueWindow = new MazeViewWindowFX(model, windowVue);
+                    this.vueWindow.update();
+                }
+                this.gameArea.getChildren().add(vue);
+            }
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
@@ -296,10 +403,12 @@ public class MazeFreeController {
         gameArea.requestFocus();
     }
 
+    /** Change le message affiché lors d'une collision */
     public void changerMessage() {
         afficherPhraseAleatoire();
     }
 
+    /** Affiche une phrase aléatoire de collision */
     private void afficherPhraseAleatoire() {
         if (!phrases.isEmpty()) {
             String phraseAleatoire = phrases.get(random.nextInt(phrases.size()));
@@ -307,6 +416,7 @@ public class MazeFreeController {
         }
     }
 
+    /** Charge les phrases de collisions depuis le fichier CSV */
     private void chargerPhrases() {
         try {
             // Charger depuis resources
@@ -331,6 +441,7 @@ public class MazeFreeController {
         }
     }
 
+    /** Applique le style CSS aux composants de l'interface */
     public void ajoutCss() {
         String cssButton = "-fx-font-size: 14px;" +
                 "-fx-background-color: #404F39;" +
@@ -343,20 +454,24 @@ public class MazeFreeController {
                         + "-fx-background-position: center;"
                         + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
+
         this.conrolPane
                 .setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
                         + "-fx-background-position: center;"
                         + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
+
         this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
                 + "-fx-background-position: center;"
                 + "-fx-background-size: cover;");
-        this.statusLabel.setStyle("-fx-text-fill: #ffffff");
-        this.labelP.setStyle("-fx-text-fill: #ffffff");
-        this.labelX.setStyle("-fx-text-fill: #ffffff");
-        this.labelY.setStyle("-fx-text-fill: #ffffff");
 
-        this.checkWindowVue.setStyle("-fx-text-fill: #ffffff");
+        this.statusLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.labelP.setStyle("-fx-text-fill: #ffffff;");
+        this.labelX.setStyle("-fx-text-fill: #ffffff;");
+        this.labelY.setStyle("-fx-text-fill: #ffffff;");
+        this.checkWindowVueLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.checkVueMapLabel.setStyle("-fx-text-fill: #ffffff;");
+
         this.btnGenerer.setStyle(cssButton);
         this.btnGoHome.setStyle(cssButton);
     }

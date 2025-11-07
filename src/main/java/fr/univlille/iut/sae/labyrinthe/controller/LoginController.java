@@ -11,6 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+/**
+ * Contrôleur pour l'écran de connexion.
+ * <p>
+ * Permet à un joueur existant de se connecter avec son pseudo
+ * et de rediriger vers l'écran de progression.
+ * </p>
+ */
 public class LoginController {
 
     @FXML private TextField tfPseudo;

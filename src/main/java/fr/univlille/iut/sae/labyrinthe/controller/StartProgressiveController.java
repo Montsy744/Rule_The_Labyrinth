@@ -6,15 +6,69 @@ import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+/**
+ * Contrôleur pour l'écran de démarrage du mode progression.
+ * <p>
+ * Permet d'afficher le pseudo du joueur connecté, de lancer la partie
+ * progressive ou de se déconnecter pour revenir à l'écran d'accueil.
+ * </p>
+ */
 public class StartProgressiveController {
 
     private Player player;
 
     @FXML
-    private Label pseudoLabel;
+    private Label pseudoLabel, title;
+    @FXML
+    private Button btnLancerPartie, btnDeconnexion;
+    @FXML
+    private BorderPane backgroundPane;
+
+    private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
+                                "-fx-font-size: 19px;" +
+                                "-fx-background-color: #404F39;" +
+                                "-fx-border-color: #000000;" +
+                                "-fx-border-radius: 10px;" +
+                                "-fx-border-width: 2px;" + 
+                                "-fx-text-fill: #FFFFFF;";
+    
+    private String cssBackground = "-fx-background-color: #0D0E0D;"
+                                + "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.jpg');"
+                                + "-fx-background-repeat: no-repeat;"
+                                + "-fx-background-position: center top;"
+                                + "-fx-background-size: cover;";
+
+    private String cssTitre = "-fx-text-fill: #425239;"
+                        + "-fx-background-color: rgba(3, 27, 15, 0.6);"
+                        + "-fx-border-color: #425239;"
+                        +"-fx-border-width: 5px;"
+                        + "-fx-border-radius: 10px;";
+
+    private String cssLabel = "-fx-text-fill: #FFFFFF;";
+
+    /**
+     * Initialise le contrôleur.
+     * <p>
+     * Applique le style CSS aux composants de l'interface.
+     * Cette méthode est appelée automatiquement après le chargement de la vue FXML.
+     * </p>
+     */
+    @FXML
+    private void initialize() {
+        backgroundPane.setStyle(cssBackground);
+
+        title.setStyle(cssTitre);
+
+        pseudoLabel.setStyle(cssLabel);
+
+        btnDeconnexion.setStyle(cssButton);
+        btnLancerPartie.setStyle(cssButton);
+    }
 
     /**
      * Définit le joueur actuel et met à jour le label pseudo si nécessaire.
@@ -53,8 +107,4 @@ public class StartProgressiveController {
         MazeProgressiveView MazeProgressiveView = new MazeProgressiveView();
         MazeProgressiveView.show(stage).setPlayer(this.player);;
     }
-
-    /*
-     * Label pseudo existant, à utiliser ou non
-     */
 }

@@ -7,6 +7,7 @@ import java.util.Stack;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
+import javafx.scene.control.Cell;
 
 /**
  * Représente un labyrinthe composé d'une grille de cellules.
@@ -186,16 +187,45 @@ public class Maze implements MazeObservable {
         return grid;
     }
 
+    /**Modifie la valeur du grid 
+     * @param grid nouvelle grille
+    */
+    public void setGrid(Cellule[][] grid) {
+        this.grid = grid;
+    }
+
+    /**
+     * Ajoute un observateur au labyrinthe.
+     * <p>
+     * L'observateur sera notifié à chaque modification du labyrinthe via {@link #notifyObservers()}.
+     * </p>
+     *
+     * @param observer l'observateur à ajouter
+     */
     @Override
     public void addObserver(MazeObserver observer) {
         observers.add(observer);
     }
 
+    /**
+     * Supprime un observateur du labyrinthe.
+     * <p>
+     * L'observateur ne sera plus notifié des modifications du labyrinthe.
+     * </p>
+     *
+     * @param observer l'observateur à retirer
+     */
     @Override    
     public void removeObserver(MazeObserver observer) {
         observers.remove(observer);
     }
     
+    /**
+     * Notifie tous les observateurs enregistrés d'une modification du labyrinthe.
+     * <p>
+     * Chaque observateur verra sa méthode {@link MazeObserver#update()} appelée.
+     * </p>
+     */
     @Override
     public void notifyObservers() {
         for (MazeObserver observer : observers) {

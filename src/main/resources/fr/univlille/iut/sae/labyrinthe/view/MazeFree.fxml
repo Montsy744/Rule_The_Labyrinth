@@ -21,7 +21,7 @@
     - Une section inférieure avec des options pour générer un nouveau labyrinthe, des champs pour définir les dimensions, et des boutons pour naviguer.
 -->
 
-<BorderPane fx:id="gamePane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeFreeController">
+<BorderPane fx:id="gamePane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeFreeController">
 
     <!-- Section centrale : Zone de jeu -->
     <center>
@@ -104,11 +104,27 @@
                         <!-- Section pour activer ou désactiver la vue en mode fenêtre -->
                         <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0">
                             <children>
-                                <CheckBox fx:id="checkWindowVue" mnemonicParsing="false" text="changement de vue">
-                                    <font>
-                                        <Font size="14.0" />
-                                    </font>
-                                </CheckBox>
+                        <VBox alignment="TOP_CENTER" prefHeight="200.0">
+                           <children>
+                                      <CheckBox fx:id="checkWindowVue" mnemonicParsing="false">
+                                          <font>
+                                              <Font size="14.0" />
+                                          </font>
+                                      </CheckBox>
+                              <Label fx:id="checkWindowVueLabel" text="vue en mode Fenetre" />
+                           </children>
+                        </VBox>
+                        <Region prefHeight="200.0" prefWidth="200.0" />
+                        <VBox alignment="TOP_CENTER" prefHeight="200.0">
+                           <children>
+                              <CheckBox fx:id="checkVueMap" mnemonicParsing="false">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </CheckBox>
+                              <Label fx:id="checkVueMapLabel" alignment="CENTER" text="Vue en mode carte" />
+                           </children>
+                        </VBox>
                             </children>
                         </HBox>
                 </children>
