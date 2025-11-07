@@ -12,14 +12,4 @@ public class StartProgressiveView {
             "RTL - Accueil"
         );
     }
-
-    /*
-    public void show(Stage stage) {
-        ViewLoader.show(
-            stage,
-            "/fr/univlille/iut/sae/labyrinthe/view/StartProgressive.fxml",
-            "RTL - Accueil"
-        );
-    }
-    */
 }
