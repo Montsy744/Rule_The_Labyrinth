@@ -152,6 +152,8 @@ public class MazeFreeController {
         // On écoute les changements de l'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
+                checkWindowVue.setSelected(true);
+                checkVueMap.setSelected(false);
                 wrapper.setVisible(newValue);
                 wrapper.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
 
@@ -174,6 +176,8 @@ public class MazeFreeController {
                 this.vueWindow.update();
                 this.isVueWindow = true;
             } else { // Si décoché
+                checkWindowVue.setSelected(false);
+                checkVueMap.setSelected(false);
                 wrapper.setVisible(false);
                 wrapper.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
                 gameArea.getChildren().clear();
@@ -207,6 +211,8 @@ public class MazeFreeController {
 
         checkVueMap.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
+                checkWindowVue.setSelected(false);
+                checkVueMap.setSelected(true);
                 wrapper.setVisible(false);
                 wrapper.setManaged(false);
 
@@ -230,6 +236,8 @@ public class MazeFreeController {
                 this.isVueWindow = false;
                 
             } else { // Si décoché
+                checkWindowVue.setSelected(false);
+                checkVueMap.setSelected(false);
                 wrapper.setVisible(false);
                 wrapper.setManaged(false);
                 gameArea.getChildren().clear();
