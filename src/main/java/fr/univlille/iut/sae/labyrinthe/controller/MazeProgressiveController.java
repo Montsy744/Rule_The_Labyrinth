@@ -258,6 +258,19 @@ public class MazeProgressiveController {
         rbToStep.put(rbS3Easy,   Step.STEP3_EASY);
         rbToStep.put(rbS3Medium, Step.STEP3_MEDIUM);
         rbToStep.put(rbS3Hard,   Step.STEP3_HARD);
+        
+        rbToStep.put(rbS4Easy, Step.STEP4_EASY);
+        rbToStep.put(rbS4Medium, Step.STEP4_MEDIUM);
+        rbToStep.put(rbS4Hard, Step.STEP4_HARD);
+
+        rbToStep.put(rbS5Easy, Step.STEP5_EASY);
+        rbToStep.put(rbS5Medium, Step.STEP5_MEDIUM);
+        rbToStep.put(rbS5Hard, Step.STEP5_HARD);
+
+        rbToStep.put(rbS6Easy,   Step.STEP6_EASY);
+        rbToStep.put(rbS6Medium, Step.STEP6_MEDIUM);
+        rbToStep.put(rbS6Hard,   Step.STEP6_HARD);
+
 
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
