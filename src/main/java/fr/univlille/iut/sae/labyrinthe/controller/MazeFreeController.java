@@ -32,6 +32,13 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * Contrôleur pour le mode "Libre" du labyrinthe.
+ * <p>
+ * Permet de générer un labyrinthe libre, déplacer le joueur,
+ * afficher des messages de collision, et gérer la vue principale et la vue fenêtrée.
+ * </p>
+ */
 public class MazeFreeController {
 
     @FXML
