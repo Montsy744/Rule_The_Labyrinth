@@ -14,33 +14,36 @@ public abstract class ViewLoader {
         try {
             FXMLLoader loader = new FXMLLoader(ViewLoader.class.getResource(fxmlPath));
             Parent root = loader.load();
-            
+
             Scene scene;
             if (stage.getScene() == null) {
+                // Si le Stage n'a pas encore de scène, on en crée une nouvelle (obligatoire au lancement)
                 scene = new Scene(root);
                 stage.setScene(scene);
             } else {
+                // Sinon, on réutilise la scène existante et on change sa racine
                 scene = stage.getScene();
                 scene.setRoot(root);
             }
 
-            if (stage.getScene() == null) stage.setScene(scene);
-            else scene.setRoot(root);
-
+            // Si la racine est un Region on occupe tout l'espace disponible
+            // (BorderPane, VBox, HBox, StackPane ... )
             if (root instanceof Region region) {
                 region.prefWidthProperty().bind(scene.widthProperty());
                 region.prefHeightProperty().bind(scene.heightProperty());
             }
 
+            // Mise à jour du titre et affichage du Stage
             stage.setTitle(title);
             stage.setMaximized(true);
             stage.show();
 
+            // Retourne le contrôleur associé au FXML
             return loader.getController();
         } catch (IOException e) {
+            // Affiche l'erreur si le FXML n'a pas pu être chargé
             e.printStackTrace();
             return null;
         }
     }
-
 }
