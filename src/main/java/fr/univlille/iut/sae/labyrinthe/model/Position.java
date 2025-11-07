@@ -2,11 +2,11 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.io.Serializable;
 
-// ...existing code...
 /**
  * Représente une position 2D dans le labyrinthe avec des coordonnées entières x et y.
  * <p>
- * Cette classe est sérialisable pour permettre la sauvegarde/chargement d'états.
+ * Cette classe est sérialisable pour permettre la sauvegarde et le chargement
+ * d'états du joueur ou d'autres objets liés au labyrinthe.
  * </p>
  */
 public class Position implements Serializable {
