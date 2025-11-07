@@ -7,6 +7,7 @@ import java.util.Stack;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
+import javafx.scene.control.Cell;
 
 /**
  * Représente un labyrinthe composé d'une grille de cellules.
@@ -184,6 +185,13 @@ public class Maze implements MazeObservable {
     /** @return la grille représentant le labyrinthe */
     public Cellule[][] getGrid() {
         return grid;
+    }
+
+    /**Modifie la valeur du grid 
+     * @param grid nouvelle grille
+    */
+    public void setGrid(Cellule[][] grid) {
+        this.grid = grid;
     }
 
     /**

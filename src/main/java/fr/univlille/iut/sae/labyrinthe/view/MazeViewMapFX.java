@@ -1,0 +1,84 @@
+package fr.univlille.iut.sae.labyrinthe.view;
+
+import fr.univlille.iut.sae.labyrinthe.model.Maze;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+public class MazeViewMapFX extends Canvas implements MazeObserver {
+    private final Maze model;
+    private static final double TAILLE_CELLULE = 10.0;
+    private double coef_taille;
+
+    public MazeViewMapFX(Maze model) {
+        this.model = model;
+        this.model.addObserver(this); // S'enregistrer comme observer
+
+        coef_taille = 3.0 - Math.max(this.model.getWidth(), this.model.getHeight()) * 0.036;
+        if (this.coef_taille < 0.5) this.coef_taille = 0.5;
+
+        setWidth(this.model.getWidth() * TAILLE_CELLULE * coef_taille);
+        setHeight(this.model.getHeight() * TAILLE_CELLULE * coef_taille);
+    }
+
+    @Override
+    public void update(){
+        dessinerMap();
+    }
+
+    public void dessinerMap() {
+        initiateModel();
+        GraphicsContext gc = getGraphicsContext2D();
+        int w = model.getWidth();
+        int h = model.getHeight();
+        
+        double tailleCellule = TAILLE_CELLULE * this.coef_taille;
+
+        // Effacer le canvas
+        gc.clearRect(0, 0, getWidth(), getHeight());
+
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                double posX = x * tailleCellule;
+                double posY = y * tailleCellule;
+
+                Cellule cellule = model.getGrid()[y][x];
+
+                if (cellule.getType().equals(Cellule.WALL_TYPE)) {
+                    // Dessiner un mur (noir)
+                    gc.setFill(Color.web("#403618"));
+                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                } else if (cellule.getType().equals(Cellule.END_TYPE)) {
+                    // Dessiner la sortie (vert)
+                    gc.setFill(Color.web("#78DAED"));
+                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                } else {
+                    // Dessiner un passage (blanc)
+                    gc.setFill(Color.web("#68603B"));
+                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                }
+
+                // Dessiner le joueur
+                if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
+                    gc.setFill(Color.web("#0D4C2B"));
+                    double joueurTaille = tailleCellule * 0.75;
+                    gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
+                                posY + (tailleCellule - joueurTaille) / 2,
+                                joueurTaille,
+                                joueurTaille);
+                }
+            }
+        }
+    }
+
+    public void initiateModel() {
+        Cellule[][] grid = this.model.getGrid();
+        for (int i = 0; i<grid.length; i++) {
+            for (Cellule c : grid[i]) {
+                c.setMarqued(false);
+            }
+        }
+        // a finir 
+    }
+}
