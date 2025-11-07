@@ -6,7 +6,7 @@ import javafx.stage.Stage;
 public class StartProgressiveView {
     
     public StartProgressiveController show(Stage stage) {
-        return ViewLoader.showControl(
+        return ViewLoader.show(
             stage,
             "/fr/univlille/iut/sae/labyrinthe/view/StartProgressive.fxml",
             "RTL - Accueil"
