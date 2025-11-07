@@ -37,7 +37,8 @@ import javafx.util.Duration;
  * Contrôleur pour le mode "Libre" du labyrinthe.
  * <p>
  * Permet de générer un labyrinthe libre, déplacer le joueur,
- * afficher des messages de collision, et gérer la vue principale et la vue fenêtrée.
+ * afficher des messages de collision, et gérer la vue principale et la vue
+ * fenêtrée.
  * </p>
  */
 public class MazeFreeController {
@@ -60,7 +61,7 @@ public class MazeFreeController {
     private Label labelP, labelX, labelY;
     @FXML
     private Button btnGoHome, btnGenerer;
-    @FXML 
+    @FXML
     private HBox containerLabel;
 
     private Maze model;
@@ -93,7 +94,7 @@ public class MazeFreeController {
         startView.show(stage);
     }
 
-     /**
+    /**
      * Initialisation du contrôleur.
      * <p>
      * Configure la vue, le modèle, les listeners clavier et la vue fenêtrée.
@@ -106,7 +107,7 @@ public class MazeFreeController {
         chargerPhrases(); // charge les phrases de colision
 
         // Crée le modèle par défaut + la vue
-        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2,this.player, this.type);
+        this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
         this.vue = new MazeViewFX(model);
 
         // Ajout de la vue dans le StackPane
@@ -142,7 +143,8 @@ public class MazeFreeController {
             e.consume(); // empêche le focus de descendre sur les boutons
         });
 
-        //Ajout de la vue window dans une HBox pour l'aligner à gauche et ne pas qu'elle prenne toute la place
+        // Ajout de la vue window dans une HBox pour l'aligner à gauche et ne pas
+        // qu'elle prenne toute la place
         HBox wrapper = new HBox(windowVue);
         wrapper.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(wrapper, Priority.NEVER);
@@ -160,7 +162,7 @@ public class MazeFreeController {
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
-                if (this.vue != null ) {
+                if (this.vue != null) {
                     this.model.removeObserver(this.vue);
                 }
                 if (this.vueWindow != null) {
@@ -183,7 +185,7 @@ public class MazeFreeController {
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
-                if (this.vue != null ) {
+                if (this.vue != null) {
                     this.model.removeObserver(this.vue);
                 }
                 if (this.vueWindow != null) {
@@ -206,7 +208,7 @@ public class MazeFreeController {
         // Optionnel : cacher la HBox au démarrage
         wrapper.setVisible(false);
         wrapper.setManaged(false);
-        windowVue.setMaxWidth(200); 
+        windowVue.setMaxWidth(200);
         windowVue.setPrefWidth(100);
 
         checkVueMap.selectedProperty().addListener((observable, oldValue, newValue) -> {
@@ -219,7 +221,7 @@ public class MazeFreeController {
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
-                if (this.vue != null ) {
+                if (this.vue != null) {
                     this.model.removeObserver(this.vue);
                 }
                 if (this.vueWindow != null) {
@@ -230,11 +232,11 @@ public class MazeFreeController {
                 }
 
                 this.vueMap = new MazeViewMapFX(model);
-                this.gameArea.getChildren().add(vue);
+                this.gameArea.getChildren().add(vueMap);
 
                 this.vueWindow = null;
                 this.isVueWindow = false;
-                
+
             } else { // Si décoché
                 checkWindowVue.setSelected(false);
                 checkVueMap.setSelected(false);
@@ -243,7 +245,7 @@ public class MazeFreeController {
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
-                if (this.vue != null ) {
+                if (this.vue != null) {
                     this.model.removeObserver(this.vue);
                 }
                 if (this.vueWindow != null) {
@@ -252,7 +254,7 @@ public class MazeFreeController {
                 if (this.vueMap != null) {
                     this.model.removeObserver(this.vueMap);
                 }
-                
+
                 this.vue = new MazeViewFX(model);
                 this.gameArea.getChildren().add(vue);
                 this.vueWindow = null;
@@ -311,7 +313,8 @@ public class MazeFreeController {
 
     /**
      * Vérifie si le joueur a atteint la fin du labyrinthe.
-     * Si gagné, affiche un message puis génère un nouveau labyrinthe après un délai.
+     * Si gagné, affiche un message puis génère un nouveau labyrinthe après un
+     * délai.
      */
     private void checkWin() {
         int x = model.getPlayer().getX();
@@ -376,14 +379,21 @@ public class MazeFreeController {
             }
 
             this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
-            this.vue = new MazeViewFX(model, this.isVueWindow);
-            statusLabel.setText("Génération ...");
-            if (isVueWindow) {
-                this.vueWindow = new MazeViewWindowFX(model, windowVue);
-                this.vueWindow.update();
-            }
             this.gameArea.getChildren().clear();
-            this.gameArea.getChildren().add(vue);
+            statusLabel.setText("Génération ...");
+            if (checkVueMap.isSelected()) {
+                this.vueMap = new MazeViewMapFX(model);
+                this.gameArea.getChildren().add(vueMap);
+                statusLabel.setText("");
+            } else {
+                statusLabel.setText("");
+                this.vue = new MazeViewFX(model, this.isVueWindow);
+                if (isVueWindow) {
+                    this.vueWindow = new MazeViewWindowFX(model, windowVue);
+                    this.vueWindow.update();
+                }
+                this.gameArea.getChildren().add(vue);
+            }
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
