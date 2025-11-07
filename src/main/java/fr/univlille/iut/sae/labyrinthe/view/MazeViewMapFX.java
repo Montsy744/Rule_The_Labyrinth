@@ -4,12 +4,14 @@ import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public class MazeViewMapFX extends Canvas implements MazeObserver {
     private final Maze model;
     private static final double TAILLE_CELLULE = 10.0;
     private double coef_taille;
+    private final Image wallImage;
 
     public MazeViewMapFX(Maze model) {
         this.model = model;
@@ -20,6 +22,15 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
 
         setWidth(this.model.getWidth() * TAILLE_CELLULE * coef_taille);
         setHeight(this.model.getHeight() * TAILLE_CELLULE * coef_taille);
+
+        // Charger l'image 
+        Image tmp;
+        try {
+            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/wall.png").toExternalForm());
+        } catch (Exception e) {
+            tmp = null; // fallback vers couleur si image non trouvée
+        }
+        this.wallImage = tmp;
     }
 
     @Override
@@ -46,9 +57,12 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                 Cellule cellule = model.getGrid()[y][x];
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                    // Dessiner un mur (noir)
-                    gc.setFill(Color.web("#403618"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    if (wallImage != null) {
+                        gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
+                    } else {
+                        gc.setFill(Color.web("#403618"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
                     // Dessiner la sortie (vert)
                     gc.setFill(Color.web("#78DAED"));
@@ -79,6 +93,6 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                 c.setMarqued(false);
             }
         }
-        // a finir 
+        
     }
 }
