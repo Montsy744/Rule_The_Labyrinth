@@ -186,16 +186,38 @@ public class Maze implements MazeObservable {
         return grid;
     }
 
+    /**
+     * Ajoute un observateur au labyrinthe.
+     * <p>
+     * L'observateur sera notifié à chaque modification du labyrinthe via {@link #notifyObservers()}.
+     * </p>
+     *
+     * @param observer l'observateur à ajouter
+     */
     @Override
     public void addObserver(MazeObserver observer) {
         observers.add(observer);
     }
 
+    /**
+     * Supprime un observateur du labyrinthe.
+     * <p>
+     * L'observateur ne sera plus notifié des modifications du labyrinthe.
+     * </p>
+     *
+     * @param observer l'observateur à retirer
+     */
     @Override    
     public void removeObserver(MazeObserver observer) {
         observers.remove(observer);
     }
     
+    /**
+     * Notifie tous les observateurs enregistrés d'une modification du labyrinthe.
+     * <p>
+     * Chaque observateur verra sa méthode {@link MazeObserver#update()} appelée.
+     * </p>
+     */
     @Override
     public void notifyObservers() {
         for (MazeObserver observer : observers) {
