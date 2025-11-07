@@ -12,6 +12,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
     private static final double TAILLE_CELLULE = 10.0;
     private double coef_taille;
     private final Image wallImage;
+    private final Image playerImage;
 
     public MazeViewMapFX(Maze model) {
         this.model = model;
@@ -31,6 +32,14 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
             tmp = null; // fallback vers couleur si image non trouvée
         }
         this.wallImage = tmp;
+
+        try {
+            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/player/player.png")
+                    .toExternalForm());
+        } catch (Exception e) {
+            tmp = null;
+        }
+        this.playerImage = tmp;
     }
 
     @Override
@@ -75,12 +84,20 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
 
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
-                    gc.setFill(Color.web("#0D4C2B"));
                     double joueurTaille = tailleCellule * 0.75;
-                    gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
+                    if (playerImage != null) {
+                        gc.drawImage(playerImage, posX ,
+                                posY,
+                                tailleCellule,
+                                tailleCellule);
+                    } else {
+                        gc.setFill(Color.web("#0D4C2B"));
+                        gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
                                 posY + (tailleCellule - joueurTaille) / 2,
                                 joueurTaille,
                                 joueurTaille);
+                    }
+
                 }
             }
         }
