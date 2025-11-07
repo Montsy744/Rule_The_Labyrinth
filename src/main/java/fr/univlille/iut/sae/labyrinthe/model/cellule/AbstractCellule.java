@@ -32,16 +32,36 @@ public abstract class AbstractCellule implements Cellule {
         this(0);
     }
     
+    /**
+     * Retourne l'identifiant de la cellule.
+     * 
+     * @return l'identifiant unique de la cellule
+     */
     @Override
     public int getId() {
         return id;
     }
     
+    /**
+     * Définit l'identifiant de la cellule.
+     * 
+     * @param id le nouvel identifiant de la cellule
+     */
     @Override
     public void setId(int id) {
         this.id = id;
     }
     
+    /**
+     * Vérifie l'égalité entre cette cellule et un autre objet.
+     * <p>
+     * Deux cellules sont considérées comme égales si elles ont le même type
+     * et le même identifiant.
+     * </p>
+     * 
+     * @param obj l'objet à comparer
+     * @return true si les cellules sont égales, false sinon
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -50,6 +70,14 @@ public abstract class AbstractCellule implements Cellule {
         return this.getType().equals(other.getType()) && this.id == other.getId();
     }
     
+    /**
+     * Retourne le code de hachage de la cellule.
+     * <p>
+     * Utilise le type et l'identifiant pour générer un hash unique.
+     * </p>
+     * 
+     * @return le code de hachage de la cellule
+     */
     @Override
     public int hashCode() {
         return getType().hashCode() * 31 + id; // ici le 31 est une convention java
