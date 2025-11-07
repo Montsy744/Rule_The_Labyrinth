@@ -69,6 +69,12 @@ public class MazeFreeController {
 
     private Player player = new Player("playerFree");
 
+    /**
+     * Retourne à l'écran d'accueil.
+     * 
+     * @param event l'événement déclenché par le bouton
+     * @throws Exception si la vue d'accueil ne peut pas être chargée
+     */
     @FXML
     public void goHome(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -76,6 +82,13 @@ public class MazeFreeController {
         startView.show(stage);
     }
 
+     /**
+     * Initialisation du contrôleur.
+     * <p>
+     * Configure la vue, le modèle, les listeners clavier et la vue fenêtrée.
+     * Charge également les phrases aléatoires pour les collisions.
+     * </p>
+     */
     @FXML
     public void initialize() {
         ajoutCss();
@@ -220,6 +233,10 @@ public class MazeFreeController {
         }
     }
 
+    /**
+     * Vérifie si le joueur a atteint la fin du labyrinthe.
+     * Si gagné, affiche un message puis génère un nouveau labyrinthe après un délai.
+     */
     private void checkWin() {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
@@ -238,6 +255,10 @@ public class MazeFreeController {
         }
     }
 
+    /**
+     * Génère un nouveau labyrinthe selon les valeurs saisies par l'utilisateur.
+     * Vérifie la validité des entrées avant génération.
+     */
     @FXML
     public void genererNewMaze() {
         try {
@@ -296,10 +317,12 @@ public class MazeFreeController {
         gameArea.requestFocus();
     }
 
+    /** Change le message affiché lors d'une collision */
     public void changerMessage() {
         afficherPhraseAleatoire();
     }
 
+    /** Affiche une phrase aléatoire de collision */
     private void afficherPhraseAleatoire() {
         if (!phrases.isEmpty()) {
             String phraseAleatoire = phrases.get(random.nextInt(phrases.size()));
@@ -307,6 +330,7 @@ public class MazeFreeController {
         }
     }
 
+    /** Charge les phrases de collisions depuis le fichier CSV */
     private void chargerPhrases() {
         try {
             // Charger depuis resources
@@ -331,6 +355,7 @@ public class MazeFreeController {
         }
     }
 
+    /** Applique le style CSS aux composants de l'interface */
     public void ajoutCss() {
         String cssButton = "-fx-font-size: 14px;" +
                 "-fx-background-color: #404F39;" +
