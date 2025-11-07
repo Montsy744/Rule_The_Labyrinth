@@ -50,7 +50,9 @@ public class MazeFreeController {
     @FXML
     private BorderPane gamePane;
     @FXML
-    private CheckBox checkWindowVue;
+    private CheckBox checkWindowVue, checkVueMap;
+    @FXML
+    private Label checkVueMapLabel, checkWindowVueLabel;
     @FXML
     private VBox conrolPane;
     @FXML
@@ -192,6 +194,47 @@ public class MazeFreeController {
         wrapper.setManaged(false);
         windowVue.setMaxWidth(200); 
         windowVue.setPrefWidth(100);
+
+        checkVueMap.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue) {// Si coché, on rend le StackPane visible
+                wrapper.setVisible(false);
+                wrapper.setManaged(false);
+
+                gameArea.getChildren().clear();
+
+                // Supprimer l'ancienne vue comme observer
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
+                this.vue = new MazeViewMapFX(model);
+                this.gameArea.getChildren().add(vue);
+
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
+                this.vueWindow = null;
+                this.isVueWindow = false;
+                
+            } else { // Si décoché
+                wrapper.setVisible(false);
+                wrapper.setManaged(false);
+                gameArea.getChildren().clear();
+
+                // Supprimer les observers
+                if (this.vue != null) {
+                    this.model.removeObserver(this.vue);
+                }
+                if (this.vueWindow != null) {
+                    this.model.removeObserver(this.vueWindow);
+                }
+                this.vue = new MazeViewFX(model);
+                this.gameArea.getChildren().add(vue);
+                this.vueWindow = null;
+                this.isVueWindow = false;
+            }
+            this.gameArea.requestFocus();
+
+        });
     }
 
     /**
@@ -375,20 +418,24 @@ public class MazeFreeController {
                         + "-fx-background-position: center;"
                         + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
+
         this.conrolPane
                 .setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
                         + "-fx-background-position: center;"
                         + "-fx-background-size: cover;"
                         + "-fx-border-radius : 10px;");
+
         this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
                 + "-fx-background-position: center;"
                 + "-fx-background-size: cover;");
-        this.statusLabel.setStyle("-fx-text-fill: #ffffff");
-        this.labelP.setStyle("-fx-text-fill: #ffffff");
-        this.labelX.setStyle("-fx-text-fill: #ffffff");
-        this.labelY.setStyle("-fx-text-fill: #ffffff");
 
-        this.checkWindowVue.setStyle("-fx-text-fill: #ffffff");
+        this.statusLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.labelP.setStyle("-fx-text-fill: #ffffff;");
+        this.labelX.setStyle("-fx-text-fill: #ffffff;");
+        this.labelY.setStyle("-fx-text-fill: #ffffff;");
+        this.checkWindowVueLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.checkVueMapLabel.setStyle("-fx-text-fill: #ffffff;");
+
         this.btnGenerer.setStyle(cssButton);
         this.btnGoHome.setStyle(cssButton);
     }
