@@ -78,26 +78,63 @@ public class CelluleFactory {
     
     // Méthodes spécifiques pour chaque type
     
+    /**
+     * Crée une cellule mur avec un ID spécifique.
+     * 
+     * @param id L'identifiant unique
+     * @return Une nouvelle instance de MurCellule
+     */
     public static Cellule createWall(int id) {
         return new MurCellule(id);
     }
     
+    /**
+     * Crée une cellule chemin avec un ID spécifique.
+     * 
+     * @param id L'identifiant unique
+     * @return Une nouvelle instance de CheminCellule
+     */
     public static Cellule createPath(int id) {
         return new CheminCellule(id);
     }
     
+    /**
+     * Crée une cellule de fin avec un ID spécifique.
+     * 
+     * @param id L'identifiant unique
+     * @return Une nouvelle instance de FinCellule
+     */
     public static Cellule createEnd(int id) {
         return new FinCellule(id);
     }
     
+    /**
+     * Crée une cellule obstacle avec un ID spécifique.
+     * 
+     * @param id L'identifiant unique
+     * @return Une nouvelle instance de ObstacleCellule
+     */
     public static Cellule createObstacle(int id) {
         return new ObstacleCellule(id);
     }
     
+    /**
+     * Crée une cellule contenant un objet avec un ID spécifique.
+     * 
+     * @param id L'identifiant unique
+     * @return Une nouvelle instance de ItemCellule
+     */
     public static Cellule createItem(int id) {
         return new ItemCellule(id);
     }
     
+    /**
+     * Crée une cellule contenant un objet avec un ID et un nom d'objet spécifiques.
+     * 
+     * @param id       L'identifiant unique
+     * @param itemName Le nom de l'objet contenu dans la cellule
+     * @return Une nouvelle instance de ItemCellule avec l'objet nommé
+     */
     public static Cellule createItem(int id, String itemName) {
         return new ItemCellule(id, itemName);
     }
