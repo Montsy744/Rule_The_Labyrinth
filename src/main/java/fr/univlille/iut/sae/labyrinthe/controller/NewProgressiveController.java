@@ -59,6 +59,8 @@ public class NewProgressiveController {
         pseudo.setStyle(cssLabel);
 
         tfPseudo.setStyle(cssTextField);
+
+        newGame.setFont(FontController.getSourGummy(20));
     }
     
     
