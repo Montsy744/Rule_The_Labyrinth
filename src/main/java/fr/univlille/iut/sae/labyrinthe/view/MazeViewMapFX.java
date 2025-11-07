@@ -17,6 +17,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
     private double coef_taille;
     private final Image wallImage;
     private final Image playerImage;
+    private final Image doorImage;
 
     public MazeViewMapFX(Maze model) {
         this.model = model;
@@ -45,6 +46,14 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
             tmp = null;
         }
         this.playerImage = tmp;
+        
+        try {
+            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/door.png")
+                    .toExternalForm());
+        } catch (Exception e) {
+            tmp = null;
+        }
+        this.doorImage = tmp;
 
         initiateModel();
         update();
@@ -81,11 +90,13 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                         }
                     } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                        // Dessiner la sortie 
-                        gc.setFill(Color.web("#78DAED"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        if (doorImage != null) {
+                            gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
+                        } else { 
+                            gc.setFill(Color.web("#78DAED"));
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        }
                     } else {
-                        // Dessiner un passage 
                         gc.setFill(Color.web("#68603B"));
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     }

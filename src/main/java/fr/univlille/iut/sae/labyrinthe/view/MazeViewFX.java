@@ -14,6 +14,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
     private boolean isVueWindow;
     private final Image wallImage;
     private final Image playerImage;
+    private final Image doorImage;
 
     public MazeViewFX(Maze model, boolean isVueWindow) {
         this.model = model;
@@ -44,6 +45,14 @@ public class MazeViewFX extends Canvas implements MazeObserver {
             tmp = null;
         }
         this.playerImage = tmp;
+         
+        try {
+            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/door.png")
+                    .toExternalForm());
+        } catch (Exception e) {
+            tmp = null;
+        }
+        this.doorImage = tmp;
 
         if (isVueWindow) {
             dessinerSansPerso();
@@ -82,9 +91,12 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     }
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    // Dessiner la sortie (vert)
-                    gc.setFill(Color.web("#78DAED"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    if (doorImage != null) {
+                        gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
+                    } else { 
+                        gc.setFill(Color.web("#78DAED"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
                 } else {
                     // Dessiner un passage (blanc)
                     gc.setFill(Color.web("#68603B"));
