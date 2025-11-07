@@ -11,6 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+/**
+ * Contrôleur pour l'écran de démarrage du mode progression.
+ * <p>
+ * Permet d'afficher le pseudo du joueur connecté, de lancer la partie
+ * progressive ou de se déconnecter pour revenir à l'écran d'accueil.
+ * </p>
+ */
 public class StartProgressiveController {
 
     private Player player;
@@ -44,7 +51,13 @@ public class StartProgressiveController {
 
     private String cssLabel = "-fx-text-fill: #FFFFFF;";
 
-    
+    /**
+     * Initialise le contrôleur.
+     * <p>
+     * Applique le style CSS aux composants de l'interface.
+     * Cette méthode est appelée automatiquement après le chargement de la vue FXML.
+     * </p>
+     */
     @FXML
     private void initialize() {
         backgroundPane.setStyle(cssBackground);
@@ -94,8 +107,4 @@ public class StartProgressiveController {
         MazeProgressiveView MazeProgressiveView = new MazeProgressiveView();
         MazeProgressiveView.show(stage).setPlayer(this.player);;
     }
-
-    /*
-     * Label pseudo existant, à utiliser ou non
-     */
 }
