@@ -142,20 +142,21 @@ Durant cette sixième semaine, nous nous sommes concentrés à appliquer les con
 
 # Semaine 7
 
-
+Durant cette semaine nous nous somme notamemt concentrez sur la réalisation du code des steps 4,5, 6. Nous avons aussi commencé la réalisation de petit easter egg.
 
 ## Contributions de l’équipe
 
 - **Hugo Straseele :**
   - Coup de propre donné au code qui n'avait pas été néttoyé la semaine d'avant.
   - Code pour les steps 4 et 5
-  - ajout de design et de nouveau assets pour de future design
+  - Ajout de design et de nouveau assets pour de future design
+  - Code de l'affichage d'une vue brouiller qui se dévoile au fur et a mesure des déplacement
 
 - **Valentino Paganin :**
   - Correction sur les pages ne s'affichant pas correctement en plein écran fenêtré
 
 - **Martin Morenville :**
-  - En vacances
+  - Modiff des test par rapport au modiff du model de cellule
 
 - **Sewan Hamida :**
   - En vacances
