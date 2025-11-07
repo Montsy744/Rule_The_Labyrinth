@@ -384,9 +384,9 @@ public class MazeFreeController {
             if (checkVueMap.isSelected()) {
                 this.vueMap = new MazeViewMapFX(model);
                 this.gameArea.getChildren().add(vueMap);
-                statusLabel.setText("");
+                statusLabel.setText("Bon courage a toi aventurier");
             } else {
-                statusLabel.setText("");
+                statusLabel.setText("Bon courage a toi aventurier");
                 this.vue = new MazeViewFX(model, this.isVueWindow);
                 if (isVueWindow) {
                     this.vueWindow = new MazeViewWindowFX(model, windowVue);
@@ -465,7 +465,12 @@ public class MazeFreeController {
                 + "-fx-background-position: center;"
                 + "-fx-background-size: cover;");
 
-        this.statusLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.statusLabel.setStyle("-fx-text-fill: #ffffff;"
+                                + "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parcheminTexte.png');"
+                                + "-fx-background-position: center;"
+                                + "-fx-background-size: cover;"
+                                + "-fx-padding: 10px 35px 10px 35px;  /* haut, droite, bas, gauche */");
+
         this.labelP.setStyle("-fx-text-fill: #ffffff;");
         this.labelX.setStyle("-fx-text-fill: #ffffff;");
         this.labelY.setStyle("-fx-text-fill: #ffffff;");
