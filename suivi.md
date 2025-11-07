@@ -155,8 +155,9 @@ Durant cette sixième semaine, nous nous sommes concentrés à appliquer les con
   - Correction sur les pages ne s'affichant pas correctement en plein écran fenêtré
 
 - **Martin Morenville :**
-  
-- **Sewan Hamida :**
+  - En vacances
 
+- **Sewan Hamida :**
+  - En vacances
 
 ***
