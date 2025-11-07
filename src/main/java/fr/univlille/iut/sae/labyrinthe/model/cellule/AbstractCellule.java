@@ -15,6 +15,9 @@ public abstract class AbstractCellule implements Cellule {
     
     /** Identifiant unique de la cellule. */
     protected int id;
+
+    /**marque de la cellule */
+    protected boolean marque;
     
     /**
      * Constructeur avec identifiant.
@@ -50,6 +53,26 @@ public abstract class AbstractCellule implements Cellule {
     @Override
     public void setId(int id) {
         this.id = id;
+    }
+
+    /**
+     * Retourne si une cellule est marqué ou non
+     * 
+     * @return un boolean
+     */
+    @Override
+    public boolean isMarqued() {
+        return this.marque;
+    }
+
+    /**
+     * Modifie la marque de la cellule.
+     * 
+     * @param marqued Nouvel marque de la cellule
+     */
+    @Override
+    public void setMarqued(boolean marque) {
+        this.marque = marque;
     }
     
     /**

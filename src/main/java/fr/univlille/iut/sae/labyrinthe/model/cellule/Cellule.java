@@ -56,6 +56,20 @@ public interface Cellule {
      * @param id Nouvel identifiant de la cellule
      */
     void setId(int id);
+
+    /**
+     * Retourne si une cellule est marqué ou non
+     * 
+     * @return un boolean
+     */
+    boolean isMarqued();
+
+    /**
+     * Modifie la marque de la cellule.
+     * 
+     * @param marqued Nouvel marque de la cellule
+     */
+    void setMarqued(boolean marqued);
     
     /**
      * Vérifie si la cellule est traversable par le joueur.
