@@ -148,6 +148,8 @@ Durant cette sixième semaine, nous nous sommes concentrés à appliquer les con
 
 - **Hugo Straseele :**
   - Coup de propre donné au code qui n'avait pas été néttoyé la semaine d'avant.
+  - Code pour les steps 4 et 5
+  - ajout de design et de nouveau assets pour de future design
 
 - **Valentino Paganin :**
   - Correction sur les pages ne s'affichant pas correctement en plein écran fenêtré
