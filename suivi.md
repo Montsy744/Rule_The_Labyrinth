@@ -150,6 +150,7 @@ Durant cette sixième semaine, nous nous sommes concentrés à appliquer les con
   - Coup de propre donné au code qui n'avait pas été néttoyé la semaine d'avant.
 
 - **Valentino Paganin :**
+  - Correction sur les pages ne s'affichant pas correctement en plein écran fenêtré
 
 - **Martin Morenville :**
   
