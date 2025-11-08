@@ -1,9 +1,9 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class MazeGeneratorTest {
 
@@ -40,5 +40,39 @@ class MazeGeneratorTest {
     }
 
     @Test
-    public void test_gere_percent_wall(){}
+    public void testPercentAdjust(){
+        int w = 21, h = 21, target = 30;
+        Cellule[][] grid = MazeGenerator.generateByPathMerging(w, h);
+        var allWalls = MazeGenerator.getAllWalls(grid);
+        grid = MazeGenerator.gerePercentWall(grid, allWalls, target);
+
+        int walls = 0;
+        for(int y=0; y<h; y++){
+            for(int x=0; x<w; x++){
+                if(Cellule.WALL_TYPE.equals(grid[y][x].getType())) walls++;
+            }
+        }
+        double ratio = walls / (double) (w*h);
+        double expected = target / 100.0;
+
+        assertTrue(Math.abs(ratio - expected) <= 0.15, "ratio=" + ratio + " expected≃" + expected);
+    }
+
+    @Test
+    public void testPercentInner(){
+        int w = 30, h = 30, target = 40;
+        Cellule[][] grid = MazeGenerator.addWallsAlea(w, h, target);
+
+        int innerWalls = 0;
+        int innerCells = (w - 2) * (h - 2);
+        for(int y=1; y<h-1; y++){
+            for(int x=1; x<w-1; x++){
+                if(Cellule.WALL_TYPE.equals(grid[y][x].getType())) innerWalls++;
+            }
+        }
+        double ratio = innerWalls / (double) innerCells;
+        double expected = target / 100.0;
+
+        assertTrue(Math.abs(ratio - expected) <= 0.10, "inner ratio=" + ratio + "expected≃" + expected);
+    }
 }
