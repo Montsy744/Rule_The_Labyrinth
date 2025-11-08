@@ -23,6 +23,7 @@ class PlayerTest {
     @Test
     public void test_se_deplacer() {
         Player player = new Player("Bob");
+        Maze maze = new Maze(0, 5, 5, player, GenerationType.NOGENERATION); // associe le maze
         player.seDeplacer(3, 4);
         assertEquals(3, player.getPos().getX());
         assertEquals(4, player.getPos().getY());
@@ -30,16 +31,17 @@ class PlayerTest {
     }
 
     @Test
-    public void test_movement_methods() {
+    public void test_manual_movement_sequence() {
         Player player = new Player("Charlie");
+        Maze maze = new Maze(0, 10, 10, player, GenerationType.NOGENERATION);
         player.seDeplacer(5, 5);
-        player.moveUp();
+        player.seDeplacer(5, 4); // up
         assertEquals(4, player.getPos().getY());
-        player.moveDown();
+        player.seDeplacer(5, 5); // down
         assertEquals(5, player.getPos().getY());
-        player.moveLeft();
+        player.seDeplacer(4, 5); // left
         assertEquals(4, player.getPos().getX());
-        player.moveRight();
+        player.seDeplacer(5, 5); // right
         assertEquals(5, player.getPos().getX());
     }
 

@@ -9,6 +9,9 @@ class StepTest {
     public void test_from_level_and_difficulty() {
         assertEquals(Step.STEP1_EASY, Step.fromLevelAndDifficulty(1, 1));
         assertEquals(Step.STEP2_HARD, Step.fromLevelAndDifficulty(2, 3));
+        assertEquals(Step.STEP6_EASY, Step.fromLevelAndDifficulty(6, 1));
+        assertEquals(Step.STEP6_MEDIUM, Step.fromLevelAndDifficulty(6, 2));
+        assertEquals(Step.STEP6_HARD, Step.fromLevelAndDifficulty(6, 3));
     }
 
     @Test
