@@ -16,6 +16,7 @@ import fr.univlille.iut.sae.labyrinthe.model.Step;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
+import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -98,9 +99,8 @@ public class MazeProgressiveController {
     private boolean isStep2Unlocked() {
         if (player == null || player.getHistorique() == null)
             return false;
-        for (java.util.Map.Entry<fr.univlille.iut.sae.labyrinthe.model.Step, Boolean> e : player.getHistorique()
-                .entrySet()) {
-            fr.univlille.iut.sae.labyrinthe.model.Step s = e.getKey();
+        for (Map.Entry<Step, Boolean> e : player.getHistorique().entrySet()) {
+            Step s = e.getKey();
             if (s.getStep() == 1 && Boolean.TRUE.equals(e.getValue())) {
                 return true;
             }
@@ -204,7 +204,6 @@ public class MazeProgressiveController {
         }
 
         int hist = highestCompletedStepFromHistorique();
-        // on se place automatiquement sur la première étape disponible :
         this.currentStep =
                 (hist >= 2) ? Step.STEP3_EASY :
                         (hist >= 1) ? Step.STEP2_EASY :
@@ -226,13 +225,8 @@ public class MazeProgressiveController {
         selectRadioFor(pendingStep);
         updateSelectedLabel(pendingStep);
         applyLocks();
+        // applyStep gère désormais toutes les vues (fenêtre pour 3/5, carte pour 6)
         applyStep(currentStep, false);
-        if (currentStep.getStep() == 3) {
-            enableWindowView();
-        } else {
-            disableWindowView();
-        }
-
 
         if (statusLabel != null && (defaultStatusText == null || defaultStatusText.isEmpty())) {
             defaultStatusText = statusLabel.getText();
@@ -472,7 +466,16 @@ public class MazeProgressiveController {
             this.model = new Maze(percentWall, width / 2, heigth / 2, this.player, this.type);
             this.vue = new MazeViewFX(model);
             this.gameArea.getChildren().setAll(vue);
-            if (currentStep.getStep() == 3) {
+            if (currentStep.getStep() == 6) {
+                // Étape 6 : forcer la vue carte à chaque régénération
+                this.gameArea.getChildren().setAll(new MazeViewMapFX(this.model));
+                if (windowVue != null) {
+                    windowVue.setVisible(false);
+                    windowVue.setManaged(false);
+                }
+                this.vueWindow = null;
+                this.isVueWindow = false;
+            } else if (currentStep.getStep() == 3 || currentStep.getStep() == 5) {
                 enableWindowView();
             } else {
                 disableWindowView();
@@ -503,7 +506,7 @@ public class MazeProgressiveController {
     /**
      * Change le niveau sélectionné par le joueur.
      * 
-     * @param event l'événement déclenché par l'utilisateur
+     * @param e l'événement déclenché par l'utilisateur
      */
     @FXML
     public void changeNiveau(ActionEvent e) {
@@ -613,11 +616,18 @@ public class MazeProgressiveController {
         }
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
-        if (step.getStep() == 3 || step.getStep() == 5) {
+        if (step.getStep() == 6) {
+            // Étape 6 : vue carte directe
+            this.gameArea.getChildren().setAll(new MazeViewMapFX(this.model));
+            if (windowVue != null) {
+                windowVue.setVisible(false);
+                windowVue.setManaged(false);
+            }
+            this.vueWindow = null;
+            this.isVueWindow = false;
+        } else if (step.getStep() == 3 || step.getStep() == 5) {
             enableWindowView();
-        } /*else if(step.getStep() == 6){
-            code pour affichage de la step 6
-        } */else {
+        } else {
             disableWindowView();
         }
 
