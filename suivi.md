@@ -142,7 +142,7 @@ Durant cette sixième semaine, nous nous sommes concentrés à appliquer les con
 
 # Semaine 7
 
-Durant cette semaine nous nous somme notamemt concentrez sur la réalisation du code des steps 4,5, 6. Nous avons aussi commencé la réalisation de petit easter egg.
+Durant cette semaine nous nous sommes notamment concentré sur la réalisation du code des steps 4,5, 6. Nous avons aussi commencé la réalisation de petit easter egg.
 
 ## Contributions de l’équipe
 
@@ -159,6 +159,8 @@ Durant cette semaine nous nous somme notamemt concentrez sur la réalisation du 
   - Modiff des test par rapport au modiff du model de cellule
 
 - **Sewan Hamida :**
-  - En vacances
+  - Ajout de l'affichage en mode carte sur l'étape 6, vue qui se met à jour avec les déplacements du joueur
+  - Ajout du css sur le menu "Charger Profil"
+  - 
 
 ***
