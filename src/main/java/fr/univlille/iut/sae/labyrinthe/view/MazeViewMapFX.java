@@ -18,6 +18,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
     private final Image wallImage;
     private final Image playerImage;
     private final Image doorImage;
+    private final Image mistImage;
 
     public MazeViewMapFX(Maze model) {
         this.model = model;
@@ -54,6 +55,13 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
             tmp = null;
         }
         this.doorImage = tmp;
+
+        try {
+            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/brume.png").toExternalForm());
+        } catch (Exception e) {
+            tmp = null; // fallback vers couleur si image non trouvée
+        }
+        this.mistImage = tmp;
 
         initiateModel();
         update();
@@ -101,9 +109,12 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     }
                 } else {
-                    // Cellule non marquée (gris)
-                    gc.setFill(Color.web("#A9A9A9"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    if (mistImage != null) {
+                        gc.drawImage(mistImage, posX, posY, tailleCellule, tailleCellule);
+                    } else {
+                        gc.setFill(Color.web("#A9A9A9"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
                 }
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {

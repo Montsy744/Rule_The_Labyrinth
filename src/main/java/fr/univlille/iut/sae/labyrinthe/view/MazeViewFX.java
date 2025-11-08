@@ -47,8 +47,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
         this.playerImage = tmp;
          
         try {
-            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/door.png")
-                    .toExternalForm());
+            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/door.png").toExternalForm());
         } catch (Exception e) {
             tmp = null;
         }
