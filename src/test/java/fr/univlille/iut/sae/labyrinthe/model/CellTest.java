@@ -5,7 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-import fr.univlille.iut.sae.labyrinthe.model.cellule.*;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.CheminCellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.FinCellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ItemCellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.MurCellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ObstacleCellule;
 
 class CelluleTest {
 
@@ -65,5 +71,44 @@ class CelluleTest {
 
         item.setItemName("potion");
         assertEquals("potion", item.getItemName());
+    }
+
+    // Tests pour CelluleFactory
+    @Test
+    public void test_create_cellule_by_type() {
+        Cellule wall = CelluleFactory.createCellule(Cellule.WALL_TYPE, 1);
+        Cellule path = CelluleFactory.createCellule(Cellule.PATH_TYPE, 2);
+        Cellule end = CelluleFactory.createCellule(Cellule.END_TYPE, 3);
+        Cellule obstacle = CelluleFactory.createCellule(Cellule.OBSTACLE_TYPE, 4);
+        Cellule item = CelluleFactory.createCellule(Cellule.ITEM_TYPE, 5);
+
+        assertEquals(Cellule.WALL_TYPE, wall.getType());
+        assertEquals(Cellule.PATH_TYPE, path.getType());
+        assertEquals(Cellule.END_TYPE, end.getType());
+        assertEquals(Cellule.OBSTACLE_TYPE, obstacle.getType());
+        assertEquals(Cellule.ITEM_TYPE, item.getType());
+    }
+
+    @Test
+    public void test_create_cellule_with_default_id() {
+        Cellule wall = CelluleFactory.createCellule(Cellule.WALL_TYPE);
+        assertEquals(0, wall.getId());
+        assertEquals(Cellule.WALL_TYPE, wall.getType());
+    }
+
+    @Test
+    public void test_create_specific_cellules() {
+        Cellule wall = CelluleFactory.createWall(1);
+        Cellule path = CelluleFactory.createPath(2);
+        Cellule end = CelluleFactory.createEnd(3);
+        Cellule obstacle = CelluleFactory.createObstacle(4);
+        Cellule item = CelluleFactory.createItem(5, "key");
+
+        assertEquals(Cellule.WALL_TYPE, wall.getType());
+        assertEquals(Cellule.PATH_TYPE, path.getType());
+        assertEquals(Cellule.END_TYPE, end.getType());
+        assertEquals(Cellule.OBSTACLE_TYPE, obstacle.getType());
+        assertEquals(Cellule.ITEM_TYPE, item.getType());
+        assertEquals("key", ((ItemCellule) item).getItemName());
     }
 }
