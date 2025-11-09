@@ -157,6 +157,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 - **Martin Morenville :**
   - Modiff des test par rapport au modiff du model de cellule
+  - Ajout de test pour l'audio 
 
 - **Sewan Hamida :**
   - Ajout de l'affichage en mode carte sur l'étape 6, vue qui se met à jour avec les déplacements du joueur
