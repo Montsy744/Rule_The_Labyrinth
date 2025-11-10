@@ -222,6 +222,15 @@ public class MazeGenerator {
         }
     }
 
+    private ArrayList<Position> getNeighborhood(Position p) {
+        ArrayList<Position> neighbors = new ArrayList<>();
+        neighbors.add(new Position(p.getX() - 1, p.getY()));
+        neighbors.add(new Position(p.getX() + 1, p.getY()));
+        neighbors.add(new Position(p.getX(), p.getY() - 1));
+        neighbors.add(new Position(p.getX(), p.getY() + 1));
+        return neighbors;
+    }
+
     /**
      * Réduit le nombre de murs dans la grille selon un pourcentage donné.
      *
