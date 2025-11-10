@@ -206,16 +206,11 @@ public class MazeGenerator {
         pile.push(pos);
         while (!pile.isEmpty()) {
             Position p = pile.pop();
-            for (Position neighbor : Arrays.asList(
-                    new Position(p.getX() - 1, p.getY()),
-                    new Position(p.getX() + 1, p.getY()),
-                    new Position(p.getX(), p.getY() - 1),
-                    new Position(p.getX(), p.getY() + 1))) {
+            ArrayList<Position> neighbors = getNeighborhood(p);
+            for (Position neighbor : neighbors) {
                 int x = neighbor.getX();
                 int y = neighbor.getY();
-                if (x >= 0 && x < grid[0].length &&
-                    y >= 0 && y < grid.length &&
-                    grid[y][x].getId() == oldVal) {
+                if (isInBound(grid, p) && grid[y][x].getId() == oldVal) {
                     grid[y][x] = CelluleFactory.createPath(newVal);
                     pile.push(neighbor);
                 }
