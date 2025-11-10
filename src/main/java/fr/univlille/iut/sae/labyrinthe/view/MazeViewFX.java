@@ -16,6 +16,8 @@ public class MazeViewFX extends Canvas implements MazeObserver {
     private final Image playerImage;
     private final Image doorImage;
 
+    private final ImageLoader imageLoader = new ImageLoader();
+
     public MazeViewFX(Maze model, boolean isVueWindow) {
         this.model = model;
         this.model.addObserver(this); // S'enregistrer comme observer
@@ -30,29 +32,10 @@ public class MazeViewFX extends Canvas implements MazeObserver {
         setWidth(this.model.getWidth() * TAILLE_CELLULE * coef_taille);
         setHeight(this.model.getHeight() * TAILLE_CELLULE * coef_taille);
 
-        // Charger l'image
-        Image tmp;
-        try {
-            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/wall.png").toExternalForm());
-        } catch (Exception e) {
-            tmp = null; // fallback vers couleur si image non trouvée
-        }
-        this.wallImage = tmp;
-
-        try {
-            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/player/player.png")
-                    .toExternalForm());
-        } catch (Exception e) {
-            tmp = null;
-        }
-        this.playerImage = tmp;
-         
-        try {
-            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/door.png").toExternalForm());
-        } catch (Exception e) {
-            tmp = null;
-        }
-        this.doorImage = tmp;
+        // Charger les images
+        this.wallImage   = imageLoader.getImage("wall.png");
+        this.playerImage = imageLoader.getImage("player.png");
+        this.doorImage   = imageLoader.getImage("door.png");
 
         if (isVueWindow) {
             dessinerSansPerso();
