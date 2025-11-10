@@ -3,6 +3,7 @@ package fr.univlille.iut.sae.labyrinthe.model;
 import java.util.*;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
+import javafx.scene.control.Cell;
 
 /**
  * Classe utilitaire pour générer des labyrinthes de manière aléatoire ou par fusion de chemins.
@@ -222,13 +223,18 @@ public class MazeGenerator {
         }
     }
 
-    private ArrayList<Position> getNeighborhood(Position p) {
+    private static ArrayList<Position> getNeighborhood(Position p) {
         ArrayList<Position> neighbors = new ArrayList<>();
         neighbors.add(new Position(p.getX() - 1, p.getY()));
         neighbors.add(new Position(p.getX() + 1, p.getY()));
         neighbors.add(new Position(p.getX(), p.getY() - 1));
         neighbors.add(new Position(p.getX(), p.getY() + 1));
         return neighbors;
+    }
+
+    private static boolean isInBound(Cellule[][] grid, Position p) {
+        return p.getX() >= 0 && p.getX() < grid[0].length &&
+                p.getY() >= 0 && p.getY() < grid.length;
     }
 
     /**
