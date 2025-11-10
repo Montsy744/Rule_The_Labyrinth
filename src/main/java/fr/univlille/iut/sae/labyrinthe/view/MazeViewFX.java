@@ -22,7 +22,8 @@ public class MazeViewFX extends Canvas implements MazeObserver {
 
         this.isVueWindow = isVueWindow;
 
-        coef_taille = 3.0 - Math.max(this.model.getWidth(), this.model.getHeight()) * 0.036;
+        coef_taille = 3.0 - Math.max(this.model.getHeight() * 0.034, this.model.getWidth() * 0.012);
+
         if (this.coef_taille < 0.5)
             this.coef_taille = 0.5;
 
