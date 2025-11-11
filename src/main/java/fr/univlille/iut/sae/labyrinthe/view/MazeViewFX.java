@@ -34,7 +34,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
 
         // Charger les images
         this.wallImage   = imageLoader.getImage("wall.png");
-        this.playerImage = imageLoader.getImage("player.png");
+        this.playerImage = imageLoader.getImage("player1.png");
         this.doorImage   = imageLoader.getImage("door.png");
 
         if (isVueWindow) {
