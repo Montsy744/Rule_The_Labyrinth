@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
@@ -73,6 +74,18 @@
                             </font>
                         </Label>
                         <TextField fx:id="tfPseudo" prefWidth="300.0" prefHeight="40.0"/>
+                    </children>
+                </HBox>
+
+                <!-- Champ pour sélectionner le personnage -->
+                <HBox alignment="CENTER" spacing="10">
+                    <children>
+                        <Label fx:id="lblCharacter" text="Personnage : ">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                        <ComboBox fx:id="cbCharacters" prefWidth="300.0" prefHeight="40.0" />
                     </children>
                 </HBox>
 
