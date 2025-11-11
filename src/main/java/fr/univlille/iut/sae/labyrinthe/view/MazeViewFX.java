@@ -1,11 +1,11 @@
 package fr.univlille.iut.sae.labyrinthe.view;
 
+import fr.univlille.iut.sae.labyrinthe.model.Maze;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
-import fr.univlille.iut.sae.labyrinthe.model.Maze;
-import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 
 public class MazeViewFX extends Canvas implements MazeObserver {
     private final Maze model;
@@ -89,11 +89,10 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
                     double joueurTaille = tailleCellule * 0.75;
-                    if (playerImage != null) {
-                        gc.drawImage(playerImage, posX ,
-                                posY,
-                                tailleCellule,
-                                tailleCellule);
+                    String playerImagePath = model.getPlayer().getCharacterImage();
+                    if (playerImagePath != null) {
+                        Image playerImage = imageLoader.getImage(playerImagePath);
+                        gc.drawImage(playerImage, posX, posY, tailleCellule, tailleCellule);
                     } else {
                         gc.setFill(Color.web("#0D4C2B"));
                         gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,

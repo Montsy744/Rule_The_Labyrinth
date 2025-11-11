@@ -17,6 +17,7 @@ public class Player implements Serializable{
     private Position pos;
     private Progress prog;
     private HashMap<Step,Boolean> historique;
+    private String characterImage;
 
     private Maze maze; // Référence au labyrinthe
 
@@ -143,5 +144,13 @@ public class Player implements Serializable{
         } else {
             this.historique = new HashMap<>(historique); // copie défensive
         }
+    }
+
+    public String getCharacterImage() {
+        return characterImage;
+    }
+    
+    public void setCharacterImage(String characterImage) {
+        this.characterImage = characterImage;
     }
 }
