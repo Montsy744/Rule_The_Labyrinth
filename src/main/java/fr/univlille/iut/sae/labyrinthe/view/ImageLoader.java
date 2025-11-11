@@ -20,10 +20,10 @@ public class ImageLoader {
     }
 
     private String changeToFilePath(String filename){
-        return "/fr/univlille/iut/sae/labyrinthe/asset/" + ifIsPlayerFileChangeFileName(filename);
+        return "/fr/univlille/iut/sae/labyrinthe/asset/" + ifIsOtherPackageFileChangeFileName(filename);
     }
 
-    private String ifIsPlayerFileChangeFileName(String filename){
+    private String ifIsOtherPackageFileChangeFileName(String filename){
         if(filename.contains("player")){
             return "player/" + filename;
         }

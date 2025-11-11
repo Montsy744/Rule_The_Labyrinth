@@ -3,7 +3,6 @@ package fr.univlille.iut.sae.labyrinthe.model;
 import java.util.*;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
-import javafx.scene.control.Cell;
 
 /**
  * Classe utilitaire pour générer des labyrinthes de manière aléatoire ou par fusion de chemins.
