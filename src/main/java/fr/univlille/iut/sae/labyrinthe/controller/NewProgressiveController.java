@@ -27,7 +27,7 @@ import javafx.stage.Stage;
 public class NewProgressiveController {
 
     @FXML private TextField tfPseudo;
-    @FXML private Label lblMessage, title, newGame, explication, pseudo;
+    @FXML private Label lblMessage, title, newGame, explication, pseudo, lblCharacter;
     @FXML private Button btnGoHome, btnConfirmer;
     @FXML private BorderPane paneGeneral;
     @FXML private ComboBox<String> cbCharacters;
@@ -81,8 +81,9 @@ public class NewProgressiveController {
         newGame.setStyle(cssLabel);
         explication.setStyle(cssLabel);
         pseudo.setStyle(cssLabel);
-
+        lblCharacter.setStyle(cssLabel);
         tfPseudo.setStyle(cssTextField);
+        cbCharacters.setStyle(cssTextField);
 
         newGame.setFont(FontController.getSourGummy(20));
 
