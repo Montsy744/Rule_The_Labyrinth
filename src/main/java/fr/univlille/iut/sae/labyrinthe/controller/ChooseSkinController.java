@@ -1,0 +1,56 @@
+package fr.univlille.iut.sae.labyrinthe.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+
+public class ChooseSkinController {
+    
+    @FXML
+    private BorderPane paneGeneral;
+    @FXML
+    private StackPane pane1, pane2, pane3;
+    @FXML
+    private Button btnPlay;
+    @FXML
+    private HBox footer;
+
+    @FXML
+    public void initialize() {
+        ajoutStyleSheet();
+    }
+
+    private void ajoutStyleSheet() {
+        String backgroundCss = "-fx-background-color: #0D0E0D;" +
+                                "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.jpg');" +
+                                "-fx-background-repeat: no-repeat;" +
+                                "-fx-background-position: center top;" +
+                                "-fx-background-size: cover;";
+        
+        String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
+                            "-fx-font-size: 19px;" +
+                            "-fx-background-color: #404F39;" +
+                            "-fx-border-color: #000000;" +
+                            "-fx-border-radius: 10px;" +
+                            "-fx-border-width: 2px;" +
+                            "-fx-text-fill: #FFFFFF;";
+
+        String wallCss = "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
+                        + "-fx-background-position: center;"
+                        + "-fx-background-size: cover;"
+                        + "-fx-border-radius : 10px;";
+
+        String stackPaneCss ="-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
+                            + "-fx-background-position: center;"
+                            + "-fx-background-size: cover;";
+
+        paneGeneral.setStyle(backgroundCss);
+        pane1.setStyle(stackPaneCss);
+        pane2.setStyle(stackPaneCss);
+        pane3.setStyle(stackPaneCss);
+        btnPlay.setStyle(cssButton);
+        footer.setStyle(wallCss);
+    }
+}
