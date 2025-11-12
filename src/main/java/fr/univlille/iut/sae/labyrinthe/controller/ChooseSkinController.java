@@ -1,11 +1,14 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import java.util.HashMap;
+
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.RadioButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -21,12 +24,22 @@ public class ChooseSkinController {
     private Button btnPlay;
     @FXML
     private HBox footer;
+    @FXML
+    private RadioButton rbPlayer1, rbPlayer2, rbPlayer3;
 
     private Player player;
+    private HashMap<RadioButton, String> rbToPath = new HashMap<>();
 
     @FXML
     public void initialize() {
         ajoutStyleSheet();
+
+        rbToPath.put(rbPlayer1, "/fr/univlille/iut/sae/labyrinthe/asset/player/player1.png");
+        rbToPath.put(rbPlayer2, "/fr/univlille/iut/sae/labyrinthe/asset/player/player2.png");
+        rbToPath.put(rbPlayer3, "/fr/univlille/iut/sae/labyrinthe/asset/player/player3.png");
+
+        rbPlayer1.setSelected(true); //le premier rb est séléctionner par deffaut
+
     }
 
     /**
@@ -40,6 +53,13 @@ public class ChooseSkinController {
 
     @FXML
     public void goPlay(ActionEvent event) throws Exception {
+        RadioButton selectedRb = (RadioButton) rbPlayer1.getToggleGroup().getSelectedToggle();
+        
+        if (selectedRb != null && player != null) {
+            String selectedSkin = rbToPath.get(selectedRb);
+            player.setCharacterImage(selectedSkin);
+        }
+
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartProgressiveView startProgressiveView = new StartProgressiveView();
         StartProgressiveController controller = startProgressiveView.show(stage);
@@ -48,7 +68,7 @@ public class ChooseSkinController {
 
     private void ajoutStyleSheet() {
         String backgroundCss = "-fx-background-color: #0D0E0D;" +
-                                "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.jpg');" +
+                                "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');" +
                                 "-fx-background-repeat: no-repeat;" +
                                 "-fx-background-position: center top;" +
                                 "-fx-background-size: cover;";
