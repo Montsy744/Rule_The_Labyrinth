@@ -162,6 +162,23 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 - **Sewan Hamida :**
   - Ajout de l'affichage en mode carte sur l'étape 6, vue qui se met à jour avec les déplacements du joueur
   - Ajout du css sur le menu "Charger Profil"
+
+***
+
+# Semaine 8
+
+## Contributions de l’équipe
+
+- **Hugo Straseele :**
+  - refactorisation de nos code
+
+- **Valentino Paganin :**
+  - 
+
+- **Martin Morenville :**
+  - v1 du code pour choisir son perso
+
+- **Sewan Hamida :**
   - 
 
 ***
