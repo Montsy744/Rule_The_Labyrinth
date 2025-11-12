@@ -54,13 +54,13 @@ public class ChooseSkinController {
 
         // Créer les ImageView pour chaque skin
         ImageView img1 = new ImageView(
-            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player1.png"))
+            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player/player1.png"))
         );
         ImageView img2 = new ImageView(
-            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player2.png"))
+            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player/player2.png"))
         );
         ImageView img3 = new ImageView(
-            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player3.png"))
+            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player/player3.png"))
         );
 
         // Ajuster la taille des aperçus

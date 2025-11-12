@@ -43,7 +43,7 @@
                             <children>
                         <HBox alignment="TOP_CENTER">
                            <children>
-                                      <Label fx:id="statusLabel" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" text="Bon courage a toi aventurier" />
+                                      <Label fx:id="statusLabel" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" text="Bon courage à toi aventurier" />
                            </children>
                         </HBox>
                             </children>
@@ -84,21 +84,21 @@
                                 <!-- Champ pour la largeur (x) -->
                                 <HBox alignment="CENTER" spacing="10.0">
                                     <children>
-                                        <Label fx:id="labelX" text="x :" />
+                                        <Label fx:id="labelX" text="Largeur :" />
                                         <TextField fx:id="tfX" prefWidth="80.0" promptText="ex : 20" />
                                     </children>
                                 </HBox>
                                 <!-- Champ pour la hauteur (y) -->
                                 <HBox alignment="CENTER" spacing="10.0">
                                     <children>
-                                        <Label fx:id="labelY" text="y :" />
+                                        <Label fx:id="labelY" text="Hauteur :" />
                                         <TextField fx:id="tfY" prefWidth="80.0" promptText="ex : 20" />
                                     </children>
                                 </HBox>
                                 <!-- Champ pour le pourcentage de murs -->
                                 <HBox alignment="CENTER" spacing="10.0">
                                     <children>
-                                        <Label fx:id="labelP" text="pourcentage :" />
+                                        <Label fx:id="labelP" text="Pourcentage de mur :" />
                                         <TextField fx:id="tfP" prefWidth="80.0" promptText="ex : 100" />
                                     </children>
                                 </HBox>
@@ -115,7 +115,7 @@
                                               <Font size="14.0" />
                                           </font>
                                       </CheckBox>
-                              <Label fx:id="checkWindowVueLabel" text="vue en mode Fenetre" />
+                              <Label fx:id="checkWindowVueLabel" text="Vue en mode Fenêtre" />
                            </children>
                         </VBox>
                         <Region prefHeight="200.0" prefWidth="200.0" />
@@ -126,7 +126,7 @@
                                     <Font size="14.0" />
                                  </font>
                               </CheckBox>
-                              <Label fx:id="checkVueMapLabel" alignment="CENTER" text="Vue en mode carte" />
+                              <Label fx:id="checkVueMapLabel" alignment="CENTER" text="Vue en mode Carte" />
                            </children>
                         </VBox>
                             </children>
