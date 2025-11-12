@@ -75,6 +75,8 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                         }
                     } else if (cellule.getType().equals(Cellule.END_TYPE)) {
                         if (doorImage != null) {
+                            gc.setFill(Color.web("#000000"));
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                             gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
                         } else { 
                             gc.setFill(Color.web("#78DAED"));

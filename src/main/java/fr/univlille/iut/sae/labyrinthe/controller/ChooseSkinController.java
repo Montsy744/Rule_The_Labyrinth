@@ -9,6 +9,8 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -40,6 +42,39 @@ public class ChooseSkinController {
 
         rbPlayer1.setSelected(true); //le premier rb est séléctionner par deffaut
 
+        dessinerPlayer();
+
+    }
+
+    public void dessinerPlayer() {
+        // Nettoyer les StackPane avant d'ajouter les images
+        pane1.getChildren().clear();
+        pane2.getChildren().clear();
+        pane3.getChildren().clear();
+
+        // Créer les ImageView pour chaque skin
+        ImageView img1 = new ImageView(
+            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player1.png"))
+        );
+        ImageView img2 = new ImageView(
+            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player2.png"))
+        );
+        ImageView img3 = new ImageView(
+            new Image(getClass().getResourceAsStream("/fr/univlille/iut/sae/labyrinthe/asset/player3.png"))
+        );
+
+        // Ajuster la taille des aperçus
+        img1.setFitWidth(80);
+        img1.setFitHeight(80);
+        img2.setFitWidth(80);
+        img2.setFitHeight(80);
+        img3.setFitWidth(80);
+        img3.setFitHeight(80);
+
+        // Ajouter les images dans les StackPane
+        pane1.getChildren().add(img1);
+        pane2.getChildren().add(img2);
+        pane3.getChildren().add(img3);
     }
 
     /**
