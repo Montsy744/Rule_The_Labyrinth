@@ -133,8 +133,14 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     }
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    gc.setFill(Color.web("#78DAED"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    if (doorImage != null) {
+                        gc.setFill(Color.web("#000000"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
+                    } else { 
+                        gc.setFill(Color.web("#78DAED"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
                 } else {
                     gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
