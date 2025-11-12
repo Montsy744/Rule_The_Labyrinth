@@ -10,10 +10,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -31,11 +28,6 @@ public class NewProgressiveController {
     @FXML private Button btnGoHome, btnConfirmer;
     @FXML private BorderPane paneGeneral;
     @FXML private ComboBox<String> cbCharacters;
-
-    private final String[] characterImages = {
-        "/fr/univlille/iut/sae/labyrinthe/asset/player/player.png",
-        "/fr/univlille/iut/sae/labyrinthe/asset/player/player2.png"
-    };
 
     private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
                                 "-fx-font-size: 19px;" +
@@ -83,34 +75,10 @@ public class NewProgressiveController {
         pseudo.setStyle(cssLabel);
         lblCharacter.setStyle(cssLabel);
         tfPseudo.setStyle(cssTextField);
-        cbCharacters.setStyle(cssTextField);
 
         newGame.setFont(FontController.getSourGummy(20));
-
-    cbCharacters.getItems().addAll(characterImages);
-    cbCharacters.setCellFactory(param -> new ListCell<>() {
-        private final ImageView imageView = new ImageView();
-
-        @Override
-        protected void updateItem(String item, boolean empty) {
-            super.updateItem(item, empty);
-            if (empty || item == null) {
-                setGraphic(null);
-            } else {
-                imageView.setImage(new Image(item));
-                imageView.setFitWidth(50);
-                imageView.setFitHeight(50);
-                setGraphic(imageView);
-            }
-        }
-    });
-    cbCharacters.setButtonCell(cbCharacters.getCellFactory().call(null));
     }
-    
-    private String getSelectedCharacterImage() {
-        return cbCharacters.getValue();
-    }
-    
+
     /**
      * Retourne à l'écran d'accueil.
      * 
@@ -160,14 +128,8 @@ public class NewProgressiveController {
             return;
         }
 
-        String selectedCharacter = getSelectedCharacterImage();
-        if (selectedCharacter == null) {
-            lblMessage.setText("Sélectionner un personnage.");
-            return;
-        }
 
         Player newPlayer = new Player(pseudo);
-        newPlayer.setCharacterImage(selectedCharacter);
         boolean ok = manager.addPlayer(newPlayer);
         if (!ok) {
             lblMessage.setText("Impossible de créer le compte. Réessayez.");

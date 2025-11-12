@@ -12,9 +12,9 @@ public class MazeViewFX extends Canvas implements MazeObserver {
     private static final double TAILLE_CELLULE = 10.0;
     private double coef_taille;
     private boolean isVueWindow;
-    private final Image wallImage;
-    private final Image playerImage;
-    private final Image doorImage;
+    private  Image wallImage;
+    private  Image playerImage;
+    private  Image doorImage;
 
     private final ImageLoader imageLoader = new ImageLoader();
 
@@ -91,7 +91,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                     double joueurTaille = tailleCellule * 0.75;
                     String playerImagePath = model.getPlayer().getCharacterImage();
                     if (playerImagePath != null) {
-                        Image playerImage = imageLoader.getImage(playerImagePath);
+                        playerImage = imageLoader.getImage(playerImagePath);
                         gc.drawImage(playerImage, posX, posY, tailleCellule, tailleCellule);
                     } else {
                         gc.setFill(Color.web("#0D4C2B"));
