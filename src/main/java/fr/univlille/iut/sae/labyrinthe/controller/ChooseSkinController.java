@@ -34,9 +34,9 @@ public class ChooseSkinController {
     public void initialize() {
         ajoutStyleSheet();
 
-        rbToPath.put(rbPlayer1, "/fr/univlille/iut/sae/labyrinthe/asset/player/player1.png");
-        rbToPath.put(rbPlayer2, "/fr/univlille/iut/sae/labyrinthe/asset/player/player2.png");
-        rbToPath.put(rbPlayer3, "/fr/univlille/iut/sae/labyrinthe/asset/player/player3.png");
+        rbToPath.put(rbPlayer1, "player1.png");
+        rbToPath.put(rbPlayer2, "player2.png");
+        rbToPath.put(rbPlayer3, "player3.png");
 
         rbPlayer1.setSelected(true); //le premier rb est séléctionner par deffaut
 
