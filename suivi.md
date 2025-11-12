@@ -171,6 +171,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 - **Hugo Straseele :**
   - refactorisation de nos code
+  -  v2 du code pour choisir son perso
 
 - **Valentino Paganin :**
   - 
