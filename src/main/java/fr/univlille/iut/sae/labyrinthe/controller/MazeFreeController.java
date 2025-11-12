@@ -106,6 +106,8 @@ public class MazeFreeController {
         ajoutCss();
         chargerPhrases(); // charge les phrases de colision
 
+        player.setCharacterImage("player1.png");
+
         // Crée le modèle par défaut + la vue
         this.model = new Maze(this.percentWall, this.width / 2, this.height / 2, this.player, this.type);
         this.vue = new MazeViewFX(model);
