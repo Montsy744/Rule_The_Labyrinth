@@ -2,7 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.controller;
 
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.model.PlayerLogin;
-import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
+import fr.univlille.iut.sae.labyrinthe.view.ChooseSkinView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -24,7 +24,7 @@ import javafx.stage.Stage;
 public class NewProgressiveController {
 
     @FXML private TextField tfPseudo;
-    @FXML private Label lblMessage, title, newGame, explication, pseudo, lblCharacter;
+    @FXML private Label lblMessage, title, newGame, explication, pseudo;
     @FXML private Button btnGoHome, btnConfirmer;
     @FXML private BorderPane paneGeneral;
     @FXML private ComboBox<String> cbCharacters;
@@ -73,7 +73,6 @@ public class NewProgressiveController {
         newGame.setStyle(cssLabel);
         explication.setStyle(cssLabel);
         pseudo.setStyle(cssLabel);
-        lblCharacter.setStyle(cssLabel);
         tfPseudo.setStyle(cssTextField);
 
         newGame.setFont(FontController.getSourGummy(20));
@@ -137,8 +136,8 @@ public class NewProgressiveController {
         }
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        StartProgressiveView startProgressiveView = new StartProgressiveView();
-        StartProgressiveController controller = startProgressiveView.show(stage);
+        ChooseSkinView chooseSkinView = new ChooseSkinView();
+        ChooseSkinController controller = chooseSkinView.show(stage);
         controller.setPlayer(newPlayer);
     }
 }

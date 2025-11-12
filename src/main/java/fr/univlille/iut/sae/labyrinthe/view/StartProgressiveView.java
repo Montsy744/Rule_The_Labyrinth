@@ -9,7 +9,7 @@ public class StartProgressiveView {
         return ViewLoader.show(
             stage,
             "/fr/univlille/iut/sae/labyrinthe/view/StartProgressive.fxml",
-            "RTL - Accueil"
+            "RTL"
         );
     }
 }

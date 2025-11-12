@@ -1,10 +1,15 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.model.Player;
+import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 public class ChooseSkinController {
     
@@ -17,9 +22,28 @@ public class ChooseSkinController {
     @FXML
     private HBox footer;
 
+    private Player player;
+
     @FXML
     public void initialize() {
         ajoutStyleSheet();
+    }
+
+    /**
+     * Définit le joueur actuel.
+     * 
+     * @param player le joueur à définir
+     */
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    @FXML
+    public void goPlay(ActionEvent event) throws Exception {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        StartProgressiveView startProgressiveView = new StartProgressiveView();
+        StartProgressiveController controller = startProgressiveView.show(stage);
+        controller.setPlayer(this.player);
     }
 
     private void ajoutStyleSheet() {

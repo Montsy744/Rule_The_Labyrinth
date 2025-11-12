@@ -2,6 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.controller;
 
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.model.PlayerLogin;
+import fr.univlille.iut.sae.labyrinthe.view.ChooseSkinView;
 import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
@@ -109,8 +110,8 @@ public class LoginController {
 
         // joueur trouvé -> continuer vers l'écran suivant
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        StartProgressiveView startProgressiveView = new StartProgressiveView();
-        StartProgressiveController controller = startProgressiveView.show(stage);
+        ChooseSkinView chooseSkinView = new ChooseSkinView();
+        ChooseSkinController controller = chooseSkinView.show(stage);
         controller.setPlayer(p);
     }
 
