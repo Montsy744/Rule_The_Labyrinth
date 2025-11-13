@@ -6,7 +6,9 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.AudioPlayer;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
@@ -83,6 +85,9 @@ public class MazeFreeController {
 
     private boolean movementBlocked = false;
 
+    // pour les fichiers audio (facts aléatoires)
+    private AudioPlayer audioPlayer = new AudioPlayer();
+
     /**
      * Retourne à l'écran d'accueil.
      * 
@@ -141,6 +146,8 @@ public class MazeFreeController {
                 tryMove(-1, 0, this.isVueWindow);
             } else if (code == KeyCode.D || code == KeyCode.RIGHT) {
                 tryMove(1, 0, this.isVueWindow);
+            } else if (code == KeyCode.F ) {
+                audioPlayer.playRandomFact();
             } else {
                 return;
             }
