@@ -91,6 +91,8 @@ public class MazeProgressiveController {
     private Step pendingStep = currentStep;
     private final Map<RadioButton, Step> rbToStep = new HashMap<>();
 
+    private boolean movementBlocked = false;
+
     /**
      * Vérifie si l'étape 2 est débloquée pour le joueur.
      *
@@ -385,6 +387,7 @@ public class MazeProgressiveController {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
+            movementBlocked = true;
             boolean wasUnlocked = isStep2Unlocked();
 
             if (statusLabel != null) statusLabel.setText("GAGNÉ !");
@@ -435,6 +438,9 @@ public class MazeProgressiveController {
      * @param dy déplacement en y
      */
     private void tryMove(int dx, int dy, boolean isWindow) {
+         if (movementBlocked) {
+             return;
+         }
         int cx = model.getPlayer().getX();
         int cy = model.getPlayer().getY();
         int nx = cx + dx;
@@ -483,6 +489,7 @@ public class MazeProgressiveController {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+         movementBlocked = false;
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
     }
@@ -630,6 +637,7 @@ public class MazeProgressiveController {
         } else {
             disableWindowView();
         }
+         movementBlocked = false;
 
     }
 

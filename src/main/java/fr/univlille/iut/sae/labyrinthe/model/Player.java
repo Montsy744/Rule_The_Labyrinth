@@ -146,11 +146,22 @@ public class Player implements Serializable{
         }
     }
 
+    /**
+     * Retourne le chemin de l'image associée au personnage.
+     *
+     * @return le chemin de l'image du personnage
+     */
     public String getCharacterImage() {
         return characterImage;
     }
-    
+
+    /**
+     * Définit le chemin de l'image associée au personnage.
+     *
+     * @param characterImage le chemin de la nouvelle image du personnage
+     */
     public void setCharacterImage(String characterImage) {
         this.characterImage = characterImage;
     }
+
 }

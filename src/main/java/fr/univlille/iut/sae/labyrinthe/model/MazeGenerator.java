@@ -90,7 +90,7 @@ public class MazeGenerator {
                 if (x > 0 && x < grid[0].length - 1
                         && grid[y][x + 1].getType().equals(Cellule.PATH_TYPE)
                         && grid[y][x - 1].getType().equals(Cellule.PATH_TYPE)
-                        && grid[y][x + 1].getId() != grid[y][x - 1].getId()) {
+                        && isSameIDWidth(grid, x, y)) {
                     int oldId = grid[y][x - 1].getId();
                     int newId = grid[y][x + 1].getId();
 
@@ -101,7 +101,7 @@ public class MazeGenerator {
                 } else if ( y > 0 && y < grid.length - 1
                         && grid[y - 1][x].getType().equals(Cellule.PATH_TYPE)
                         && grid[y + 1][x].getType().equals(Cellule.PATH_TYPE)
-                        && grid[y + 1][x].getId() != grid[y - 1][x].getId()) {
+                        && isSameIDHeight(grid, x, y)) {
                     
                     int oldId = grid[y - 1][x].getId();
                     int newId = grid[y + 1][x].getId();
@@ -116,6 +116,34 @@ public class MazeGenerator {
             System.out.println(e.getMessage());
         }
         return grid;
+    }
+
+    /**
+     * Vérifie si les cellules situées au-dessus et en dessous de la cellule donnée
+     * ont des identifiants différents.
+     *
+     * @param grid la grille de cellules
+     * @param x la position en colonne de la cellule
+     * @param y la position en ligne de la cellule
+     * @return true si les cellules au-dessus et en dessous ont des IDs différents, false sinon
+     */
+    public static boolean isSameIDHeight(Cellule[][] grid, int x, int y) {
+        if (y <= 0 || y >= grid.length - 1) return false;
+        return grid[y + 1][x].getId() != grid[y - 1][x].getId();
+    }
+
+    /**
+     * Vérifie si les cellules situées à gauche et à droite de la cellule donnée
+     * ont des identifiants différents.
+     *
+     * @param grid la grille de cellules
+     * @param x la position en colonne de la cellule
+     * @param y la position en ligne de la cellule
+     * @return true si les cellules à gauche et à droite ont des IDs différents, false sinon
+     */
+    public static boolean isSameIDWidth(Cellule[][] grid, int x, int y) {
+        if (x <= 0 || x >= grid[0].length - 1) return false;
+        return grid[y][x + 1].getId() != grid[y][x - 1].getId();
     }
 
     /**
@@ -217,6 +245,13 @@ public class MazeGenerator {
         }
     }
 
+
+    /**
+     * Donne la liste des positions voisine a une position donnée.
+     *
+     * @param p position de base
+     * @return ArrayList des neighbors
+     */
     private static ArrayList<Position> getNeighborhood(Position p) {
         ArrayList<Position> neighbors = new ArrayList<>();
         neighbors.add(new Position(p.getX() - 1, p.getY()));
@@ -226,6 +261,13 @@ public class MazeGenerator {
         return neighbors;
     }
 
+    /**
+     * Dit si une position est dans la grille ou non
+     *
+     * @param grid        grille du labyrinthe
+     * @param p           position donnée
+     * @return boolean 
+     */
     private static boolean isInBound(Cellule[][] grid, Position p) {
         return p.getX() >= 0 && p.getX() < grid[0].length &&
                 p.getY() >= 0 && p.getY() < grid.length;
