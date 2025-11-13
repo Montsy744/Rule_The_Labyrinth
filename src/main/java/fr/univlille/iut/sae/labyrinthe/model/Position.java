@@ -77,14 +77,4 @@ public class Position implements Serializable {
         Position other = (Position) obj;
         return this.x == other.getX() && this.y == other.getY();
     }
-
-    /**
-     * Représentation textuelle de la position sous la forme "x :<valeur>| y :<valeur>".
-     *
-     * @return chaîne décrivant la position
-     */
-    @Override
-    public String toString() {
-        return "x :"+this.x+"| y :"+y;
-    }
 }
