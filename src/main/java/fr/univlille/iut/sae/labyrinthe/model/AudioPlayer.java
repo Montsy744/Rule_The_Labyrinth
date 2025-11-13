@@ -4,12 +4,24 @@ import javazoom.jl.player.Player;
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 
+/**
+ * Classe permettant de lire des fichiers audio au format MP3.
+ * Elle offre des fonctionnalités pour jouer un fichier une seule fois
+ * ou en boucle, ainsi que pour arrêter la lecture en cours.
+ */
 public class AudioPlayer {
 
     private Player player;
     private Thread playbackThread;
     private boolean looping = false;
 
+    /**
+     * Lit un fichier MP3 une seule fois de manière non bloquante.
+     * Si le chemin fourni n'est pas complet, le chemin par défaut
+     * "/fr/univlille/iut/sae/labyrinthe/audio/" est utilisé.
+     *
+     * @param filePath Le chemin du fichier MP3 à lire.
+     */
     public void play(String filePath) {
         stop(); // Arrête un éventuel son déjà en cours
 
@@ -35,6 +47,11 @@ public class AudioPlayer {
         playbackThread.start();
     }
 
+    /**
+     * Lit un fichier MP3 en boucle jusqu'à l'appel de {@link #stop()}.
+     *
+     * @param filePath Le chemin du fichier MP3 à lire en boucle.
+     */
     public void loop(String filePath) {
         stop();
         looping = true;
@@ -55,6 +72,10 @@ public class AudioPlayer {
         playbackThread.start();
     }
 
+    /**
+     * Arrête la lecture en cours, que ce soit une lecture unique ou en boucle.
+     * Ferme le lecteur audio et interrompt le thread de lecture si nécessaire.
+     */
     public void stop() {
         looping = false;
         if (player != null) {
@@ -65,6 +86,12 @@ public class AudioPlayer {
         }
     }
 
+    /**
+     * Vérifie si le nom de fichier fourni contient un chemin.
+     *
+     * @param filename Le nom du fichier à vérifier.
+     * @return true si le nom contient un séparateur de chemin "/", false sinon.
+     */
     private boolean isPath(String filename){
         return filename.contains("/");
     }
