@@ -45,7 +45,8 @@ public class StartProgressiveController {
                         + "-fx-background-color: rgba(3, 27, 15, 0.6);"
                         + "-fx-border-color: #425239;"
                         +"-fx-border-width: 5px;"
-                        + "-fx-border-radius: 10px;";
+                        + "-fx-border-radius: 10px;"
+                        + "-fx-padding: 10px 100px;";
 
     private String cssLabel = "-fx-text-fill: #FFFFFF;";
 

@@ -637,7 +637,7 @@ public class MazeProgressiveController {
         } else {
             disableWindowView();
         }
-         movementBlocked = false;
+        movementBlocked = false;
 
     }
 
@@ -669,28 +669,30 @@ public class MazeProgressiveController {
         statusLabel.setFont(FontController.getTexteFont());
 
         this.easy.setStyle(cssLabel);
-        easy.setFont(FontController.getTexteFont());
+        easy.setFont(FontController.getTexteFont(12));
         this.medium.setStyle(cssLabel);
-        medium.setFont(FontController.getTexteFont());
+        medium.setFont(FontController.getTexteFont(12));
         this.hard.setStyle(cssLabel);
-        hard.setFont(FontController.getTexteFont());
+        hard.setFont(FontController.getTexteFont(12));
+        
         this.stepUn.setStyle(cssLabel);
-        stepUn.setFont(FontController.getTexteFont());
+        stepUn.setFont(FontController.getTexteFont(12));
         this.stepDeux.setStyle(cssLabel);
-        stepDeux.setFont(FontController.getTexteFont());
+        stepDeux.setFont(FontController.getTexteFont(12));
         this.stepTrois.setStyle(cssLabel);
-        stepTrois.setFont(FontController.getTexteFont());
+        stepTrois.setFont(FontController.getTexteFont(12));
         this.stepQuatre.setStyle(cssLabel);
-        stepQuatre.setFont(FontController.getTexteFont());
+        stepQuatre.setFont(FontController.getTexteFont(12));
         this.stepCinq.setStyle(cssLabel);
-        stepCinq.setFont(FontController.getTexteFont());
+        stepCinq.setFont(FontController.getTexteFont(12));
         this.stepSix.setStyle(cssLabel);
-        stepSix.setFont(FontController.getTexteFont());
+        stepSix.setFont(FontController.getTexteFont(12));
+
         this.selectedLevelLabel.setStyle(cssLabel);
         selectedLevelLabel.setFont(FontController.getTexteFont());
 
         this.btnChangeNiv.setStyle(cssButton);
-        btnChangeDiff.setFont(FontController.getTexteFont());
+        btnChangeNiv.setFont(FontController.getTexteFont());
         this.btnGoHome.setStyle(cssButton);
         btnGoHome.setFont(FontController.getTexteFont());
     }

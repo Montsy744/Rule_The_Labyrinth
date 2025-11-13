@@ -111,9 +111,7 @@ public class ChooseSkinController {
                                 "-fx-background-position: center top;" +
                                 "-fx-background-size: cover;";
         
-        String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
-                            "-fx-font-size: 19px;" +
-                            "-fx-background-color: #404F39;" +
+        String cssButton =  "-fx-background-color: #404F39;" +
                             "-fx-border-color: #000000;" +
                             "-fx-border-radius: 10px;" +
                             "-fx-border-width: 2px;" +
@@ -132,14 +130,20 @@ public class ChooseSkinController {
                         + "-fx-background-color: rgba(3, 27, 15, 0.6);"
                         + "-fx-border-color: #425239;"
                         + "-fx-border-width: 5px;"
-                        + "-fx-border-radius: 10px;";
+                        + "-fx-border-radius: 10px;"
+                        + "-fx-padding: 10px 100px;";
 
         paneGeneral.setStyle(backgroundCss);
         pane1.setStyle(stackPaneCss);
         pane2.setStyle(stackPaneCss);
         pane3.setStyle(stackPaneCss);
+
+
         btnPlay.setStyle(cssButton);
+        btnPlay.setFont(FontController.getTexteFont());
+
         footer.setStyle(wallCss);
         labelChooseSkin.setStyle(titleCss);
+        labelChooseSkin.setFont(FontController.getTitleFont(36));
     }
 }

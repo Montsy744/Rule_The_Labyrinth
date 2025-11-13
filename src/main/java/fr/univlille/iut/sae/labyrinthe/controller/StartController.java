@@ -55,7 +55,8 @@ public class StartController {
                         + "-fx-background-color: rgba(3, 27, 15, 0.6);"
                         + "-fx-border-color: #425239;"
                         +"-fx-border-width: 5px;"
-                        + "-fx-border-radius: 10px;");
+                        + "-fx-border-radius: 10px;"
+                        + "-fx-padding: 10px 100px;");
         title.setFont(FontController.getTitleFont(36));
                         
         
