@@ -2,7 +2,10 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import javazoom.jl.player.Player;
 import java.io.BufferedInputStream;
+import java.io.File;
 import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * Classe permettant de lire des fichiers audio au format MP3.
@@ -26,7 +29,7 @@ public class AudioPlayer {
         stop(); // Arrête un éventuel son déjà en cours
 
         if(!isPath(filePath)){
-            filePath = "/fr/univlille/iut/sae/labyrinthe/audio/" + filePath;
+            filePath = "/fr/univlille/iut/sae/labyrinthe/audio/facts/" + filePath;
         }
 
         String pathToUse = filePath; // Il faut une variable non modifiée pour la lambda en dessous
@@ -94,5 +97,35 @@ public class AudioPlayer {
      */
     private boolean isPath(String filename){
         return filename.contains("/");
+    }
+
+    public void playRandomFact() {
+        Random random = new Random();
+
+        ArrayList<String> randomFactFiles = new ArrayList<>();
+        for(int i = 1; i <= getNbFacts(); i++ ){
+            randomFactFiles.add("Fact" + i + ".mp3");
+        }
+
+        play(randomFactFiles.get(random.nextInt(randomFactFiles.size())));
+    }
+
+    private int getNbFacts(){
+        int nbFacts = 0;
+        File folder = new File("/fr/univlille/iut/sae/labyrinthe/audio/facts");
+
+        if (!folder.isDirectory()) {
+            return nbFacts;
+        }
+       
+        // Récupère tous les fichiers (et dossiers) dans le dossier
+        File[] files = folder.listFiles();
+        
+        for (File f : files) {
+            if (f.isFile()) {  // On vérifie que ce n'est pas un dossier
+                nbFacts++;
+            }
+        }
+        return nbFacts;
     }
 }
