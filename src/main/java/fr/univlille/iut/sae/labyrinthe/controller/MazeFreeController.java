@@ -81,6 +81,8 @@ public class MazeFreeController {
 
     private Player player = new Player("playerFree");
 
+    private boolean movementBlocked = false;
+
     /**
      * Retourne à l'écran d'accueil.
      * 
@@ -292,6 +294,9 @@ public class MazeFreeController {
      * @param isWindow indique si la vue en mode fenêtre est activée
      */
     private void tryMove(int dx, int dy, boolean isWindow) {
+        if (movementBlocked) {
+            return;
+        }
         int cx = model.getPlayer().getX();
         int cy = model.getPlayer().getY();
         int nx = cx + dx;
@@ -322,6 +327,7 @@ public class MazeFreeController {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
+            movementBlocked = true;
             if (statusLabel != null)
                 statusLabel.setText("GAGNÉ !");
             PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
@@ -399,8 +405,10 @@ public class MazeFreeController {
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
+            movementBlocked = false;
         }
 
+        movementBlocked = false;
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
     }
