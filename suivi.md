@@ -182,6 +182,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
   - v1 du code pour choisir son perso
 
 - **Sewan Hamida :**
-  - 
+  - ajout de tests de logique, de victoire, et de déblocage des niveaux
+  - correction de bugs, blocage du joueur à la fin d'un niveau
 
 ***
