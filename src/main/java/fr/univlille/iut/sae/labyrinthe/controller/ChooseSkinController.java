@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -28,6 +29,8 @@ public class ChooseSkinController {
     private HBox footer;
     @FXML
     private RadioButton rbPlayer1, rbPlayer2, rbPlayer3;
+    @FXML
+    private Label labelChooseSkin;
 
     private Player player;
     private HashMap<RadioButton, String> rbToPath = new HashMap<>();
@@ -124,6 +127,12 @@ public class ChooseSkinController {
         String stackPaneCss ="-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
                             + "-fx-background-position: center;"
                             + "-fx-background-size: cover;";
+        
+        String titleCss = "-fx-text-fill: #425239;"
+                        + "-fx-background-color: rgba(3, 27, 15, 0.6);"
+                        + "-fx-border-color: #425239;"
+                        + "-fx-border-width: 5px;"
+                        + "-fx-border-radius: 10px;";
 
         paneGeneral.setStyle(backgroundCss);
         pane1.setStyle(stackPaneCss);
@@ -131,5 +140,6 @@ public class ChooseSkinController {
         pane3.setStyle(stackPaneCss);
         btnPlay.setStyle(cssButton);
         footer.setStyle(wallCss);
+        labelChooseSkin.setStyle(titleCss);
     }
 }
