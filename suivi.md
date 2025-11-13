@@ -154,6 +154,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 - **Valentino Paganin :**
   - Correction sur les pages ne s'affichant pas correctement en plein écran fenêtré
+  - Création d'une classe pour jouer des fichiers audio
 
 - **Martin Morenville :**
   - Modiff des test par rapport au modiff du model de cellule
@@ -171,10 +172,11 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 - **Hugo Straseele :**
   - refactorisation de nos code
-  -  v2 du code pour choisir son perso
+  - v2 du code pour choisir son perso
 
 - **Valentino Paganin :**
-  - 
+  - Création d'une classe pour récupérer les images + facilement
+  - Résolution d'un bug mineur avec l'affichage de la map (fin invisible)
 
 - **Martin Morenville :**
   - v1 du code pour choisir son perso
