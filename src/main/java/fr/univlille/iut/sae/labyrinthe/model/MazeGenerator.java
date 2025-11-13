@@ -217,6 +217,13 @@ public class MazeGenerator {
         }
     }
 
+
+    /**
+     * Donne la liste des positions voisine a une position donnée.
+     *
+     * @param p position de base
+     * @return ArrayList des neighbors
+     */
     private static ArrayList<Position> getNeighborhood(Position p) {
         ArrayList<Position> neighbors = new ArrayList<>();
         neighbors.add(new Position(p.getX() - 1, p.getY()));
@@ -226,6 +233,13 @@ public class MazeGenerator {
         return neighbors;
     }
 
+    /**
+     * Dit si une position est dans la grille ou non
+     *
+     * @param grid        grille du labyrinthe
+     * @param p           position donnée
+     * @return boolean 
+     */
     private static boolean isInBound(Cellule[][] grid, Position p) {
         return p.getX() >= 0 && p.getX() < grid[0].length &&
                 p.getY() >= 0 && p.getY() < grid.length;
