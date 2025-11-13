@@ -1,79 +1,71 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
-import javazoom.jl.player.Player; 
+import javazoom.jl.player.Player;
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
-import java.io.File;
 
-/**
- * Classe permettant de lire un fichier MP3 en utilisant JLayer
- */
 public class AudioPlayer {
-    
+
     private Player player;
-    private File audioFile;
-    private boolean isPlaying = false;
+    private Thread playbackThread;
+    private boolean looping = false;
 
-    /**
-     * Constructeur. Charge le chemin du fichier audio.
-     * @param filePath Le chemin d'accès au fichier MP3.
-     */
-    public AudioPlayer(String filePath) {
-        this.audioFile = new File(filePath);
-    }
+    public void play(String filePath) {
+        stop(); // Arrête un éventuel son déjà en cours
 
-    /**
-     * Démarre la lecture du fichier MP3 dans un nouveau thread.
-     */
-    public void play() {
-        if (isPlaying) {
-            return; // pas lire plusieurs audios à la fois
+        if(!isPath(filePath)){
+            filePath = "/fr/univlille/iut/sae/labyrinthe/audio/" + filePath;
         }
 
-        try {
-            // Création des flux d'entrée.
-            FileInputStream fis = new FileInputStream(audioFile);
-            BufferedInputStream bis = new BufferedInputStream(fis);
-            
-            this.player = new Player(bis);
-            isPlaying = true;
+        String pathToUse = filePath; // Il faut une variable non modifiée pour la lambda en dessous
 
-            // Démarrage de la lecture dans un Thread séparé.
-            // (pour être capable de toujours bouger)
-            Thread lectureThread = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        player.play();
-                    } catch (Exception e) {
-                        System.err.println("Erreur lors de la lecture du MP3 : " + e.getMessage());
-                    } finally {
-                        isPlaying = false; // se ferme à la fin de la lecture 
-                    }
+        playbackThread = new Thread(() -> {
+            try {
+                FileInputStream fis = new FileInputStream(pathToUse);
+                BufferedInputStream bis = new BufferedInputStream(fis);
+                player = new Player(bis);
+
+                player.play();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+
+        playbackThread.start();
+    }
+
+    public void loop(String filePath) {
+        stop();
+        looping = true;
+
+        playbackThread = new Thread(() -> {
+            try {
+                while (looping) {
+                    FileInputStream fis = new FileInputStream(filePath);
+                    BufferedInputStream bis = new BufferedInputStream(fis);
+                    player = new Player(bis);
+                    player.play();
                 }
-            });
-            lectureThread.start();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
 
-        } catch (Exception e) {
-            System.err.println("Erreur lors du chargement ou de l'initialisation du MP3 : " + e.getMessage());
-        }
+        playbackThread.start();
     }
 
-    /**
-     * Arrête la lecture du fichier MP3.
-     */
     public void stop() {
-        if (player != null && isPlaying) {
+        looping = false;
+        if (player != null) {
             player.close();
-            isPlaying = false;
+        }
+        if (playbackThread != null) {
+            playbackThread.interrupt();
         }
     }
-    
-    /**
-     * Vérifie si un son est en cours de lecture.
-     * @return true si le son est en cours, false sinon.
-     */
-    public boolean isPlaying() {
-        return isPlaying;
+
+    private boolean isPath(String filename){
+        return filename.contains("/");
     }
 }
