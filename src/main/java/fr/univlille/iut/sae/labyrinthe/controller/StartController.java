@@ -31,9 +31,7 @@ public class StartController {
     @FXML
     private Label title;
 
-    private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
-                                "-fx-font-size: 19px;" +
-                                "-fx-background-color: #404F39;" +
+    private String cssButton =  "-fx-background-color: #404F39;" +
                                 "-fx-border-color: #000000;" +
                                 "-fx-border-radius: 10px;" +
                                 "-fx-border-width: 2px;";
@@ -58,11 +56,17 @@ public class StartController {
                         + "-fx-border-color: #425239;"
                         +"-fx-border-width: 5px;"
                         + "-fx-border-radius: 10px;");
+        title.setFont(FontController.getTitleFont(36));
                         
         
         btnChargerProfil.setStyle(cssButton);
+        btnChargerProfil.setFont(FontController.getTexteFont());
+        
         btnModeLibre.setStyle(cssButton);
+        btnModeLibre.setFont(FontController.getTexteFont());
+        
         btnModeProgression.setStyle(cssButton);
+        btnModeProgression.setFont(FontController.getTexteFont());
     }
 
     /**

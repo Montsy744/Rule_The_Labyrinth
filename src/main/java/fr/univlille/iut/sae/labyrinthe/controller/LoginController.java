@@ -3,7 +3,6 @@ package fr.univlille.iut.sae.labyrinthe.controller;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
 import fr.univlille.iut.sae.labyrinthe.model.PlayerLogin;
 import fr.univlille.iut.sae.labyrinthe.view.ChooseSkinView;
-import fr.univlille.iut.sae.labyrinthe.view.StartProgressiveView;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -30,13 +29,11 @@ public class LoginController {
     @FXML private Label title, connectTitle, pseudo;
     @FXML private Button btnGoHome, btnLogin;
 
-    private final String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
-                                      "-fx-font-size: 19px;" +
-                                      "-fx-background-color: #404F39;" +
-                                      "-fx-border-color: #000000;" +
-                                      "-fx-border-radius: 10px;" +
-                                      "-fx-border-width: 2px;" +
-                                      "-fx-text-fill: #FFFFFF;";
+    private String cssButton =  "-fx-background-color: #404F39;" +
+                                "-fx-border-color: #000000;" +
+                                "-fx-border-radius: 10px;" +
+                                "-fx-border-width: 2px;" + 
+                                "-fx-text-fill: #FFFFFF;";
 
     private final String cssBackground = "-fx-background-color: #0D0E0D;" +
                                 "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.jpg');" +
@@ -58,14 +55,25 @@ public class LoginController {
     private void initialize() {
         if (paneGeneral != null) paneGeneral.setStyle(cssBackground);
         if (btnGoHome != null) btnGoHome.setStyle(cssButton);
+        btnGoHome.setFont(FontController.getTexteFont());
+
         if (btnLogin != null) btnLogin.setStyle(cssButton);
+        btnLogin.setFont(FontController.getTexteFont());
+
         if (title != null) title.setStyle(cssTitre);
+        if (title != null) title.setFont(FontController.getTitleFont(36));
 
         if (lblMessage != null) lblMessage.setStyle(cssLabel);
+        if (lblMessage != null) lblMessage.setFont(FontController.getTexteFont());
+
         if (connectTitle != null) connectTitle.setStyle(cssLabel);
+        if (connectTitle != null) connectTitle.setFont(FontController.getTexteFont());
+
         if (pseudo != null) pseudo.setStyle(cssLabel);
+        if (pseudo != null) pseudo.setFont(FontController.getTexteFont());
 
         if (tfPseudo != null) tfPseudo.setStyle(cssTextField);
+        tfPseudo.setFont(FontController.getTexteFont());
 
         // Police personnalisée SourGummy sur le titre secondaire
         if (connectTitle != null) connectTitle.setFont(FontController.getSourGummy(30));

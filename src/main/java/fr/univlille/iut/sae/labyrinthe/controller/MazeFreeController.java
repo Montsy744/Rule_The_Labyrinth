@@ -453,11 +453,10 @@ public class MazeFreeController {
 
     /** Applique le style CSS aux composants de l'interface */
     public void ajoutCss() {
-        String cssButton = "-fx-font-size: 14px;" +
-                "-fx-background-color: #404F39;" +
-                "-fx-border-color: #68603B;" +
-                "-fx-text-fill: #ffffff;" +
-                "-fx-border-width: 2px;";
+        String cssButton = "-fx-background-color: #404F39;" +
+                            "-fx-border-color: #68603B;" +
+                            "-fx-text-fill: #ffffff;" +
+                            "-fx-border-width: 2px;";
 
         this.gameArea.setStyle(
                 "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
@@ -480,15 +479,29 @@ public class MazeFreeController {
                                 + "-fx-background-position: center;"
                                 + "-fx-background-size: cover;"
                                 + "-fx-padding: 10px 35px 10px 35px;  /* haut, droite, bas, gauche */");
+        statusLabel.setFont(FontController.getTexteFont());
+
 
         this.labelP.setStyle("-fx-text-fill: #ffffff;");
+        labelP.setFont(FontController.getTexteFont());
+
         this.labelX.setStyle("-fx-text-fill: #ffffff;");
+        labelX.setFont(FontController.getTexteFont());
+
         this.labelY.setStyle("-fx-text-fill: #ffffff;");
+        labelY.setFont(FontController.getTexteFont());
+
         this.checkWindowVueLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.checkVueMapLabel.setFont(FontController.getTexteFont());
+
         this.checkVueMapLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.checkWindowVueLabel.setFont(FontController.getTexteFont());
 
         this.btnGenerer.setStyle(cssButton);
+        btnGenerer.setFont(FontController.getTexteFont());
+        
         this.btnGoHome.setStyle(cssButton);
+        btnGoHome.setFont(FontController.getTexteFont());
     }
 
 }

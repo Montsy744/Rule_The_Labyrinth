@@ -29,9 +29,7 @@ public class NewProgressiveController {
     @FXML private BorderPane paneGeneral;
     @FXML private ComboBox<String> cbCharacters;
 
-    private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
-                                "-fx-font-size: 19px;" +
-                                "-fx-background-color: #404F39;" +
+    private String cssButton =  "-fx-background-color: #404F39;" +
                                 "-fx-border-color: #000000;" +
                                 "-fx-border-radius: 10px;" +
                                 "-fx-border-width: 2px;" + 
@@ -65,17 +63,28 @@ public class NewProgressiveController {
         paneGeneral.setStyle(cssBackground);
 
         btnConfirmer.setStyle(cssButton);
+        btnConfirmer.setFont(FontController.getTexteFont());
+
         btnGoHome.setStyle(cssButton);
+        btnGoHome.setFont(FontController.getTexteFont());
 
         title.setStyle(cssTitre);
+        title.setFont(FontController.getTitleFont(36));
 
         lblMessage.setStyle(cssLabel);
-        newGame.setStyle(cssLabel);
-        explication.setStyle(cssLabel);
-        pseudo.setStyle(cssLabel);
-        tfPseudo.setStyle(cssTextField);
+        lblMessage.setFont(FontController.getTexteFont());
 
-        newGame.setFont(FontController.getSourGummy(20));
+        newGame.setStyle(cssLabel);
+        newGame.setFont(FontController.getTexteFont());
+
+        explication.setStyle(cssLabel);
+        explication.setFont(FontController.getTexteFont());
+
+        pseudo.setStyle(cssLabel);
+        pseudo.setFont(FontController.getTexteFont());
+
+        tfPseudo.setStyle(cssTextField);
+        tfPseudo.setFont(FontController.getTexteFont());
     }
 
     /**

@@ -643,12 +643,12 @@ public class MazeProgressiveController {
 
     /** Applique le style CSS aux composants de l'interface. */
     public void ajoutCss() {
-        String cssButton = "-fx-font-size: 14px;" +
-                "-fx-background-color: #404F39;" +
-                "-fx-border-color: #68603B;" +
-                "-fx-text-fill: #ffffff;" +
-                "-fx-border-width: 2px;" + 
-                "-fx-effect: dropshadow(gaussian, #68603B, 10, 0, 0, 0);";
+        String cssButton =  "-fx-background-color: #404F39;" +
+                                "-fx-border-color: #000000;" +
+                                "-fx-border-radius: 10px;" +
+                                "-fx-border-width: 2px;" + 
+                                "-fx-text-fill: #FFFFFF;";
+
         String cssLabel = "-fx-text-fill: #ffffff";
 
         this.gameArea.setStyle(
@@ -664,19 +664,34 @@ public class MazeProgressiveController {
         this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
                 + "-fx-background-position: center;"
                 + "-fx-background-size: cover;");
+
         this.statusLabel.setStyle(cssLabel);
+        statusLabel.setFont(FontController.getTexteFont());
+
         this.easy.setStyle(cssLabel);
+        easy.setFont(FontController.getTexteFont());
         this.medium.setStyle(cssLabel);
+        medium.setFont(FontController.getTexteFont());
         this.hard.setStyle(cssLabel);
+        hard.setFont(FontController.getTexteFont());
         this.stepUn.setStyle(cssLabel);
+        stepUn.setFont(FontController.getTexteFont());
         this.stepDeux.setStyle(cssLabel);
+        stepDeux.setFont(FontController.getTexteFont());
         this.stepTrois.setStyle(cssLabel);
+        stepTrois.setFont(FontController.getTexteFont());
         this.stepQuatre.setStyle(cssLabel);
+        stepQuatre.setFont(FontController.getTexteFont());
         this.stepCinq.setStyle(cssLabel);
+        stepCinq.setFont(FontController.getTexteFont());
         this.stepSix.setStyle(cssLabel);
+        stepSix.setFont(FontController.getTexteFont());
         this.selectedLevelLabel.setStyle(cssLabel);
+        selectedLevelLabel.setFont(FontController.getTexteFont());
 
         this.btnChangeNiv.setStyle(cssButton);
+        btnChangeDiff.setFont(FontController.getTexteFont());
         this.btnGoHome.setStyle(cssButton);
+        btnGoHome.setFont(FontController.getTexteFont());
     }
 }

@@ -29,9 +29,7 @@ public class StartProgressiveController {
     @FXML
     private BorderPane backgroundPane;
 
-    private String cssButton =  "-fx-font-family : 'Comic Sans MS';" +
-                                "-fx-font-size: 19px;" +
-                                "-fx-background-color: #404F39;" +
+    private String cssButton =  "-fx-background-color: #404F39;" +
                                 "-fx-border-color: #000000;" +
                                 "-fx-border-radius: 10px;" +
                                 "-fx-border-width: 2px;" + 
@@ -63,11 +61,16 @@ public class StartProgressiveController {
         backgroundPane.setStyle(cssBackground);
 
         title.setStyle(cssTitre);
+        title.setFont(FontController.getTitleFont(36));
 
         pseudoLabel.setStyle(cssLabel);
+        pseudoLabel.setFont(FontController.getTexteFont());
 
         btnDeconnexion.setStyle(cssButton);
+        btnDeconnexion.setFont(FontController.getTexteFont());
+        
         btnLancerPartie.setStyle(cssButton);
+        btnLancerPartie.setFont(FontController.getTexteFont());
     }
 
     /**
