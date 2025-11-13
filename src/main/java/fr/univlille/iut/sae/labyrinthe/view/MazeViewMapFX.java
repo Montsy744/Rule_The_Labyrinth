@@ -147,7 +147,8 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                 int y = neighbor.getY();
                 if (x >= 0 && x < grid[0].length &&
                         y >= 0 && y < grid.length &&
-                        grid[y][x].getType().equals(Cellule.PATH_TYPE) &&
+                        (grid[y][x].getType().equals(Cellule.PATH_TYPE) || 
+                        grid[y][x].getType().equals(Cellule.END_TYPE)) &&
                         !grid[y][x].isMarqued()) {
                     grid[y][x].setMarqued(true);
                     pile.push(neighbor);
