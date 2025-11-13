@@ -99,6 +99,10 @@ public class AudioPlayer {
         return filename.contains("/");
     }
 
+    /**
+     * Joue aléatoirement un des fichiers "FactX.mp3" présents dans le dossier
+     * "/fr/univlille/iut/sae/labyrinthe/audio/facts".
+     */
     public void playRandomFact() {
         Random random = new Random();
 
@@ -109,7 +113,13 @@ public class AudioPlayer {
 
         play(randomFactFiles.get(random.nextInt(randomFactFiles.size())));
     }
-
+    
+    /**
+     * Compte le nombre de fichiers présents dans le dossier
+     * "/fr/univlille/iut/sae/labyrinthe/audio/facts".
+     *
+     * @return Le nombre total de fichiers dans le dossier.
+     */
     private int getNbFacts(){
         int nbFacts = 0;
         File folder = new File("/fr/univlille/iut/sae/labyrinthe/audio/facts");
