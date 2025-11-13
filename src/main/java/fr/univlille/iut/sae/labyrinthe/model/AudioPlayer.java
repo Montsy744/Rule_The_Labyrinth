@@ -4,8 +4,14 @@ import javazoom.jl.player.Player;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.stream.Stream;
 
 /**
  * Classe permettant de lire des fichiers audio au format MP3.
@@ -26,22 +32,21 @@ public class AudioPlayer {
      * @param filePath Le chemin du fichier MP3 à lire.
      */
     public void play(String filePath) {
-        stop(); // Arrête un éventuel son déjà en cours
+        stop(); 
 
-        if(!isPath(filePath)){
-            filePath = "/fr/univlille/iut/sae/labyrinthe/audio/facts/" + filePath;
+        String finalPath; // Obligé sinon problème avec la lambda
+        if (!isPath(filePath)) {
+            finalPath = "/fr/univlille/iut/sae/labyrinthe/audio/facts/" + filePath;
+        } else {
+            finalPath = filePath;
         }
-
-        String pathToUse = filePath; // Il faut une variable non modifiée pour la lambda en dessous
 
         playbackThread = new Thread(() -> {
             try {
-                FileInputStream fis = new FileInputStream(pathToUse);
-                BufferedInputStream bis = new BufferedInputStream(fis);
+                java.io.InputStream is = getClass().getResourceAsStream(finalPath);
+                BufferedInputStream bis = new BufferedInputStream(is);
                 player = new Player(bis);
-
                 player.play();
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -62,8 +67,8 @@ public class AudioPlayer {
         playbackThread = new Thread(() -> {
             try {
                 while (looping) {
-                    FileInputStream fis = new FileInputStream(filePath);
-                    BufferedInputStream bis = new BufferedInputStream(fis);
+                    java.io.InputStream is = getClass().getResourceAsStream(filePath);
+                    BufferedInputStream bis = new BufferedInputStream(is);
                     player = new Player(bis);
                     player.play();
                 }
@@ -107,35 +112,39 @@ public class AudioPlayer {
         Random random = new Random();
 
         ArrayList<String> randomFactFiles = new ArrayList<>();
+
         for(int i = 1; i <= getNbFacts(); i++ ){
             randomFactFiles.add("Fact" + i + ".mp3");
         }
 
         play(randomFactFiles.get(random.nextInt(randomFactFiles.size())));
     }
-    
+
     /**
      * Compte le nombre de fichiers présents dans le dossier
      * "/fr/univlille/iut/sae/labyrinthe/audio/facts".
      *
      * @return Le nombre total de fichiers dans le dossier.
      */
-    private int getNbFacts(){
-        int nbFacts = 0;
-        File folder = new File("/fr/univlille/iut/sae/labyrinthe/audio/facts");
+    private int getNbFacts() {
 
-        if (!folder.isDirectory()) {
-            return nbFacts;
+        java.net.URL url = getClass().getResource("/fr/univlille/iut/sae/labyrinthe/audio/facts");
+
+        Path folder;
+        try {
+            folder = Paths.get(url.toURI());
+        } catch (URISyntaxException e) {
+            System.out.println("Erreur get Nb facts" + e.getMessage());
+            return 0;
         }
-       
-        // Récupère tous les fichiers (et dossiers) dans le dossier
-        File[] files = folder.listFiles();
         
-        for (File f : files) {
-            if (f.isFile()) {  // On vérifie que ce n'est pas un dossier
-                nbFacts++;
-            }
+        if (!Files.isDirectory(folder)) return 0;
+
+        try (Stream<Path> files = Files.list(folder)) {
+            return (int) files.filter(Files::isRegularFile).count();
+        } catch (IOException e) {
+            System.out.println("Erreur pour obtenir le nombre de facts : " + e.getMessage());
+            return 0;
         }
-        return nbFacts;
     }
 }
