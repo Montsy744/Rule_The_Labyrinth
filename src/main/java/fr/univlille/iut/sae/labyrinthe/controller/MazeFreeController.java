@@ -146,7 +146,7 @@ public class MazeFreeController {
                 tryMove(-1, 0, this.isVueWindow);
             } else if (code == KeyCode.D || code == KeyCode.RIGHT) {
                 tryMove(1, 0, this.isVueWindow);
-            } else if (code == KeyCode.F ) {
+            } else if (code == KeyCode.F) {
                 audioPlayer.playRandomFact();
             } else {
                 return;
@@ -461,9 +461,9 @@ public class MazeFreeController {
     /** Applique le style CSS aux composants de l'interface */
     public void ajoutCss() {
         String cssButton = "-fx-background-color: #404F39;" +
-                            "-fx-border-color: #68603B;" +
-                            "-fx-text-fill: #ffffff;" +
-                            "-fx-border-width: 2px;";
+                "-fx-border-color: #68603B;" +
+                "-fx-text-fill: #ffffff;" +
+                "-fx-border-width: 2px;";
 
         this.gameArea.setStyle(
                 "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
@@ -482,12 +482,8 @@ public class MazeFreeController {
                 + "-fx-background-size: cover;");
 
         this.statusLabel.setStyle("-fx-text-fill: #ffffff;"
-                                + "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parcheminTexte.png');"
-                                + "-fx-background-position: center;"
-                                + "-fx-background-size: cover;"
-                                + "-fx-padding: 10px 35px 10px 35px;  /* haut, droite, bas, gauche */");
+                + "-fx-padding: 10px 35px 10px 35px;  /* haut, droite, bas, gauche */");
         statusLabel.setFont(FontController.getTexteFont());
-
 
         this.labelP.setStyle("-fx-text-fill: #ffffff;");
         labelP.setFont(FontController.getTexteFont());
@@ -506,7 +502,7 @@ public class MazeFreeController {
 
         this.btnGenerer.setStyle(cssButton);
         btnGenerer.setFont(FontController.getTexteFont());
-        
+
         this.btnGoHome.setStyle(cssButton);
         btnGoHome.setFont(FontController.getTexteFont());
     }

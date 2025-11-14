@@ -15,10 +15,10 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
     private final Maze model;
     private static final double TAILLE_CELLULE = 10.0;
     private double coef_taille;
-    private final Image wallImage;
-    private final Image playerImage;
-    private final Image doorImage;
-    private final Image mistImage;
+    private Image wallImage;
+    private Image playerImage;
+    private Image doorImage;
+    private Image mistImage;
 
     private final ImageLoader imageLoader = new ImageLoader();
 
@@ -35,7 +35,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
 
         // Charger les images
         this.wallImage   = imageLoader.getImage("wall.png");
-        this.playerImage = imageLoader.getImage("player.png");
+        this.playerImage = imageLoader.getImage("player1.png");
         this.doorImage   = imageLoader.getImage("door.png");
         this.mistImage   = imageLoader.getImage("brume.png");
 
@@ -97,11 +97,10 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
                     double joueurTaille = tailleCellule * 0.75;
-                    if (playerImage != null) {
-                        gc.drawImage(playerImage, posX,
-                                posY,
-                                tailleCellule,
-                                tailleCellule);
+                    String playerImagePath = model.getPlayer().getCharacterImage();
+                    if (playerImagePath != null) {
+                        playerImage = imageLoader.getImage(playerImagePath);
+                        gc.drawImage(playerImage, posX, posY, tailleCellule, tailleCellule);
                     } else {
                         gc.setFill(Color.web("#0D4C2B"));
                         gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,

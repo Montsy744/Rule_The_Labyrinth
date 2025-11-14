@@ -61,7 +61,7 @@
       
                                                               <VBox alignment="CENTER" spacing="20.0">
                                           <children>
-                                              <Button fx:id="btnChangeNiv" onAction="#changeNiveau" text="Changer de niveau" />
+                                              <Button fx:id="btnChangeNiv" onAction="#changeNiveau" text="Appliquer" />
                                           </children>
                                       </VBox>
       
