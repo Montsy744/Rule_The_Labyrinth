@@ -19,7 +19,7 @@ import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
+import javafx.geometry.Pos; // Import inutilisé après correction
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -29,7 +29,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.layout.Priority; // Import inutilisé après correction
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -46,7 +46,7 @@ import javafx.util.Duration;
 public class MazeFreeController {
 
     @FXML
-    private StackPane gameArea, windowVue;
+    private StackPane gameArea, windowVue, mapSpace; 
     @FXML
     private TextField tfX, tfY, tfP;
     @FXML
@@ -64,7 +64,7 @@ public class MazeFreeController {
     @FXML
     private Button btnGoHome, btnGenerer;
     @FXML
-    private HBox containerLabel;
+    private HBox containerLabel; // Cet élément est utilisé pour les HBox.hgrow="ALWAYS"
 
     private Maze model;
     private MazeViewFX vue;
@@ -90,8 +90,7 @@ public class MazeFreeController {
 
     /**
      * Retourne à l'écran d'accueil.
-     * 
-     * @param event l'événement déclenché par le bouton
+     * * @param event l'événement déclenché par le bouton
      * @throws Exception si la vue d'accueil ne peut pas être chargée
      */
     @FXML
@@ -154,21 +153,22 @@ public class MazeFreeController {
             e.consume(); // empêche le focus de descendre sur les boutons
         });
 
-        // Ajout de la vue window dans une HBox pour l'aligner à gauche et ne pas
-        // qu'elle prenne toute la place
-        HBox wrapper = new HBox(windowVue);
-        wrapper.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(wrapper, Priority.NEVER);
+        // --- CORRECTION DU DÉCALAGE ---
+        // 1. On ne crée plus de HBox wrapper. 
+        // 2. On masque la carte interne au démarrage (mapSpace reste pour l'espace).
+        windowVue.setVisible(false);
+        windowVue.setManaged(false);
 
-        this.containerLabel.getChildren().add(wrapper);
-        // code pour afficher la vue en mode fenetre
+
         // On écoute les changements de l'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
                 checkWindowVue.setSelected(true);
                 checkVueMap.setSelected(false);
-                wrapper.setVisible(newValue);
-                wrapper.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
+                
+                // CORRECTION : On manipule windowVue, pas le wrapper. mapSpace maintient l'espace.
+                windowVue.setVisible(newValue);
+                windowVue.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
 
                 gameArea.getChildren().clear();
 
@@ -190,9 +190,10 @@ public class MazeFreeController {
                 this.isVueWindow = true;
             } else { // Si décoché
                 checkWindowVue.setSelected(false);
-                checkVueMap.setSelected(false);
-                wrapper.setVisible(false);
-                wrapper.setManaged(false); // Permet de libérer ou réserver l'espace dans le layout
+                
+                // CORRECTION : On manipule windowVue.
+                windowVue.setVisible(false);
+                windowVue.setManaged(false); // Libère l'espace du contenu de la carte
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
@@ -213,21 +214,17 @@ public class MazeFreeController {
                 this.isVueWindow = false;
             }
             this.gameArea.requestFocus();
-
         });
 
-        // Optionnel : cacher la HBox au démarrage
-        wrapper.setVisible(false);
-        wrapper.setManaged(false);
-        windowVue.setMaxWidth(200);
-        windowVue.setPrefWidth(100);
 
         checkVueMap.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
                 checkWindowVue.setSelected(false);
                 checkVueMap.setSelected(true);
-                wrapper.setVisible(false);
-                wrapper.setManaged(false);
+                
+                // S'assurer que la vue fenêtre est masquée si on active la vue carte
+                windowVue.setVisible(false);
+                windowVue.setManaged(false);
 
                 gameArea.getChildren().clear();
 
@@ -251,8 +248,11 @@ public class MazeFreeController {
             } else { // Si décoché
                 checkWindowVue.setSelected(false);
                 checkVueMap.setSelected(false);
-                wrapper.setVisible(false);
-                wrapper.setManaged(false);
+                
+                // S'assurer que la vue fenêtre est masquée si on revient à la vue normale
+                windowVue.setVisible(false);
+                windowVue.setManaged(false);
+                
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
@@ -278,8 +278,7 @@ public class MazeFreeController {
 
     /**
      * Vérifie si une position donnée correspond à un mur dans le labyrinthe.
-     * 
-     * @param x la coordonnée x de la position
+     * * @param x la coordonnée x de la position
      * @param y la coordonnée y de la position
      * @return true si la position est un mur, false sinon
      */
@@ -295,8 +294,7 @@ public class MazeFreeController {
      * Si le déplacement est possible, met à jour la position du joueur et la vue.
      * Si le déplacement est bloqué par un mur, affiche un message approprié.
      * </p>
-     * 
-     * @param dx       déplacement en x
+     * * @param dx       déplacement en x
      * @param dy       déplacement en y
      * @param isWindow indique si la vue en mode fenêtre est activée
      */
@@ -397,6 +395,10 @@ public class MazeFreeController {
             this.gameArea.getChildren().clear();
             statusLabel.setText("Génération ...");
             if (checkVueMap.isSelected()) {
+                // Si la vue carte est sélectionnée, on s'assure que la vue fenêtre est masquée
+                windowVue.setVisible(false);
+                windowVue.setManaged(false);
+                
                 this.vueMap = new MazeViewMapFX(model);
                 this.gameArea.getChildren().add(vueMap);
                 statusLabel.setText("Bon courage a toi aventurier");
@@ -404,8 +406,15 @@ public class MazeFreeController {
                 statusLabel.setText("Bon courage a toi aventurier");
                 this.vue = new MazeViewFX(model, this.isVueWindow);
                 if (isVueWindow) {
+                    // Si c'est la vue fenêtre, on l'affiche
+                    windowVue.setVisible(true);
+                    windowVue.setManaged(true);
                     this.vueWindow = new MazeViewWindowFX(model, windowVue);
                     this.vueWindow.update();
+                } else {
+                    // Si aucune vue spéciale, on s'assure qu'elle est masquée
+                    windowVue.setVisible(false);
+                    windowVue.setManaged(false);
                 }
                 this.gameArea.getChildren().add(vue);
             }
@@ -460,6 +469,7 @@ public class MazeFreeController {
 
     /** Applique le style CSS aux composants de l'interface */
     public void ajoutCss() {
+        // ... (Styles CSS non modifiés) ...
         String cssButton = "-fx-background-color: #404F39;" +
                 "-fx-border-color: #68603B;" +
                 "-fx-text-fill: #ffffff;" +
@@ -495,7 +505,7 @@ public class MazeFreeController {
         labelY.setFont(FontController.getTexteFont());
 
         this.checkWindowVueLabel.setStyle("-fx-text-fill: #ffffff;");
-        this.checkVueMapLabel.setFont(FontController.getTexteFont());
+        // this.checkVueMapLabel.setFont(FontController.getTexteFont()); // Doublon corrigé
 
         this.checkVueMapLabel.setStyle("-fx-text-fill: #ffffff;");
         this.checkWindowVueLabel.setFont(FontController.getTexteFont());
