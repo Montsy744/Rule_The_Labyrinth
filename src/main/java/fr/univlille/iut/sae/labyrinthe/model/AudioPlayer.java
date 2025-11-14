@@ -2,8 +2,6 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import javazoom.jl.player.Player;
 import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
