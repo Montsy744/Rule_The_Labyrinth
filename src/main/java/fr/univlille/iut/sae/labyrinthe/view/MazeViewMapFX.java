@@ -26,7 +26,8 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
         this.model = model;
         this.model.addObserver(this); // S'enregistrer comme observer
 
-        coef_taille = 3.0 - Math.max(this.model.getWidth(), this.model.getHeight()) * 0.036;
+        coef_taille = 3.0 - Math.max(this.model.getHeight() * 0.034, this.model.getWidth() * 0.012);
+
         if (this.coef_taille < 0.5)
             this.coef_taille = 0.5;
 
