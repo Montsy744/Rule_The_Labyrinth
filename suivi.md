@@ -177,6 +177,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 - **Valentino Paganin :**
   - Création d'une classe pour récupérer les images + facilement
   - Résolution d'un bug mineur avec l'affichage de la map (fin invisible)
+  - Modification de la classe pour joeur des fichiers audio (fonctionnelle désormais)
 
 - **Martin Morenville :**
   - v1 du code pour choisir son perso
