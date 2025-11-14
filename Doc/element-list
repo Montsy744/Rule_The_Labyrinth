@@ -1,4 +1,6 @@
 fr.univlille.iut.sae.labyrinthe
 fr.univlille.iut.sae.labyrinthe.controller
 fr.univlille.iut.sae.labyrinthe.model
+fr.univlille.iut.sae.labyrinthe.model.cellule
+fr.univlille.iut.sae.labyrinthe.model.item_obstacle
 fr.univlille.iut.sae.labyrinthe.view
