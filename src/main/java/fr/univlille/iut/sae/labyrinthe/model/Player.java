@@ -2,7 +2,12 @@ package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.io.Serializable;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ItemType;
 
 
 /**
@@ -18,6 +23,7 @@ public class Player implements Serializable{
     private Progress prog;
     private HashMap<Step,Boolean> historique;
     private String characterImage;
+    private Set<ItemType> inventory;
 
     private Maze maze; // Référence au labyrinthe
 
@@ -33,6 +39,7 @@ public class Player implements Serializable{
         this.username = username;
         this.pos = new Position(0, 0);
         this.historique = new HashMap<>();
+        this.inventory = new HashSet<>();
     }
 
     /**
@@ -162,6 +169,38 @@ public class Player implements Serializable{
      */
     public void setCharacterImage(String characterImage) {
         this.characterImage = characterImage;
+    }
+
+    /**
+     * Ajoute un objet à l’inventaire du joueur.
+     * L’item est marqué comme collecté et son type est stocké.
+     *
+     * @param item l’item à récupérer
+     */
+    public void collectItem(Item item) {
+        inventory.add(item.getType());
+        item.setCollected(true);
+        System.out.println("Item collecté : " + item.getType().getName());
+    }
+
+    /**
+     * Vérifie si un type d’item est présent dans l’inventaire.
+     *
+     * @param type le type d’item recherché
+     * @return true si l’inventaire contient ce type, false sinon
+     */
+    public boolean hasItem(ItemType type) {
+        return inventory.contains(type);
+    }
+
+    /**
+     * Retourne une copie de l’inventaire du joueur.
+     * Permet d’éviter la modification directe de l’inventaire interne.
+     *
+     * @return un ensemble contenant les types d’items collectés
+     */
+    public Set<ItemType> getInventory() {
+        return new HashSet<>(inventory);
     }
 
 }
