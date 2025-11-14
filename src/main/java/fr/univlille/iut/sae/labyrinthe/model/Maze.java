@@ -6,6 +6,8 @@ import java.util.Stack;
 
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Obstacle;
 import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
 
 /**
@@ -51,6 +53,9 @@ public class Maze implements MazeObservable {
     /** Type de génération utilisé. */
     private GenerationType generationType;
 
+    private List<Item> items;        
+    private List<Obstacle> obstacles;
+
     /**
      * Constructeur principal permettant de générer un labyrinthe complet selon un type de génération choisi.
      *
@@ -66,6 +71,9 @@ public class Maze implements MazeObservable {
 
         //sassurer que le maze soit bien implenter au joueur pour les notify 
         this.player.setMaze(this);
+
+        this.items = new ArrayList<>();
+        this.obstacles = new ArrayList<>();
 
         this.generationType = type;
         this.grid = new Cellule[height][width];
