@@ -333,7 +333,10 @@ public class MazeProgressiveController {
      * Active la vue fenêtrée pour l'étape correspondante.
      */
     private void enableWindowView() {
-        if (windowVue == null || gameArea == null || model == null) return;
+        if (gameArea == null || model == null) return;
+        if (windowVue == null) {
+            windowVue = new StackPane();
+        }
         windowVue.setVisible(true);
         windowVue.setManaged(true);
 
@@ -351,9 +354,11 @@ public class MazeProgressiveController {
      * Désactive la vue fenêtrée.
      */
     private void disableWindowView() {
-        if (windowVue == null || gameArea == null || model == null) return;
-        windowVue.setVisible(false);
-        windowVue.setManaged(false);
+        if (gameArea == null || model == null) return;
+        if (windowVue != null) {
+            windowVue.setVisible(false);
+            windowVue.setManaged(false);
+        }
 
         this.vue = new MazeViewFX(model);
         this.gameArea.getChildren().setAll(vue);
@@ -393,7 +398,10 @@ public class MazeProgressiveController {
             if (statusLabel != null) statusLabel.setText("GAGNÉ !");
 
             PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
-            delay.setOnFinished(e -> {
+
+            java.util.concurrent.atomic.AtomicBoolean finished = new java.util.concurrent.atomic.AtomicBoolean(false);
+
+            Runnable finishAction = () -> {
                 if (statusLabel != null) statusLabel.setText("");
                 if (player != null && player.getHistorique() != null) {
                     player.getHistorique().put(currentStep, true);
@@ -407,10 +415,31 @@ public class MazeProgressiveController {
                 }
 
                 genererNewMaze();
-                gameArea.setFocusTraversable(true);
-                gameArea.requestFocus();
+                if (gameArea != null) {
+                    gameArea.setFocusTraversable(true);
+                    gameArea.requestFocus();
+                }
+            };
+
+            delay.setOnFinished(e -> {
+                if (finished.compareAndSet(false, true)) {
+                    finishAction.run();
+                }
             });
+
             delay.play();
+            new Thread(() -> {
+                try {
+                    Thread.sleep(1600);
+                } catch (InterruptedException ignored) {}
+                try {
+                    javafx.application.Platform.runLater(() -> {
+                        if (finished.compareAndSet(false, true)) {
+                            finishAction.run();
+                        }
+                    });
+                } catch (Exception ignored) {}
+            }).start();
         }
     }
 
@@ -651,49 +680,46 @@ public class MazeProgressiveController {
 
         String cssLabel = "-fx-text-fill: #ffffff";
 
-        this.gameArea.setStyle(
-                "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
-                        + "-fx-background-position: center;"
-                        + "-fx-background-size: cover;"
-                        + "-fx-border-radius : 10px;");
-        this.conrolPane
-                .setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
-                        + "-fx-background-position: center;"
-                        + "-fx-background-size: cover;"
-                        + "-fx-border-radius : 10px;");
-        this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
-                + "-fx-background-position: center;"
-                + "-fx-background-size: cover;");
+        if (this.gameArea != null) {
+            this.gameArea.setStyle(
+                    "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternSheika.png');"
+                            + "-fx-background-position: center;"
+                            + "-fx-background-size: cover;"
+                            + "-fx-border-radius : 10px;");
+        }
 
-        this.statusLabel.setStyle(cssLabel);
-        statusLabel.setFont(FontController.getTexteFont());
+        if (this.conrolPane != null) {
+            this.conrolPane.setStyle("-fx-background-image: url('/fr/univille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
+                    + "-fx-background-position: center;"
+                    + "-fx-background-size: cover;"
+                    + "-fx-border-radius : 10px;");
+        }
 
-        this.easy.setStyle(cssLabel);
-        easy.setFont(FontController.getTexteFont(12));
-        this.medium.setStyle(cssLabel);
-        medium.setFont(FontController.getTexteFont(12));
-        this.hard.setStyle(cssLabel);
-        hard.setFont(FontController.getTexteFont(12));
-        
-        this.stepUn.setStyle(cssLabel);
-        stepUn.setFont(FontController.getTexteFont(12));
-        this.stepDeux.setStyle(cssLabel);
-        stepDeux.setFont(FontController.getTexteFont(12));
-        this.stepTrois.setStyle(cssLabel);
-        stepTrois.setFont(FontController.getTexteFont(12));
-        this.stepQuatre.setStyle(cssLabel);
-        stepQuatre.setFont(FontController.getTexteFont(12));
-        this.stepCinq.setStyle(cssLabel);
-        stepCinq.setFont(FontController.getTexteFont(12));
-        this.stepSix.setStyle(cssLabel);
-        stepSix.setFont(FontController.getTexteFont(12));
+        if (this.windowVue != null) {
+            this.windowVue.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/parchemin.png');"
+                    + "-fx-background-position: center;"
+                    + "-fx-background-size: cover;");
+        }
 
-        this.selectedLevelLabel.setStyle(cssLabel);
-        selectedLevelLabel.setFont(FontController.getTexteFont());
+        if (this.statusLabel != null) {
+            this.statusLabel.setStyle(cssLabel);
+            try { this.statusLabel.setFont(FontController.getTexteFont()); } catch (Exception ignored) {}
+        }
 
-        this.btnChangeNiv.setStyle(cssButton);
-        btnChangeNiv.setFont(FontController.getTexteFont());
-        this.btnGoHome.setStyle(cssButton);
-        btnGoHome.setFont(FontController.getTexteFont());
+        if (this.easy != null) { this.easy.setStyle(cssLabel); try { easy.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.medium != null) { this.medium.setStyle(cssLabel); try { medium.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.hard != null) { this.hard.setStyle(cssLabel); try { hard.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+
+        if (this.stepUn != null) { this.stepUn.setStyle(cssLabel); try { stepUn.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.stepDeux != null) { this.stepDeux.setStyle(cssLabel); try { stepDeux.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.stepTrois != null) { this.stepTrois.setStyle(cssLabel); try { stepTrois.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.stepQuatre != null) { this.stepQuatre.setStyle(cssLabel); try { stepQuatre.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.stepCinq != null) { this.stepCinq.setStyle(cssLabel); try { stepCinq.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+        if (this.stepSix != null) { this.stepSix.setStyle(cssLabel); try { stepSix.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
+
+        if (this.selectedLevelLabel != null) { this.selectedLevelLabel.setStyle(cssLabel); try { selectedLevelLabel.setFont(FontController.getTexteFont()); } catch (Exception ignored) {} }
+
+        if (this.btnChangeNiv != null) { this.btnChangeNiv.setStyle(cssButton); try { btnChangeNiv.setFont(FontController.getTexteFont()); } catch (Exception ignored) {} }
+        if (this.btnGoHome != null) { this.btnGoHome.setStyle(cssButton); try { btnGoHome.setFont(FontController.getTexteFont()); } catch (Exception ignored) {} }
     }
 }
