@@ -252,7 +252,7 @@ public class MazeGenerator {
      * @param p position de base
      * @return ArrayList des neighbors
      */
-    private static ArrayList<Position> getNeighborhood(Position p) {
+    public static ArrayList<Position> getNeighborhood(Position p) {
         ArrayList<Position> neighbors = new ArrayList<>();
         neighbors.add(new Position(p.getX() - 1, p.getY()));
         neighbors.add(new Position(p.getX() + 1, p.getY()));
@@ -268,7 +268,7 @@ public class MazeGenerator {
      * @param p           position donnée
      * @return boolean 
      */
-    private static boolean isInBound(Cellule[][] grid, Position p) {
+    public static boolean isInBound(Cellule[][] grid, Position p) {
         return p.getX() >= 0 && p.getX() < grid[0].length &&
                 p.getY() >= 0 && p.getY() < grid.length;
     }

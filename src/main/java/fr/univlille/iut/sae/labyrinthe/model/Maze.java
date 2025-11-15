@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.Set;
 import java.util.Stack;
 
@@ -398,7 +400,43 @@ public class Maze implements MazeObservable {
         }
     }
 
-    private Set<Position> getReachableCells(Position start, Set<ItemType> inventory) {}
+    /**
+     * Trouve toutes les cellules accessibles depuis une position de départ
+     * sans traverser d'obstacles non franchissables
+     */
+    private Set<Position> getReachableCells(Position start, Set<ItemType> inventory) {
+        Set<Position> reachable = new HashSet<>();
+        Queue<Position> queue = new LinkedList<>();
+        queue.add(start);
+        reachable.add(start);
+        
+        while (!queue.isEmpty()) {
+            Position current = queue.poll();
+            
+            // Vérifier les 4 directions
+            for (Position neighbor : MazeGenerator.getNeighborhood(current)) {
+                if (reachable.contains(neighbor)) continue;
+                if (!MazeGenerator.isInBound(this.grid, neighbor)) continue;
+                
+                // Vérifier si c'est un mur
+                if (grid[neighbor.getY()][neighbor.getX()].getType().equals(Cellule.WALL_TYPE)) {
+                    continue;
+                }
+                
+                // Vérifier s'il y a un obstacle
+                Obstacle obstacle = getObstacleAt(neighbor);
+                if (obstacle != null && !inventory.contains(obstacle.getType().getRequiredItem())) {
+                    continue; // Obstacle infranchissable
+                }
+                
+                reachable.add(neighbor);
+                queue.add(neighbor);
+            }
+        }
+        
+        return reachable;
+    }
+    
     private Position findRandomAccessiblePosition(Set<Position> reachable) {}
     private Position findStrategicObstaclePosition(Set<Position> reachable) {}
 
