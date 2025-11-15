@@ -3,9 +3,11 @@ package fr.univlille.iut.sae.labyrinthe.model;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.Random;
 import java.util.Set;
@@ -461,6 +463,66 @@ public class Maze implements MazeObservable {
         return validPositions.get(new Random().nextInt(validPositions.size()));
     }
     
-    private Position findStrategicObstaclePosition(Set<Position> reachable) {}
+    /**
+     * Trouve une position stratégique pour un obstacle sur le chemin vers la sortie
+     */
+    private Position findStrategicObstaclePosition(Set<Position> reachable) {
+        // Trouver le chemin le plus court vers la sortie
+        List<Position> pathToExit = findShortestPath(
+            new Position(player.getX(), player.getY()),
+            endPosition,
+            reachable
+        );
+        
+        if (pathToExit == null || pathToExit.size() < 5) {
+            return null; // Chemin trop court
+        }
+        
+        // Prendre une position au milieu du chemin
+        Random random = new Random();
+        int minIndex = pathToExit.size() / 3;
+        int maxIndex = 2 * pathToExit.size() / 3;
+        int index = minIndex + random.nextInt(maxIndex - minIndex);
+        
+        return pathToExit.get(index);
+    }
+    
+    /**
+     * Trouve le plus court chemin entre deux positions (BFS)
+     */
+    private List<Position> findShortestPath(Position start, Position end, Set<Position> reachable) {
+        Map<Position, Position> parent = new HashMap<>();
+        Queue<Position> queue = new LinkedList<>();
+        Set<Position> visited = new HashSet<>();
+        
+        queue.add(start);
+        visited.add(start);
+        parent.put(start, null);
+        
+        while (!queue.isEmpty()) {
+            Position current = queue.poll();
+            
+            if (current.equals(end)) {
+                // Reconstruire le chemin
+                List<Position> path = new ArrayList<>();
+                Position p = end;
+                while (p != null) {
+                    path.add(0, p);
+                    p = parent.get(p);
+                }
+                return path;
+            }
+            
+            for (Position neighbor : getNeighbors(current)) {
+                if (!visited.contains(neighbor) && reachable.contains(neighbor)) {
+                    visited.add(neighbor);
+                    parent.put(neighbor, current);
+                    queue.add(neighbor);
+                }
+            }
+        }
+        
+        return null; // Pas de chemin trouvé
+    }
 
 }
