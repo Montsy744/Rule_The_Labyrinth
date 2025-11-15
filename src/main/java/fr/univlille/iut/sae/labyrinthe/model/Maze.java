@@ -513,7 +513,7 @@ public class Maze implements MazeObservable {
                 return path;
             }
             
-            for (Position neighbor : getNeighbors(current)) {
+            for (Position neighbor : MazeGenerator.getNeighborhood(current)) {
                 if (!visited.contains(neighbor) && reachable.contains(neighbor)) {
                     visited.add(neighbor);
                     parent.put(neighbor, current);
@@ -526,3 +526,4 @@ public class Maze implements MazeObservable {
     }
 
 }
+
