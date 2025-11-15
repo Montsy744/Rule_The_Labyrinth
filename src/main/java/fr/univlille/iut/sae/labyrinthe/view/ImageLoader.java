@@ -68,6 +68,8 @@ public class ImageLoader {
     private String ifIsOtherPackageFileChangeFileName(String filename){
         if (filename.contains("player")) {
             return "player/" + filename;
+        } else if (filename.contains("door")){
+            return "door/" + filename;
         }
         return filename;
     }
