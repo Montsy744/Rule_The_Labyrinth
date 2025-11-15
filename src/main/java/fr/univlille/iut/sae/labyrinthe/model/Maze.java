@@ -288,5 +288,57 @@ public class Maze implements MazeObservable {
         return false;
     }
 
-    
+    /**
+     * Retourne l’objet {@link Item} présent à une position donnée.
+     * <p>
+     * La méthode parcourt la liste des items et renvoie celui qui :
+     * - n’a pas encore été ramassé,
+     * - possède la même position que celle fournie.
+     * </p>
+     *
+     * @param pos la position à vérifier
+     * @return l’item à cette position, ou {@code null} s’il n’y en a pas
+     */
+    public Item getItemAt(Position pos) {
+        for (Item item : items) {
+            if (!item.isCollected() && item.getPosition().equals(pos)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Retourne l’obstacle présent à une position donnée.
+     * <p>
+     * La méthode parcourt la liste des obstacles et renvoie celui dont
+     * la position correspond exactement à celle fournie.
+     * </p>
+     *
+     * @param pos la position à vérifier
+     * @return l’obstacle situé à cette position, ou {@code null} s’il n’y en a pas
+     */
+    public Obstacle getObstacleAt(Position pos) {
+        for (Obstacle obstacle : obstacles) {
+            if (obstacle.getPosition().equals(pos)) {
+                return obstacle;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Renvoie la liste complète des items présents dans le labyrinthe.
+     *
+     * @return une liste contenant tous les items
+     */
+    public List<Item> getItems() { return items; }
+
+    /**
+     * Renvoie la liste complète des obstacles présents dans le labyrinthe.
+     *
+     * @return une liste contenant tous les obstacles
+     */
+    public List<Obstacle> getObstacles() { return obstacles; }
+
 }
