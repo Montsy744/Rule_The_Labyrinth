@@ -1,13 +1,19 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Stack;
 
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ItemType;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Obstacle;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ObstacleType;
 import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
 
 /**
@@ -112,6 +118,7 @@ public class Maze implements MazeObservable {
                 this.grid[this.endPosition.getY()][this.endPosition.getX()] = CelluleFactory.END;
                 this.centPercentWall = MazeGenerator.getAllWalls(this.grid);
                 this.grid = MazeGenerator.gerePercentWall(this.grid, this.centPercentWall, this.percentWall);
+                placeItemsAndObstacles();
                 break;
 
             case NOGENERATION:
@@ -340,5 +347,59 @@ public class Maze implements MazeObservable {
      * @return une liste contenant tous les obstacles
      */
     public List<Obstacle> getObstacles() { return obstacles; }
+
+    /**
+     * Place les items et obstacles de manière à garantir qu'on peut toujours progresser
+     * SEULEMENT pour les labyrinthes de 50x50
+     */
+    private void placeItemsAndObstacles() {
+        // Vérifier si le labyrinthe est assez grand pour les obstacles
+        if (this.width < 50 || this.height < 50) {
+            return; // Pas d'obstacles pour les petits labyrinthes
+        }
+        
+        // Sélectionner 3 types d'obstacles aléatoires parmi les 6 disponibles
+        List<ObstacleType> availableObstacles = new ArrayList<>(Arrays.asList(ObstacleType.values()));
+        Collections.shuffle(availableObstacles);
+        List<ObstacleType> selectedObstacles = availableObstacles.subList(0, 3);
+        
+        
+        Set<ItemType> simulatedInventory = new HashSet<>();
+        
+        for (ObstacleType obstacleType : selectedObstacles) {
+            ItemType itemType = obstacleType.getRequiredItem();
+            
+            // Trouver les cellules accessibles actuellement
+            Set<Position> reachable = getReachableCells(
+                new Position(player.getX(), player.getY()),
+                simulatedInventory
+            );
+            
+            // Placer l'item dans une zone accessible
+            Position itemPos = findRandomAccessiblePosition(reachable);
+            if (itemPos != null) {
+                items.add(new Item(itemType, itemPos));
+                
+                // Simuler la collecte de l'item
+                simulatedInventory.add(itemType);
+                
+                // Recalculer les zones accessibles avec le nouvel item
+                reachable = getReachableCells(
+                    new Position(player.getX(), player.getY()),
+                    simulatedInventory
+                );
+                
+                // Trouver une position stratégique pour l'obstacle
+                Position obstaclePos = findStrategicObstaclePosition(reachable);
+                if (obstaclePos != null) {
+                    obstacles.add(new Obstacle(obstacleType, obstaclePos));
+                }
+            }
+        }
+    }
+
+    private Set<Position> getReachableCells(Position start, Set<ItemType> inventory) {}
+    private Position findRandomAccessiblePosition(Set<Position> reachable) {}
+    private Position findStrategicObstaclePosition(Set<Position> reachable) {}
 
 }
