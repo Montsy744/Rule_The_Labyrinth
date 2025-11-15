@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import java.util.Random;
 import java.util.Set;
 import java.util.Stack;
 
@@ -437,7 +438,29 @@ public class Maze implements MazeObservable {
         return reachable;
     }
     
-    private Position findRandomAccessiblePosition(Set<Position> reachable) {}
+    /**
+     * Trouve une position aléatoire dans les cellules accessibles
+     */
+    private Position findRandomAccessiblePosition(Set<Position> reachable) {
+        List<Position> validPositions = new ArrayList<>();
+        
+        for (Position pos : reachable) {
+            // Ne pas placer sur la sortie ou le joueur
+            if (pos.equals(endPosition) || 
+                (pos.getX() == player.getX() && pos.getY() == player.getY())) {
+                continue;
+            }
+            
+            // Vérifier qu'il n'y a pas déjà un item ou obstacle
+            if (getItemAt(pos) == null && getObstacleAt(pos) == null) {
+                validPositions.add(pos);
+            }
+        }
+        
+        if (validPositions.isEmpty()) return null;
+        return validPositions.get(new Random().nextInt(validPositions.size()));
+    }
+    
     private Position findStrategicObstaclePosition(Set<Position> reachable) {}
 
 }
