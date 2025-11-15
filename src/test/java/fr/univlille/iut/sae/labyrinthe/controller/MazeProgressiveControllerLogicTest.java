@@ -14,6 +14,7 @@ import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import fr.univlille.iut.sae.labyrinthe.TestFXInit;
 
 
 /**
@@ -26,7 +27,7 @@ public class MazeProgressiveControllerLogicTest {
 
     @BeforeAll
     static void initFX() throws Exception{
-        Platform.startup(() -> {});
+        TestFXInit.init();
     }
 
     @BeforeEach

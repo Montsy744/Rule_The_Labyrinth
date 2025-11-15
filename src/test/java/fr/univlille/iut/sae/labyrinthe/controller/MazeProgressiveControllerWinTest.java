@@ -10,6 +10,7 @@ import fr.univlille.iut.sae.labyrinthe.model.*;
 import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import fr.univlille.iut.sae.labyrinthe.TestFXInit;
 
 /**
  * Test du flux de victoire: passage à END -> blocage -> régénération.
@@ -19,7 +20,7 @@ public class MazeProgressiveControllerWinTest {
 
     @BeforeAll
     static void initFX() {
-        Platform.startup(() -> {});
+        TestFXInit.init();
     }
 
     @Test

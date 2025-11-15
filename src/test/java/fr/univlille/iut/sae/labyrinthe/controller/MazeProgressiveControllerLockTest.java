@@ -12,6 +12,7 @@ import javafx.application.Platform;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import fr.univlille.iut.sae.labyrinthe.TestFXInit;
 
 /**
  * Vérifie le déverrouillage progressif des étapes
@@ -20,7 +21,7 @@ public class MazeProgressiveControllerLockTest{
 
     @BeforeAll
     static void initFX() {
-        Platform.startup(() -> {});
+        TestFXInit.init();
     }
 
     @Test
