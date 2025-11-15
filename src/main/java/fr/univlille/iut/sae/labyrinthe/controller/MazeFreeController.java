@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Random;
 
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Obstacle;
 import fr.univlille.iut.sae.labyrinthe.model.AudioPlayer;
+import fr.univlille.iut.sae.labyrinthe.model.Position;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
@@ -302,17 +305,14 @@ public class MazeFreeController {
         if (movementBlocked) {
             return;
         }
+        
         int cx = model.getPlayer().getX();
         int cy = model.getPlayer().getY();
         int nx = cx + dx;
         int ny = cy + dy;
-
-        if (!isWall(nx, ny)) {
-            model.getPlayer().seDeplacer(nx, ny);
-            statusLabel.setText("");
-            hitCount = 0;
-            checkWin();
-        } else {
+        
+        // Vérifier si c'est un mur classique
+        if (isWall(nx, ny)) {
             if (hitCount == 20) {
                 statusLabel.setText("Non mais la t'abuse frérot c'est un mur tu vas pas passer");
                 ++hitCount;
@@ -320,7 +320,46 @@ public class MazeFreeController {
                 ++hitCount;
                 changerMessage();
             }
+            return;
         }
+        
+        Position newPos = new Position(nx, ny);
+        
+        // Vérifier s'il y a un obstacle
+        Obstacle obstacle = model.getObstacleAt(newPos);
+        if (obstacle != null && !obstacle.isTraversed()) {
+            if (obstacle.canTraverse(model.getPlayer().getInventory())) {
+                // Le joueur peut passer !
+                obstacle.setTraversed(true);
+                statusLabel.setText(" Vous utilisez " + 
+                                obstacle.getType().getRequiredItem().getName() + 
+                                " pour traverser " + 
+                                obstacle.getType().getName());
+                // Déplacement effectué
+                model.getPlayer().seDeplacer(nx, ny);
+            } else {
+                // Le joueur n'a pas l'item requis
+                statusLabel.setText(" Vous avez besoin de : " + 
+                                obstacle.getType().getRequiredItem().getName() + 
+                                " pour traverser " + 
+                                obstacle.getType().getName());
+                return; // Bloque le déplacement
+            }
+        } else {
+            // Déplacement normal (pas d'obstacle ou obstacle déjà traversé)
+            model.getPlayer().seDeplacer(nx, ny);
+            statusLabel.setText("");
+        }
+        
+        // Vérifier s'il y a un item à ramasser
+        Item item = model.getItemAt(newPos);
+        if (item != null && !item.isCollected()) {
+            model.getPlayer().collectItem(item);
+            statusLabel.setText(" Item collecté : " + item.getType().getName() + " " + item.getType().getSymbol());
+        }
+        
+        hitCount = 0;
+        checkWin();
     }
 
     /**
