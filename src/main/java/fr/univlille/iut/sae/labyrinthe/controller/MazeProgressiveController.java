@@ -689,7 +689,7 @@ public class MazeProgressiveController {
         }
 
         if (this.conrolPane != null) {
-            this.conrolPane.setStyle("-fx-background-image: url('/fr/univille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
+            this.conrolPane.setStyle("-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/patternMurPierre.png');"
                     + "-fx-background-position: center;"
                     + "-fx-background-size: cover;"
                     + "-fx-border-radius : 10px;");
