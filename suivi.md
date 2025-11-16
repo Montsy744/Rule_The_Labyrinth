@@ -151,6 +151,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
   - Code pour les steps 4 et 5
   - Ajout de design et de nouveau assets pour de future design
   - Code de l'affichage d'une vue brouiller qui se dévoile au fur et a mesure des déplacement
+  - Création des designe des murs, du joueur, des chemins et de la sortie.
 
 - **Valentino Paganin :**
   - Correction sur les pages ne s'affichant pas correctement en plein écran fenêtré
@@ -173,6 +174,8 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 - **Hugo Straseele :**
   - refactorisation de nos code
   - v2 du code pour choisir son perso
+  - Code pour avoir des items et des obstacles dans le jeux
+  - Création de design pour les obstacles et les coffres
 
 - **Valentino Paganin :**
   - Création d'une classe pour récupérer les images + facilement
