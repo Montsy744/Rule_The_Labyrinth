@@ -70,6 +70,8 @@ public class ImageLoader {
             return "player/" + filename;
         } else if (filename.contains("door")){
             return "door/" + filename;
+        } else if (filename.contains("chest")){
+            return "chest/" + filename;
         }
         return filename;
     }
