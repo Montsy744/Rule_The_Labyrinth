@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController">
+<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeProgressiveController">
 
     <!-- Définition des groupes de boutons radio -->
     <fx:define>
@@ -28,14 +28,16 @@
 
         <VBox fx:id="conrolPane" spacing="12.0" BorderPane.alignment="CENTER">
             <children>
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
+               <children>
+                  <Label fx:id="fixTimerLabel" alignment="CENTER" maxWidth="Infinity" text="Temps : " />
+                  <Label fx:id="timerLabel" alignment="CENTER" text="00:00" />
+               </children>
+            </HBox>
 
 
-                <!-- Label pour afficher le niveau sélectionné -->
-                <Label fx:id="selectedLevelLabel" alignment="CENTER" maxWidth="Infinity" text="Niveau sélectionné : —" />
 
-
-
-                <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity" text="Bon courage à toi aventurier" />
+                <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity" text="Bon courage à toi aventurier" wrapText="true" />
             <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0">
                <children>
                   <VBox alignment="CENTER">
@@ -61,6 +63,10 @@
       
                                                               <VBox alignment="CENTER" spacing="20.0">
                                           <children>
+                        
+                        
+                                        <!-- Label pour afficher le niveau sélectionné -->
+                                        <Label fx:id="selectedLevelLabel" alignment="CENTER" maxWidth="Infinity" text="Niveau sélectionné : —" wrapText="true" />
                                               <Button fx:id="btnChangeNiv" onAction="#changeNiveau" text="Appliquer" />
                                           </children>
                                       </VBox>
@@ -129,7 +135,7 @@
                                           <Label fx:id="stepQuatre" text="Step 4" />
                                           <HBox spacing="40.0">
                                              <children>
-                                                <RadioButton fx:id="rbS4Easy" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup"/>
+                                                <RadioButton fx:id="rbS4Easy" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                                 <RadioButton fx:id="rbS4Medium" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                                 <RadioButton fx:id="rbS4Hard" onAction="#onDifficultySelected" toggleGroup="$allStepsGroup" />
                                              </children>

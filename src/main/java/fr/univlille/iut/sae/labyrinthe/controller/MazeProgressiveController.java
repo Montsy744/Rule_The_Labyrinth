@@ -17,7 +17,10 @@ import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -68,6 +71,10 @@ public class MazeProgressiveController {
     private StackPane windowVue, gameArea;
     @FXML
     private Label txtNomEtape, statusLabel, selectedLevelLabel;
+    @FXML
+    private Label timerLabel;
+    @FXML
+    private Label fixTimerLabel;
 
     private int hitCount = 0;
 
@@ -92,6 +99,10 @@ public class MazeProgressiveController {
     private final Map<RadioButton, Step> rbToStep = new HashMap<>();
 
     private boolean movementBlocked = false;
+
+    // Pour le timer
+    private Timeline timer;
+    private int temps = 0;
 
     /**
      * Vérifie si l'étape 2 est débloquée pour le joueur.
@@ -384,62 +395,51 @@ public class MazeProgressiveController {
     /**
      * Vérifie si le joueur a atteint l'objectif du labyrinthe.
      * <p>
-     * Si l'objectif est atteint, met à jour l'état de progression du joueur et
-     * génère un nouveau labyrinthe.
+     * Si l'objectif est atteint, met à jour l'état de progression du joueur
      * </p>
      */
     private void checkWin() {
         int x = model.getPlayer().getX();
         int y = model.getPlayer().getY();
+
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
+
             movementBlocked = true;
-            boolean wasUnlocked = isStep2Unlocked();
+            timer.stop();
 
-            if (statusLabel != null) statusLabel.setText("GAGNÉ !");
+            String msgWin = "GAGNÉ ! Labyrinthe complété en";
 
-            PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
+            int minutes = temps / 60;
+            if (minutes >= 120) {
+                msgWin = msgWin  + " " + minutes + " minutes";
+            } else if (minutes >= 60) {
+                msgWin = msgWin  + " " + minutes + " minute"; // 1 minute
+            }
+            
+            int secondes = temps % 60;
+            if (secondes > 1) {
+                msgWin = msgWin + " " + secondes + " secondes";
+            } else if (secondes == 1) {
+                msgWin = msgWin + " " + secondes + " seconde";
+            }
 
-            java.util.concurrent.atomic.AtomicBoolean finished = new java.util.concurrent.atomic.AtomicBoolean(false);
+            if (temps == 0) {
+                msgWin = "Bah, 0 secondes? Comment t'as fais";
+            }
 
-            Runnable finishAction = () -> {
-                if (statusLabel != null) statusLabel.setText("");
-                if (player != null && player.getHistorique() != null) {
-                    player.getHistorique().put(currentStep, true);
-                }
-                updateSelectedLabel(currentStep);
-                applyLocks();
+            if (statusLabel != null) {
+                statusLabel.setText(msgWin);
+            }
+            
 
-                boolean nowUnlocked = isStep2Unlocked();
-                if (!wasUnlocked && nowUnlocked && statusLabel != null) {
-                    statusLabel.setText("bravo! Step 2 débloqué");
-                }
 
-                genererNewMaze();
-                if (gameArea != null) {
-                    gameArea.setFocusTraversable(true);
-                    gameArea.requestFocus();
-                }
-            };
+            // On enlève TOUT ce qui génère un nouveau labyrinthe
+            if (player != null && player.getHistorique() != null) {
+                player.getHistorique().put(currentStep, true);
+            }
 
-            delay.setOnFinished(e -> {
-                if (finished.compareAndSet(false, true)) {
-                    finishAction.run();
-                }
-            });
-
-            delay.play();
-            new Thread(() -> {
-                try {
-                    Thread.sleep(1600);
-                } catch (InterruptedException ignored) {}
-                try {
-                    javafx.application.Platform.runLater(() -> {
-                        if (finished.compareAndSet(false, true)) {
-                            finishAction.run();
-                        }
-                    });
-                } catch (Exception ignored) {}
-            }).start();
+            updateSelectedLabel(currentStep);
+            applyLocks();
         }
     }
 
@@ -518,7 +518,8 @@ public class MazeProgressiveController {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
-         movementBlocked = false;
+        movementBlocked = false;
+        startTimer();
         gameArea.setFocusTraversable(true);
         gameArea.requestFocus();
     }
@@ -667,6 +668,7 @@ public class MazeProgressiveController {
             disableWindowView();
         }
         movementBlocked = false;
+        startTimer();
 
     }
 
@@ -706,6 +708,16 @@ public class MazeProgressiveController {
             try { this.statusLabel.setFont(FontController.getTexteFont()); } catch (Exception ignored) {}
         }
 
+        if (this.fixTimerLabel != null) {
+            this.fixTimerLabel.setStyle(cssLabel);
+            try { this.fixTimerLabel.setFont(FontController.getTexteFont()); } catch (Exception ignored) {}
+        }
+
+        if (this.timerLabel != null) {
+            this.timerLabel.setStyle(cssLabel);
+            try { this.timerLabel.setFont(FontController.getTexteFont()); } catch (Exception ignored) {}
+        }
+
         if (this.easy != null) { this.easy.setStyle(cssLabel); try { easy.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
         if (this.medium != null) { this.medium.setStyle(cssLabel); try { medium.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
         if (this.hard != null) { this.hard.setStyle(cssLabel); try { hard.setFont(FontController.getTexteFont(12)); } catch (Exception ignored) {} }
@@ -721,5 +733,28 @@ public class MazeProgressiveController {
 
         if (this.btnChangeNiv != null) { this.btnChangeNiv.setStyle(cssButton); try { btnChangeNiv.setFont(FontController.getTexteFont()); } catch (Exception ignored) {} }
         if (this.btnGoHome != null) { this.btnGoHome.setStyle(cssButton); try { btnGoHome.setFont(FontController.getTexteFont()); } catch (Exception ignored) {} }
+    }
+
+    private void updateTimerLabel() {
+        int min = temps / 60;
+        int sec = temps % 60;
+        timerLabel.setText(String.format("%02d:%02d", min, sec));
+    }
+
+    private void startTimer() {
+        if (timer != null)
+            timer.stop();
+
+        temps = 0;
+        timerLabel.setText("00:00");
+
+        timer = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    temps++;
+                    updateTimerLabel();
+                }));
+
+        timer.setCycleCount(Animation.INDEFINITE);
+        timer.play();
     }
 }

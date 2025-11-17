@@ -377,8 +377,7 @@ public class MazeFreeController {
 
     /**
      * Vérifie si le joueur a atteint la fin du labyrinthe.
-     * Si gagné, affiche un message puis génère un nouveau labyrinthe après un
-     * délai.
+     * Si gagné, affiche un message
      */
     private void checkWin() {
         int x = model.getPlayer().getX();
