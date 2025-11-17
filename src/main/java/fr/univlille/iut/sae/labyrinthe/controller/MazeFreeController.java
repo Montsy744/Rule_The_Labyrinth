@@ -606,6 +606,12 @@ public class MazeFreeController {
                 new KeyFrame(Duration.seconds(1), e -> {
                     temps++;
                     updateTimerLabel();
+
+                 // Jouer le fichier audio toutes les minutes
+                if (temps % 20 == 0 && 
+                    random.nextInt(3) == 0) {
+                    audioPlayer.playRandomFact();
+                }
                 }));
 
         timer.setCycleCount(Animation.INDEFINITE);
