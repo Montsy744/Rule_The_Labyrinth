@@ -357,7 +357,7 @@ public class Maze implements MazeObservable {
 
     /**
      * Place les items et obstacles de manière à garantir qu'on peut toujours progresser
-     * SEULEMENT pour les labyrinthes de 50x50
+     * SEULEMENT pour les labyrinthes de 50x50 ou plus grand
      */
     private void placeItemsAndObstacles() {
         // Vérifier si le labyrinthe est assez grand pour les obstacles
@@ -370,44 +370,52 @@ public class Maze implements MazeObservable {
         Collections.shuffle(availableObstacles);
         List<ObstacleType> selectedObstacles = availableObstacles.subList(0, 3);
         
+        Set<Position> allReachable = getReachableCells(
+            new Position(player.getX(), player.getY()),
+            new HashSet<>() // Inventaire vide au début
+        );
+
+        // Diviser les zones accessibles en 3 sections (début, milieu, fin)
+        List<Position> pathToExit = findShortestPath(
+            new Position(player.getX(), player.getY()),
+            endPosition,
+            allReachable
+        );
         
-        Set<ItemType> simulatedInventory = new HashSet<>();
+        if (pathToExit == null || pathToExit.size() < 10) {
+            //Chemin trop court, pas d'obstacles placés"
+            return;
+        }
+    
+        // Diviser le chemin en 3 sections égales
+        int sectionSize = pathToExit.size() / 4; // 4 pour avoir de la marge
+    
         
-        for (ObstacleType obstacleType : selectedObstacles) {
+        for (int i = 0; i < selectedObstacles.size(); i++) {
+            ObstacleType obstacleType = selectedObstacles.get(i);
             ItemType itemType = obstacleType.getRequiredItem();
+
+            int itemSection = sectionSize * i; 
+            int obstacleSection = sectionSize * (i + 1); // Obstacle placé à sectionSize * i+1% du chemin
             
-            // Trouver les cellules accessibles actuellement
-            Set<Position> reachable = getReachableCells(
-                new Position(player.getX(), player.getY()),
-                simulatedInventory
-            );
-            
-            // Placer l'item dans une zone accessible
-            Position itemPos = findRandomAccessiblePosition(reachable);
+            Position itemPos = findPositionNearIndex(pathToExit, itemSection, allReachable);
             if (itemPos != null) {
                 Item item = new Item(itemType, itemPos);
                 items.add(item);
                 this.grid[itemPos.getY()][itemPos.getX()] = new ItemCellule(item);
-                
-                // Simuler la collecte de l'item
-                simulatedInventory.add(itemType);
-                
-                // Recalculer les zones accessibles avec le nouvel item
-                reachable = getReachableCells(
-                    new Position(player.getX(), player.getY()),
-                    simulatedInventory
-                );
-                
-                // Trouver une position stratégique pour l'obstacle
-                Position obstaclePos = findStrategicObstaclePosition(reachable);
-                if (obstaclePos != null) {
-                    Obstacle obstacle = new Obstacle(obstacleType, obstaclePos);
-                    obstacles.add(obstacle);
-                    this.grid[obstaclePos.getY()][obstaclePos.getX()] = new ObstacleCellule(obstacle);
-                }
+            }
+            
+            // Placer l'obstacle APRÈS l'item
+            Position obstaclePos = findPositionNearIndex(pathToExit, obstacleSection, allReachable);
+            if (obstaclePos != null) {
+                Obstacle obstacle = new Obstacle(obstacleType, obstaclePos);
+                obstacles.add(obstacle);
+                this.grid[obstaclePos.getY()][obstaclePos.getX()] = new ObstacleCellule(obstacle);
             }
         }
     }
+
+    private Position findPositionNearIndex(List<Position> path, int targetIndex, Set<Position> reachable) {}
 
     /**
      * Trouve toutes les cellules accessibles depuis une position de départ
