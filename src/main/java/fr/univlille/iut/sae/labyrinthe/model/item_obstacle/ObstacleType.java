@@ -32,10 +32,7 @@ public enum ObstacleType {
     THORN_FIELD(ItemType.THORN_SICKLE, "Champ de ronces", ""),
 
     /** Sol instable qui s’effondre, nécessitant une cape anti-chute. */
-    COLLAPSING_FLOOR(ItemType.ANTI_FALL_CAPE, "Sol qui s'effondre", ""),
-
-    /** Porte blindée demandant un crochet laser. */
-    ARMORED_DOOR(ItemType.LASER_HOOK, "Porte blindée", "");
+    COLLAPSING_FLOOR(ItemType.ANTI_FALL_CAPE, "Sol qui s'effondre", "");
 
     private final ItemType requiredItem;
     private final String name;

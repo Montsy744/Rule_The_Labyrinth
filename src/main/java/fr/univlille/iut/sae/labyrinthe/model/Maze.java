@@ -15,6 +15,8 @@ import java.util.Stack;
 
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.CelluleFactory;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ItemCellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ObstacleCellule;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ItemType;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Obstacle;
@@ -383,7 +385,9 @@ public class Maze implements MazeObservable {
             // Placer l'item dans une zone accessible
             Position itemPos = findRandomAccessiblePosition(reachable);
             if (itemPos != null) {
-                items.add(new Item(itemType, itemPos));
+                Item item = new Item(itemType, itemPos);
+                items.add(item);
+                this.grid[itemPos.getY()][itemPos.getX()] = new ItemCellule(item);
                 
                 // Simuler la collecte de l'item
                 simulatedInventory.add(itemType);
@@ -397,7 +401,9 @@ public class Maze implements MazeObservable {
                 // Trouver une position stratégique pour l'obstacle
                 Position obstaclePos = findStrategicObstaclePosition(reachable);
                 if (obstaclePos != null) {
-                    obstacles.add(new Obstacle(obstacleType, obstaclePos));
+                    Obstacle obstacle = new Obstacle(obstacleType, obstaclePos);
+                    obstacles.add(obstacle);
+                    this.grid[obstaclePos.getY()][obstaclePos.getX()] = new ObstacleCellule(obstacle);
                 }
             }
         }
