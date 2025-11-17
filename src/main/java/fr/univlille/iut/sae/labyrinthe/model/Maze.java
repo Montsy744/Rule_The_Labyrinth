@@ -455,53 +455,6 @@ public class Maze implements MazeObservable {
     }
     
     /**
-     * Trouve une position aléatoire dans les cellules accessibles
-     */
-    private Position findRandomAccessiblePosition(Set<Position> reachable) {
-        List<Position> validPositions = new ArrayList<>();
-        
-        for (Position pos : reachable) {
-            // Ne pas placer sur la sortie ou le joueur
-            if (pos.equals(endPosition) || 
-                (pos.getX() == player.getX() && pos.getY() == player.getY())) {
-                continue;
-            }
-            
-            // Vérifier qu'il n'y a pas déjà un item ou obstacle
-            if (getItemAt(pos) == null && getObstacleAt(pos) == null) {
-                validPositions.add(pos);
-            }
-        }
-        
-        if (validPositions.isEmpty()) return null;
-        return validPositions.get(new Random().nextInt(validPositions.size()));
-    }
-    
-    /**
-     * Trouve une position stratégique pour un obstacle sur le chemin vers la sortie
-     */
-    private Position findStrategicObstaclePosition(Set<Position> reachable) {
-        // Trouver le chemin le plus court vers la sortie
-        List<Position> pathToExit = findShortestPath(
-            new Position(player.getX(), player.getY()),
-            endPosition,
-            reachable
-        );
-        
-        if (pathToExit == null || pathToExit.size() < 5) {
-            return null; // Chemin trop court
-        }
-        
-        // Prendre une position au milieu du chemin
-        Random random = new Random();
-        int minIndex = pathToExit.size() / 3;
-        int maxIndex = 2 * pathToExit.size() / 3;
-        int index = minIndex + random.nextInt(maxIndex - minIndex);
-        
-        return pathToExit.get(index);
-    }
-    
-    /**
      * Trouve le plus court chemin entre deux positions (BFS)
      */
     private List<Position> findShortestPath(Position start, Position end, Set<Position> reachable) {
