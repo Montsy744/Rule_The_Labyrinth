@@ -1,0 +1,7 @@
+========================================
+DÉBUT placeItemsAndObstacles()
+Taille: 51 x 51
+Taille OK
+Obstacles sélectionnés: [BROKEN_WALL, LOCKED_DOOR, THORN_FIELD]
+Recherche du chemin...
+ABANDON: Chemin trop court ou inexistant

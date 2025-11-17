@@ -360,55 +360,94 @@ public class Maze implements MazeObservable {
      * SEULEMENT pour les labyrinthes de 50x50 ou plus grand
      */
     private void placeItemsAndObstacles() {
-        
-        // Vérifier si le labyrinthe est assez grand pour les obstacles
-        if (this.width < 50 || this.height < 50) {
-            return;
-        }
-        
-        // Sélectionner 3 types d'obstacles aléatoires
-        List<ObstacleType> availableObstacles = new ArrayList<>(Arrays.asList(ObstacleType.values()));
-        Collections.shuffle(availableObstacles);
-        List<ObstacleType> selectedObstacles = availableObstacles.subList(0, 3);
-        
-        List<Position> pathToExit = findSimplePathBFS();
-        
-        if (pathToExit == null || pathToExit.size() < 10) {
-            return;
-        }
+        try {
+            java.io.PrintWriter writer = new java.io.PrintWriter("debug_items.txt", "UTF-8");
+            
+            writer.println("========================================");
+            writer.println("DÉBUT placeItemsAndObstacles()");
+            writer.println("Taille: " + this.width + " x " + this.height);
+            
+            if (this.width < 50 || this.height < 50) {
+                writer.println("ABANDON: Labyrinthe trop petit");
+                writer.close();
+                return;
+            }
+            
+            writer.println("Taille OK");
+            
+            List<ObstacleType> availableObstacles = new ArrayList<>(Arrays.asList(ObstacleType.values()));
+            Collections.shuffle(availableObstacles);
+            List<ObstacleType> selectedObstacles = availableObstacles.subList(0, 3);
+            
+            writer.println("Obstacles sélectionnés: " + selectedObstacles);
+            
+            writer.println("Recherche du chemin...");
+            List<Position> pathToExit = findSimplePathBFS();
+            
+            if (pathToExit == null || pathToExit.size() < 10) {
+                writer.println("ABANDON: Chemin trop court ou inexistant");
+                writer.close();
+                return;
+            }
 
-        // Diviser le chemin en zones
-        int zoneSize = pathToExit.size() / 4;
-        
-        for (int i = 0; i < selectedObstacles.size(); i++) {
-            ObstacleType obstacleType = selectedObstacles.get(i);
-            ItemType itemType = obstacleType.getRequiredItem();
-            
-            // Calculer les positions cibles
-            int itemIndex = zoneSize * i + zoneSize / 2;
-            int obstacleIndex = zoneSize * (i + 1) + zoneSize / 2;
-            
-            // Sécuriser les indices
-            itemIndex = Math.max(1, Math.min(itemIndex, pathToExit.size() - 2));
-            obstacleIndex = Math.max(1, Math.min(obstacleIndex, pathToExit.size() - 2));
-            
-            // Placer l'item
-            Position itemPos = findFreePositionNear(pathToExit.get(itemIndex), 10);
-            if (itemPos != null) {
-                Item item = new Item(itemType, itemPos);
-                items.add(item);
-                this.grid[itemPos.getY()][itemPos.getX()] = new ItemCellule(item);
-            } 
+            writer.println("Chemin trouvé: " + pathToExit.size() + " positions");
 
-            // Placer l'obstacle
-            Position obstaclePos = findFreePositionNear(pathToExit.get(obstacleIndex), 10);
-            if (obstaclePos != null) {
-                Obstacle obstacle = new Obstacle(obstacleType, obstaclePos);
-                obstacles.add(obstacle);
-                this.grid[obstaclePos.getY()][obstaclePos.getX()] = new ObstacleCellule(obstacle);
+            int zoneSize = pathToExit.size() / 4;
+            writer.println("Taille de zone: " + zoneSize);
+            
+            for (int i = 0; i < selectedObstacles.size(); i++) {
+                ObstacleType obstacleType = selectedObstacles.get(i);
+                ItemType itemType = obstacleType.getRequiredItem();
                 
-            } 
+                writer.println("\n--- Paire " + (i+1) + "/3 ---");
+                
+                int itemIndex = zoneSize * i + zoneSize / 2;
+                int obstacleIndex = zoneSize * (i + 1) + zoneSize / 2;
+                
+                itemIndex = Math.max(1, Math.min(itemIndex, pathToExit.size() - 2));
+                obstacleIndex = Math.max(1, Math.min(obstacleIndex, pathToExit.size() - 2));
+                
+                writer.println("Index item: " + itemIndex + ", Index obstacle: " + obstacleIndex);
+                
+                Position itemPos = findFreePositionNear(pathToExit.get(itemIndex), 10);
+                if (itemPos != null) {
+                    Item item = new Item(itemType, itemPos);
+                    items.add(item);
+                    this.grid[itemPos.getY()][itemPos.getX()] = new ItemCellule(item);
+                    
+                    writer.println("Item " + itemType + " placé à (" + itemPos.getX() + ", " + itemPos.getY() + ")");
+                    writer.println("  Type de cellule: '" + this.grid[itemPos.getY()][itemPos.getX()].getType() + "'");
+                    writer.println("  ITEM_TYPE = '" + Cellule.ITEM_TYPE + "'");
+                    writer.println("  Égal ? " + this.grid[itemPos.getY()][itemPos.getX()].getType().equals(Cellule.ITEM_TYPE));
+                } else {
+                    writer.println("ERREUR: Impossible de placer l'item " + itemType);
+                }
+
+                Position obstaclePos = findFreePositionNear(pathToExit.get(obstacleIndex), 10);
+                if (obstaclePos != null) {
+                    Obstacle obstacle = new Obstacle(obstacleType, obstaclePos);
+                    obstacles.add(obstacle);
+                    this.grid[obstaclePos.getY()][obstaclePos.getX()] = new ObstacleCellule(obstacle);
+                    
+                    writer.println("Obstacle " + obstacleType + " placé à (" + obstaclePos.getX() + ", " + obstaclePos.getY() + ")");
+                    writer.println("  Type de cellule: '" + this.grid[obstaclePos.getY()][obstaclePos.getX()].getType() + "'");
+                } else {
+                    writer.println("ERREUR: Impossible de placer l'obstacle " + obstacleType);
+                }
+            }
+            
+            writer.println("\nRÉSUMÉ:");
+            writer.println("  Items placés: " + items.size());
+            writer.println("  Obstacles placés: " + obstacles.size());
+            writer.println("========================================");
+            
+            writer.close();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
         }
+        
+        // Le reste de votre code normal sans le try/catch
     }
 
     /**
