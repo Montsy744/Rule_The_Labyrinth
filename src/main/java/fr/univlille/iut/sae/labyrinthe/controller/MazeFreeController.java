@@ -607,7 +607,7 @@ public class MazeFreeController {
                     temps++;
                     updateTimerLabel();
 
-                 // Jouer le fichier audio toutes les minutes
+                // Jouer le fichier audio toutes les minutes
                 if (temps % 20 == 0 && 
                     random.nextInt(3) == 0) {
                     audioPlayer.playRandomFact();

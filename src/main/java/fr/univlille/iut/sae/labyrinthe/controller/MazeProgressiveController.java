@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.AudioPlayer;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
@@ -100,6 +101,9 @@ public class MazeProgressiveController {
 
     private boolean movementBlocked = false;
 
+    // pour les fichiers audio (facts aléatoires)
+    private AudioPlayer audioPlayer = new AudioPlayer();
+    
     // Pour le timer
     private Timeline timer;
     private int temps = 0;
@@ -752,6 +756,12 @@ public class MazeProgressiveController {
                 new KeyFrame(Duration.seconds(1), e -> {
                     temps++;
                     updateTimerLabel();
+
+                // Jouer le fichier audio toutes les minutes
+                if (temps % 20 == 0 && 
+                    random.nextInt(3) == 0) {
+                    audioPlayer.playRandomFact();
+                }
                 }));
 
         timer.setCycleCount(Animation.INDEFINITE);
