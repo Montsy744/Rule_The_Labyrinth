@@ -1,5 +1,7 @@
 package fr.univlille.iut.sae.labyrinthe.model.cellule;
 
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+
 /**
  * Représente une cellule contenant un objet à ramasser.
  * <p>
@@ -10,7 +12,7 @@ package fr.univlille.iut.sae.labyrinthe.model.cellule;
 public class ItemCellule extends AbstractCellule {
     
     /** Nom de l'objet contenu dans la cellule. */
-    private String itemName;
+    private Item itemName;
     
     /**
      * Constructeur avec identifiant et nom de l'objet.
@@ -18,8 +20,13 @@ public class ItemCellule extends AbstractCellule {
      * @param id L'identifiant unique de la cellule
      * @param itemName Le nom de l'objet contenu
      */
-    public ItemCellule(int id, String itemName) {
+    public ItemCellule(int id, Item itemName) {
         super(id);
+        this.itemName = itemName;
+    }
+
+    public ItemCellule(Item itemName) {
+        super(0);
         this.itemName = itemName;
     }
     
@@ -32,7 +39,7 @@ public class ItemCellule extends AbstractCellule {
      * @param id L'identifiant unique de la cellule
      */
     public ItemCellule(int id) {
-        this(id, "item");
+        this(id, null);
     }
     
     /**
@@ -60,7 +67,7 @@ public class ItemCellule extends AbstractCellule {
      * 
      * @return Le nom de l'objet
      */
-    public String getItemName() {
+    public Item getItemName() {
         return itemName;
     }
     
@@ -69,7 +76,7 @@ public class ItemCellule extends AbstractCellule {
      * 
      * @param itemName Le nouveau nom de l'objet
      */
-    public void setItemName(String itemName) {
+    public void setItemName(Item itemName) {
         this.itemName = itemName;
     }
 }

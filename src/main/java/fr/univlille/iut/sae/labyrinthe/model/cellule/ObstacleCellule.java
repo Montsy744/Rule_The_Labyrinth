@@ -1,5 +1,7 @@
 package fr.univlille.iut.sae.labyrinthe.model.cellule;
 
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Obstacle;
+
 /**
  * Représente une cellule obstacle (non traversable).
  * <p>
@@ -11,13 +13,19 @@ package fr.univlille.iut.sae.labyrinthe.model.cellule;
  */
 public class ObstacleCellule extends AbstractCellule {
     
+    private Obstacle obstacle;
+
     /**
      * Constructeur avec identifiant.
      * 
      * @param id L'identifiant unique de la cellule
      */
-    public ObstacleCellule(int id) {
+    public ObstacleCellule(int id, Obstacle obs) {
         super(id);
+        this.obstacle = obs;
+    }
+    public ObstacleCellule(Obstacle obs) {
+        this(0, obs);
     }
     
     /**
@@ -38,6 +46,14 @@ public class ObstacleCellule extends AbstractCellule {
     @Override
     public String getType() {
         return OBSTACLE_TYPE;
+    }
+
+    public Obstacle getObstacle() {
+        return obstacle;
+    }
+
+    public void setObstacle(Obstacle obstacle) {
+        this.obstacle = obstacle;
     }
     
     /**

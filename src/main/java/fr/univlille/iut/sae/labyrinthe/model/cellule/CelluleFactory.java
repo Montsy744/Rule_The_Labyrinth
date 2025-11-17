@@ -1,5 +1,7 @@
 package fr.univlille.iut.sae.labyrinthe.model.cellule;
 
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+
 /**
  * Factory pour créer des instances de cellules.
  * <p>
@@ -35,7 +37,7 @@ public class CelluleFactory {
     public static final Cellule END = new FinCellule(0);
     
     /** Instance prédéfinie d'une cellule obstacle. */
-    public static final Cellule OBSTACLE = new ObstacleCellule(0);
+    public static final Cellule OBSTACLE = new ObstacleCellule(0, null);
     
     /** Instance prédéfinie d'une cellule contenant un objet. */
     public static final Cellule ITEM = new ItemCellule(0);
@@ -58,7 +60,7 @@ public class CelluleFactory {
             case Cellule.END_TYPE:
                 return new FinCellule(id);
             case Cellule.OBSTACLE_TYPE:
-                return new ObstacleCellule(id);
+                return new ObstacleCellule(id, null);
             case Cellule.ITEM_TYPE:
                 return new ItemCellule(id);
             default:
@@ -115,7 +117,7 @@ public class CelluleFactory {
      * @return Une nouvelle instance de ObstacleCellule
      */
     public static Cellule createObstacle(int id) {
-        return new ObstacleCellule(id);
+        return new ObstacleCellule(id, null);
     }
     
     /**
@@ -135,7 +137,7 @@ public class CelluleFactory {
      * @param itemName Le nom de l'objet contenu dans la cellule
      * @return Une nouvelle instance de ItemCellule avec l'objet nommé
      */
-    public static Cellule createItem(int id, String itemName) {
+    public static Cellule createItem(int id, Item itemName) {
         return new ItemCellule(id, itemName);
     }
 }
