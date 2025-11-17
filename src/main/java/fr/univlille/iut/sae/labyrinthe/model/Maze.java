@@ -360,119 +360,82 @@ public class Maze implements MazeObservable {
      * SEULEMENT pour les labyrinthes de 50x50 ou plus grand
      */
     private void placeItemsAndObstacles() {
+        
         // Vérifier si le labyrinthe est assez grand pour les obstacles
         if (this.width < 50 || this.height < 50) {
-            return; // Pas d'obstacles pour les petits labyrinthes
+            return;
         }
         
-        // Sélectionner 3 types d'obstacles aléatoires parmi les 6 disponibles
+        // Sélectionner 3 types d'obstacles aléatoires
         List<ObstacleType> availableObstacles = new ArrayList<>(Arrays.asList(ObstacleType.values()));
         Collections.shuffle(availableObstacles);
         List<ObstacleType> selectedObstacles = availableObstacles.subList(0, 3);
         
-        Set<Position> allReachable = getReachableCells(
-            new Position(player.getX(), player.getY()),
-            new HashSet<>() // Inventaire vide au début
-        );
-
-        // Diviser les zones accessibles en 3 sections (début, milieu, fin)
-        List<Position> pathToExit = findShortestPath(
-            new Position(player.getX(), player.getY()),
-            endPosition,
-            allReachable
-        );
+        List<Position> pathToExit = findSimplePathBFS();
         
         if (pathToExit == null || pathToExit.size() < 10) {
-            //Chemin trop court, pas d'obstacles placés"
             return;
         }
-    
-        // Diviser le chemin en 3 sections égales
-        int sectionSize = pathToExit.size() / 4; // 4 pour avoir de la marge
-    
+
+        // Diviser le chemin en zones
+        int zoneSize = pathToExit.size() / 4;
         
         for (int i = 0; i < selectedObstacles.size(); i++) {
             ObstacleType obstacleType = selectedObstacles.get(i);
             ItemType itemType = obstacleType.getRequiredItem();
-
-            int itemSection = sectionSize * i; 
-            int obstacleSection = sectionSize * (i + 1); // Obstacle placé à sectionSize * i+1% du chemin
             
-            Position itemPos = findPositionNearIndex(pathToExit, itemSection, allReachable);
+            // Calculer les positions cibles
+            int itemIndex = zoneSize * i + zoneSize / 2;
+            int obstacleIndex = zoneSize * (i + 1) + zoneSize / 2;
+            
+            // Sécuriser les indices
+            itemIndex = Math.max(1, Math.min(itemIndex, pathToExit.size() - 2));
+            obstacleIndex = Math.max(1, Math.min(obstacleIndex, pathToExit.size() - 2));
+            
+            // Placer l'item
+            Position itemPos = findFreePositionNear(pathToExit.get(itemIndex), 10);
             if (itemPos != null) {
                 Item item = new Item(itemType, itemPos);
                 items.add(item);
                 this.grid[itemPos.getY()][itemPos.getX()] = new ItemCellule(item);
-            }
-            
-            // Placer l'obstacle APRÈS l'item
-            Position obstaclePos = findPositionNearIndex(pathToExit, obstacleSection, allReachable);
+            } 
+
+            // Placer l'obstacle
+            Position obstaclePos = findFreePositionNear(pathToExit.get(obstacleIndex), 10);
             if (obstaclePos != null) {
                 Obstacle obstacle = new Obstacle(obstacleType, obstaclePos);
                 obstacles.add(obstacle);
                 this.grid[obstaclePos.getY()][obstaclePos.getX()] = new ObstacleCellule(obstacle);
-            }
+                
+            } 
         }
     }
 
-    private Position findPositionNearIndex(List<Position> path, int targetIndex, Set<Position> reachable) {}
-
     /**
-     * Trouve toutes les cellules accessibles depuis une position de départ
-     * sans traverser d'obstacles non franchissables
+     * Trouve un chemin simple du joueur à la sortie avec UN SEUL BFS
      */
-    private Set<Position> getReachableCells(Position start, Set<ItemType> inventory) {
-        Set<Position> reachable = new HashSet<>();
+    private List<Position> findSimplePathBFS() {
         Queue<Position> queue = new LinkedList<>();
-        queue.add(start);
-        reachable.add(start);
-        
-        while (!queue.isEmpty()) {
-            Position current = queue.poll();
-            
-            // Vérifier les 4 directions
-            for (Position neighbor : MazeGenerator.getNeighborhood(current)) {
-                if (reachable.contains(neighbor)) continue;
-                if (!MazeGenerator.isInBound(this.grid, neighbor)) continue;
-                
-                // Vérifier si c'est un mur
-                if (grid[neighbor.getY()][neighbor.getX()].getType().equals(Cellule.WALL_TYPE)) {
-                    continue;
-                }
-                
-                // Vérifier s'il y a un obstacle
-                Obstacle obstacle = getObstacleAt(neighbor);
-                if (obstacle != null && !inventory.contains(obstacle.getType().getRequiredItem())) {
-                    continue; // Obstacle infranchissable
-                }
-                
-                reachable.add(neighbor);
-                queue.add(neighbor);
-            }
-        }
-        
-        return reachable;
-    }
-    
-    /**
-     * Trouve le plus court chemin entre deux positions (BFS)
-     */
-    private List<Position> findShortestPath(Position start, Position end, Set<Position> reachable) {
         Map<Position, Position> parent = new HashMap<>();
-        Queue<Position> queue = new LinkedList<>();
         Set<Position> visited = new HashSet<>();
         
+        Position start = new Position(player.getX(), player.getY());
         queue.add(start);
         visited.add(start);
         parent.put(start, null);
         
-        while (!queue.isEmpty()) {
+        int iterations = 0;
+        int maxIterations = 20000; // Limite de sécurité
+        
+        while (!queue.isEmpty() && iterations < maxIterations) {
+            iterations++;
             Position current = queue.poll();
             
-            if (current.equals(end)) {
+            // Sortie trouvée ?
+            if (current.equals(endPosition)) {
                 // Reconstruire le chemin
                 List<Position> path = new ArrayList<>();
-                Position p = end;
+                Position p = endPosition;
                 while (p != null) {
                     path.add(0, p);
                     p = parent.get(p);
@@ -480,17 +443,89 @@ public class Maze implements MazeObservable {
                 return path;
             }
             
-            for (Position neighbor : MazeGenerator.getNeighborhood(current)) {
-                if (!visited.contains(neighbor) && reachable.contains(neighbor)) {
-                    visited.add(neighbor);
-                    parent.put(neighbor, current);
-                    queue.add(neighbor);
-                }
+            // Explorer les 4 voisins
+            ArrayList<Position> neighbors = MazeGenerator.getNeighborhood(current);
+            for (Position neighbor : neighbors) {
+                // Vérifications de base
+                if (!MazeGenerator.isInBound(grid, neighbor)) continue;
+                if (visited.contains(neighbor)) continue;
+                if (grid[neighbor.getY()][neighbor.getX()].getType().equals(Cellule.WALL_TYPE)) continue;
+                
+                visited.add(neighbor);
+                parent.put(neighbor, current);
+                queue.add(neighbor);
             }
         }
-        
-        return null; // Pas de chemin trouvé
+        return null;
     }
 
-}
+    /**
+     * Trouve une position libre près d'une position cible (recherche en spirale)
+     */
+    private Position findFreePositionNear(Position target, int maxRadius) {
+        // Essayer d'abord la position exacte
+        if (isPositionFreeForItem(target)) {
+            return target;
+        }
+        
+        Random random = new Random();
+        
+        // Chercher en élargissant le rayon
+        for (int radius = 1; radius <= maxRadius; radius++) {
+            List<Position> candidates = new ArrayList<>();
+            
+            // Parcourir le carré de rayon 'radius'
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dy = -radius; dy <= radius; dy++) {
+                    // Uniquement le bord du carré (pas l'intérieur)
+                    if (Math.abs(dx) == radius || Math.abs(dy) == radius) {
+                        Position pos = new Position(target.getX() + dx, target.getY() + dy);
+                        if (isPositionFreeForItem(pos)) {
+                            candidates.add(pos);
+                        }
+                    }
+                }
+            }
+            
+            // Retourner une position aléatoire parmi les candidates
+            if (!candidates.isEmpty()) {
+                return candidates.get(random.nextInt(candidates.size()));
+            }
+        }
+        return null;
+    }
 
+    /**
+     * Vérifie si une position est libre pour placer un item/obstacle
+     */
+    private boolean isPositionFreeForItem(Position pos) {
+        // Hors limites ?
+        if (!MazeGenerator.isInBound(grid, pos)) {
+            return false;
+        }
+        
+        // Sur le bord ?
+        if (pos.getX() == 0 || pos.getX() == width - 1 ||
+            pos.getY() == 0 || pos.getY() == height - 1) {
+            return false;
+        }
+        
+        // Sur le joueur ou la sortie ?
+        if (pos.equals(endPosition) || 
+            (pos.getX() == player.getX() && pos.getY() == player.getY())) {
+            return false;
+        }
+        
+        // Mur ?
+        if (grid[pos.getY()][pos.getX()].getType().equals(Cellule.WALL_TYPE)) {
+            return false;
+        }
+        
+        // Déjà occupé ?
+        if (getItemAt(pos) != null || getObstacleAt(pos) != null) {
+            return false;
+        }
+        
+        return true;
+    }
+}
