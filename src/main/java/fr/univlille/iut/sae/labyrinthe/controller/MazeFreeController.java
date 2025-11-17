@@ -19,7 +19,10 @@ import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewWindowFX;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos; // Import inutilisé après correction
@@ -49,7 +52,7 @@ import javafx.util.Duration;
 public class MazeFreeController {
 
     @FXML
-    private StackPane gameArea, windowVue, mapSpace; 
+    private StackPane gameArea, windowVue, mapSpace;
     @FXML
     private TextField tfX, tfY, tfP;
     @FXML
@@ -68,6 +71,8 @@ public class MazeFreeController {
     private Button btnGoHome, btnGenerer;
     @FXML
     private HBox containerLabel; // Cet élément est utilisé pour les HBox.hgrow="ALWAYS"
+    @FXML
+    private Label timerLabel;
 
     private Maze model;
     private MazeViewFX vue;
@@ -91,9 +96,14 @@ public class MazeFreeController {
     // pour les fichiers audio (facts aléatoires)
     private AudioPlayer audioPlayer = new AudioPlayer();
 
+    // Pour le timer
+    private Timeline timer;
+    private int temps = 0;
+
     /**
      * Retourne à l'écran d'accueil.
      * * @param event l'événement déclenché par le bouton
+     * 
      * @throws Exception si la vue d'accueil ne peut pas être chargée
      */
     @FXML
@@ -157,19 +167,19 @@ public class MazeFreeController {
         });
 
         // --- CORRECTION DU DÉCALAGE ---
-        // 1. On ne crée plus de HBox wrapper. 
+        // 1. On ne crée plus de HBox wrapper.
         // 2. On masque la carte interne au démarrage (mapSpace reste pour l'espace).
         windowVue.setVisible(false);
         windowVue.setManaged(false);
-
 
         // On écoute les changements de l'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
                 checkWindowVue.setSelected(true);
                 checkVueMap.setSelected(false);
-                
-                // CORRECTION : On manipule windowVue, pas le wrapper. mapSpace maintient l'espace.
+
+                // CORRECTION : On manipule windowVue, pas le wrapper. mapSpace maintient
+                // l'espace.
                 windowVue.setVisible(newValue);
                 windowVue.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
 
@@ -193,7 +203,7 @@ public class MazeFreeController {
                 this.isVueWindow = true;
             } else { // Si décoché
                 checkWindowVue.setSelected(false);
-                
+
                 // CORRECTION : On manipule windowVue.
                 windowVue.setVisible(false);
                 windowVue.setManaged(false); // Libère l'espace du contenu de la carte
@@ -219,12 +229,11 @@ public class MazeFreeController {
             this.gameArea.requestFocus();
         });
 
-
         checkVueMap.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
                 checkWindowVue.setSelected(false);
                 checkVueMap.setSelected(true);
-                
+
                 // S'assurer que la vue fenêtre est masquée si on active la vue carte
                 windowVue.setVisible(false);
                 windowVue.setManaged(false);
@@ -251,11 +260,11 @@ public class MazeFreeController {
             } else { // Si décoché
                 checkWindowVue.setSelected(false);
                 checkVueMap.setSelected(false);
-                
+
                 // S'assurer que la vue fenêtre est masquée si on revient à la vue normale
                 windowVue.setVisible(false);
                 windowVue.setManaged(false);
-                
+
                 gameArea.getChildren().clear();
 
                 // Supprimer les observers
@@ -277,11 +286,14 @@ public class MazeFreeController {
             this.gameArea.requestFocus();
 
         });
+
+        startTimer();
     }
 
     /**
      * Vérifie si une position donnée correspond à un mur dans le labyrinthe.
      * * @param x la coordonnée x de la position
+     * 
      * @param y la coordonnée y de la position
      * @return true si la position est un mur, false sinon
      */
@@ -297,7 +309,8 @@ public class MazeFreeController {
      * Si le déplacement est possible, met à jour la position du joueur et la vue.
      * Si le déplacement est bloqué par un mur, affiche un message approprié.
      * </p>
-     * * @param dx       déplacement en x
+     * * @param dx déplacement en x
+     * 
      * @param dy       déplacement en y
      * @param isWindow indique si la vue en mode fenêtre est activée
      */
@@ -305,12 +318,12 @@ public class MazeFreeController {
         if (movementBlocked) {
             return;
         }
-        
+
         int cx = model.getPlayer().getX();
         int cy = model.getPlayer().getY();
         int nx = cx + dx;
         int ny = cy + dy;
-        
+
         // Vérifier si c'est un mur classique
         if (isWall(nx, ny)) {
             if (hitCount == 20) {
@@ -322,27 +335,27 @@ public class MazeFreeController {
             }
             return;
         }
-        
+
         Position newPos = new Position(nx, ny);
-        
+
         // Vérifier s'il y a un obstacle
         Obstacle obstacle = model.getObstacleAt(newPos);
         if (obstacle != null && !obstacle.isTraversed()) {
             if (obstacle.canTraverse(model.getPlayer().getInventory())) {
                 // Le joueur peut passer !
                 obstacle.setTraversed(true);
-                statusLabel.setText(" Vous utilisez " + 
-                                obstacle.getType().getRequiredItem().getName() + 
-                                " pour traverser " + 
-                                obstacle.getType().getName());
+                statusLabel.setText(" Vous utilisez " +
+                        obstacle.getType().getRequiredItem().getName() +
+                        " pour traverser " +
+                        obstacle.getType().getName());
                 // Déplacement effectué
                 model.getPlayer().seDeplacer(nx, ny);
             } else {
                 // Le joueur n'a pas l'item requis
-                statusLabel.setText(" Vous avez besoin de : " + 
-                                obstacle.getType().getRequiredItem().getName() + 
-                                " pour traverser " + 
-                                obstacle.getType().getName());
+                statusLabel.setText(" Vous avez besoin de : " +
+                        obstacle.getType().getRequiredItem().getName() +
+                        " pour traverser " +
+                        obstacle.getType().getName());
                 return; // Bloque le déplacement
             }
         } else {
@@ -350,14 +363,14 @@ public class MazeFreeController {
             model.getPlayer().seDeplacer(nx, ny);
             statusLabel.setText("");
         }
-        
+
         // Vérifier s'il y a un item à ramasser
         Item item = model.getItemAt(newPos);
         if (item != null && !item.isCollected()) {
             model.getPlayer().collectItem(item);
             statusLabel.setText(" Item collecté : " + item.getType().getName() + " " + item.getType().getSymbol());
         }
-        
+
         hitCount = 0;
         checkWin();
     }
@@ -372,18 +385,32 @@ public class MazeFreeController {
         int y = model.getPlayer().getY();
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
             movementBlocked = true;
-            if (statusLabel != null)
-                statusLabel.setText("GAGNÉ !");
-            PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
-            delay.setOnFinished(e -> {
-                if (statusLabel != null)
-                    statusLabel.setText("");
-                genererNewMaze();
-                gameArea.setFocusTraversable(true);
-                gameArea.requestFocus();
-            });
-            delay.play();
+            String msgWin = "GAGNÉ ! Labyrinthe complété en";
+
+            int minutes = temps / 60;
+            if (minutes >= 120) {
+                msgWin = msgWin  + " " + minutes + " minutes";
+            } else if (minutes >= 60) {
+                msgWin = msgWin  + " " + minutes + " minute"; // 1 minute
+            }
+            
+            int secondes = temps % 60;
+            if (secondes > 1) {
+                msgWin = msgWin + " " + secondes + " secondes";
+            } else if (secondes == 1) {
+                msgWin = msgWin + " " + secondes + " seconde";
+            }
+
+            if(temps == 0) {
+                msgWin = "Bah, 0 secondes? Faudrait agrandir le labyrinthe nan?";
+            }
+
+            statusLabel.setText(msgWin);
+            timer.stop();
         }
+
+        int min = temps / 60;
+        int sec = temps % 60;
     }
 
     /**
@@ -437,7 +464,7 @@ public class MazeFreeController {
                 // Si la vue carte est sélectionnée, on s'assure que la vue fenêtre est masquée
                 windowVue.setVisible(false);
                 windowVue.setManaged(false);
-                
+
                 this.vueMap = new MazeViewMapFX(model);
                 this.gameArea.getChildren().add(vueMap);
                 statusLabel.setText("Bon courage a toi aventurier");
@@ -457,6 +484,7 @@ public class MazeFreeController {
                 }
                 this.gameArea.getChildren().add(vue);
             }
+            startTimer();
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Veuillez entrez des nombres valides pour générer un labyrinthe.");
@@ -544,7 +572,8 @@ public class MazeFreeController {
         labelY.setFont(FontController.getTexteFont());
 
         this.checkWindowVueLabel.setStyle("-fx-text-fill: #ffffff;");
-        // this.checkVueMapLabel.setFont(FontController.getTexteFont()); // Doublon corrigé
+        // this.checkVueMapLabel.setFont(FontController.getTexteFont()); // Doublon
+        // corrigé
 
         this.checkVueMapLabel.setStyle("-fx-text-fill: #ffffff;");
         this.checkWindowVueLabel.setFont(FontController.getTexteFont());
@@ -554,6 +583,34 @@ public class MazeFreeController {
 
         this.btnGoHome.setStyle(cssButton);
         btnGoHome.setFont(FontController.getTexteFont());
+
+        this.timerLabel.setStyle("-fx-text-fill: #ffffff;");
+        this.timerLabel.setFont(FontController.getTexteFont());
+
+        this.checkVueMapLabel.setFont(FontController.getTexteFont());
+    }
+
+    private void updateTimerLabel() {
+        int min = temps / 60;
+        int sec = temps % 60;
+        timerLabel.setText(String.format("%02d:%02d", min, sec));
+    }
+
+    private void startTimer() {
+        if (timer != null)
+            timer.stop();
+
+        temps = 0;
+        timerLabel.setText("00:00");
+
+        timer = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    temps++;
+                    updateTimerLabel();
+                }));
+
+        timer.setCycleCount(Animation.INDEFINITE);
+        timer.play();
     }
 
 }

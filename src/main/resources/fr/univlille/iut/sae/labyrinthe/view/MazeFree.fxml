@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="gamePane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeFreeController">
+<BorderPane fx:id="gamePane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univlille.iut.sae.labyrinthe.controller.MazeFreeController">
 
     <center>
         <StackPane fx:id="gameArea" prefHeight="420.0" prefWidth="800.0" BorderPane.alignment="CENTER" />
@@ -28,14 +28,14 @@
                 <HBox fx:id="containerLabel" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0">
                     <children>
                   
-                          <StackPane minWidth="220.0" prefWidth="220.0" prefHeight="80.0" HBox.hgrow="NEVER">
+                          <StackPane minWidth="-Infinity" prefWidth="300.0" HBox.hgrow="NEVER">
                               <HBox.margin>
                                   <Insets left="10.0" />
                               </HBox.margin>
                               <Label fx:id="statusLabel" alignment="CENTER_LEFT" text="Bon courage à toi aventurier" wrapText="true" />
                           </StackPane>
                         
-                          <Region HBox.hgrow="ALWAYS" />
+                          <Region minWidth="-Infinity" prefWidth="50.0" />
 
                           <VBox alignment="CENTER" prefHeight="100.0" spacing="20.0" HBox.hgrow="NEVER">
                               <children>
@@ -85,7 +85,10 @@
                                                   <Label fx:id="checkWindowVueLabel" text="Vue en mode Fenêtre" />
                                               </children>
                                           </VBox>
-                                          <Region prefHeight="200.0" prefWidth="200.0" />
+            
+                                      <StackPane minWidth="100.0" prefHeight="80.0" prefWidth="100.0">
+                                        <Label fx:id="timerLabel" alignment="CENTER" text="00:00" />
+                                      </StackPane>
                                           <VBox alignment="TOP_CENTER" prefHeight="200.0">
                                               <children>
                                                   <CheckBox fx:id="checkVueMap" mnemonicParsing="false">
@@ -101,9 +104,9 @@
                               </children>
                           </VBox>
 
-                          <Region HBox.hgrow="ALWAYS" />
+                          <Region minWidth="-Infinity" prefWidth="50.0" />
 
-                          <StackPane fx:id="mapSpace" minWidth="200.0" prefWidth="200.0" prefHeight="200.0" HBox.hgrow="NEVER">
+                          <StackPane fx:id="mapSpace" minWidth="-Infinity" prefHeight="200.0" prefWidth="300.0" HBox.hgrow="NEVER">
                               <HBox.margin>
                                   <Insets right="10.0" />
                               </HBox.margin>
@@ -114,6 +117,9 @@
                               </StackPane>
                           </StackPane>
                     </children>
+               <padding>
+                  <Insets left="50.0" right="50.0" />
+               </padding>
                 </HBox>
             </children>
         </VBox>
