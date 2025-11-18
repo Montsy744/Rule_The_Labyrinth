@@ -1,6 +1,7 @@
 package fr.univlille.iut.sae.labyrinthe.model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * Représente une position 2D dans le labyrinthe avec des coordonnées entières x et y.
@@ -76,6 +77,16 @@ public class Position implements Serializable {
         if (getClass() != obj.getClass()) return false;
         Position other = (Position) obj;
         return this.x == other.getX() && this.y == other.getY();
+    }
+
+    /**
+     * Calcule le hash code basé sur les coordonnées x et y.
+     *
+     * @return le hash code de cette position
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
     }
 
     @Override

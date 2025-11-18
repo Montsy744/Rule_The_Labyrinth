@@ -1,4 +1,45 @@
 ========================================
 DÉBUT placeItemsAndObstacles()
+<<<<<<< HEAD
 Taille: 31 x 31
 ABANDON: Labyrinthe trop petit
+=======
+Taille: 51 x 51
+Taille OK
+Obstacles sélectionnés: [COLLAPSING_FLOOR, THORN_FIELD, DARK_PASSAGE]
+Recherche du chemin...
+Chemin trouvé: 173 positions
+Taille de zone: 43
+
+--- Paire 1/3 ---
+Index item: 21, Index obstacle: 64
+Item ANTI_FALL_CAPE placé à (2, 13)
+  Type de cellule: 'item'
+  ITEM_TYPE = 'item'
+  Égal ? true
+Obstacle COLLAPSING_FLOOR placé à (13, 41)
+  Type de cellule: 'obstacle'
+
+--- Paire 2/3 ---
+Index item: 64, Index obstacle: 107
+Item THORN_SICKLE placé à (14, 41)
+  Type de cellule: 'item'
+  ITEM_TYPE = 'item'
+  Égal ? true
+Obstacle THORN_FIELD placé à (23, 32)
+  Type de cellule: 'obstacle'
+
+--- Paire 3/3 ---
+Index item: 107, Index obstacle: 150
+Item TORCH placé à (22, 33)
+  Type de cellule: 'item'
+  ITEM_TYPE = 'item'
+  Égal ? true
+Obstacle DARK_PASSAGE placé à (41, 35)
+  Type de cellule: 'obstacle'
+
+RÉSUMÉ:
+  Items placés: 3
+  Obstacles placés: 3
+========================================
+>>>>>>> refs/remotes/origin/main
