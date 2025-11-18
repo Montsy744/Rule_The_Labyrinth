@@ -203,4 +203,17 @@ public class Player implements Serializable{
         return new HashSet<>(inventory);
     }
 
+    /**
+     * Marque une étape comme complétée.
+     *
+     * @param step l'étape à marquer comme complétée
+     */
+    public void completeStep(Step step) {
+        if (step != null) {
+            if (historique == null) {
+                historique = new HashMap<>();
+            }
+            historique.put(step, true);
+        }
+    }
 }
