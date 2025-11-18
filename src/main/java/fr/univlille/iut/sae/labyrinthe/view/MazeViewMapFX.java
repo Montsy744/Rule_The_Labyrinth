@@ -4,8 +4,9 @@ import java.util.Arrays;
 import java.util.Stack;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
-import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.Position;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ObstacleCellule;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -19,6 +20,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
     private Image playerImage;
     private Image doorImage;
     private Image mistImage;
+    private Image chestImage;
 
     private final ImageLoader imageLoader = new ImageLoader();
 
@@ -39,6 +41,7 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
         this.playerImage = imageLoader.getImage("player1.png");
         this.doorImage   = imageLoader.getImage("door.png");
         this.mistImage   = imageLoader.getImage("brume.png");
+        this.chestImage  = imageLoader.getImage("chestClose.png");
 
         initiateModel();
         update();
@@ -83,7 +86,33 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                             gc.setFill(Color.web("#78DAED"));
                             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                         }
-                    } else {
+                    } else if (cellule.getType().equals(Cellule.ITEM_TYPE)) {
+                        if (chestImage != null) {
+                            gc.setFill(Color.web("#68603B"));
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                            gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
+                        } else { 
+                            gc.setFill(Color.GOLD);
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        }
+                    } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
+                        ObstacleCellule obsCell = (ObstacleCellule) cellule;
+                        Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
+                        if (obsImage != null) {
+                            gc.setFill(Color.web("#00271F"));
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                            
+                            // Augmenter la taille de l'image 
+                            double facteur = 1.2; 
+                            double nouvelletaille = tailleCellule * facteur;
+                            double offset = (tailleCellule - nouvelletaille) / 2; // Pour centrer l'image
+                            
+                            gc.drawImage(obsImage, posX + offset, posY + offset, nouvelletaille, nouvelletaille);
+                        } else { 
+                            gc.setFill(Color.RED);
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        }
+                    }else {
                         gc.setFill(Color.web("#68603B"));
                         gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                     }
