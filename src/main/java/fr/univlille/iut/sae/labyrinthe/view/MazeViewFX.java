@@ -2,6 +2,7 @@ package fr.univlille.iut.sae.labyrinthe.view;
 
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ObstacleCellule;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -69,35 +70,47 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                 Cellule cellule = model.getGrid()[y][x];
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                if (wallImage != null) {
-                    gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
+                    if (wallImage != null) {
+                        gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
+                    } else {
+                        gc.setFill(Color.web("#403618"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
+                } else if (cellule.getType().equals(Cellule.END_TYPE)) {
+                    if (doorImage != null) {
+                        gc.setFill(Color.web("#000000"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
+                    } else { 
+                        gc.setFill(Color.web("#78DAED"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
+                } else if (cellule.getType().equals(Cellule.ITEM_TYPE)) {
+                    if (chestImage != null) {
+                        gc.setFill(Color.web("#68603B"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
+                    } else { 
+                        gc.setFill(Color.GOLD);
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
+                } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
+                    ObstacleCellule obsCell = (ObstacleCellule) cellule;
+                    Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
+
+                    if (obsImage != null) {
+                        gc.setFill(Color.web("#000000"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        gc.drawImage(obsImage, posX, posY, tailleCellule, tailleCellule);
+                    } else { 
+                        gc.setFill(Color.RED);
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    }
                 } else {
-                    gc.setFill(Color.web("#403618"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                }
-            } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                if (doorImage != null) {
-                    gc.setFill(Color.web("#000000"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
-                } else { 
-                    gc.setFill(Color.web("#78DAED"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                }
-            } else if (cellule.getType().equals(Cellule.ITEM_TYPE)) {
-                if (chestImage != null) {
+                    // Dessiner un passage normal
                     gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
-                } else { 
-                    gc.setFill(Color.GOLD);
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 }
-            } else {
-                // Dessiner un passage normal
-                gc.setFill(Color.web("#68603B"));
-                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-            }
 
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
