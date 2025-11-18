@@ -72,6 +72,8 @@ public class ImageLoader {
             return "door/" + filename;
         } else if (filename.contains("chest")){
             return "chest/" + filename;
+        } else if (filename.contains("obstacle")){
+            return "obstacle/" + filename;
         }
         return filename;
     }
