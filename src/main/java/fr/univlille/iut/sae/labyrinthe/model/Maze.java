@@ -385,7 +385,7 @@ public class Maze implements MazeObservable {
                 ItemType itemType = obstacleType.getRequiredItem();
                 
                 int itemIndex = zoneSize * i + zoneSize / 2;
-                int obstacleIndex = zoneSize * (i + 1) + zoneSize / 2;
+                int obstacleIndex = zoneSize * (i + 2) + zoneSize / 2;
                 
                 itemIndex = Math.max(1, Math.min(itemIndex, pathToExit.size() - 2));
                 obstacleIndex = Math.max(1, Math.min(obstacleIndex, pathToExit.size() - 2));
