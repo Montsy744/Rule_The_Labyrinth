@@ -8,31 +8,28 @@ package fr.univlille.iut.sae.labyrinthe.model.item_obstacle;
 public enum ObstacleType {
 
     /** Porte fermée nécessitant une clé. */
-    LOCKED_DOOR(ItemType.KEY, "Porte verrouillée", ""),
+    LOCKED_DOOR(ItemType.KEY, "Porte verrouillée", "obstaclePorteBlinde.png"),
 
     /** Mur fragile pouvant être brisé avec un marteau. */
-    BROKEN_WALL(ItemType.HAMMER, "Mur fragile", ""),
+    BROKEN_WALL(ItemType.HAMMER, "Mur fragile", "obstacleMurFissure.png"),
 
     /** Passage trop sombre à traverser sans torche. */
-    DARK_PASSAGE(ItemType.TORCH, "Passage sombre", ""),
+    DARK_PASSAGE(ItemType.TORCH, "Passage sombre", "obstacleCavité.png"),
 
     /** Zone de lave franchissable uniquement avec des bottes adaptées. */
-    LAVA(ItemType.BOOTS, "Lave", ""),
-
-    /** Mur fissuré demandant un marteau lourd. */
-    CRACKED_WALL(ItemType.HEAVY_HAMMER, "Mur fissuré", ""),
+    LAVA(ItemType.BOOTS, "Lave", "obstacleLave.png"),
 
     /** Ravin nécessitant des bottes de double-saut. */
-    RAVINE(ItemType.DOUBLE_JUMP_BOOTS, "Ravin", ""),
+    RAVINE(ItemType.DOUBLE_JUMP_BOOTS, "Ravin", "obstacleRavin.png"),
 
     /** Barrière électrique traversable avec des gants isolants. */
-    ELECTRIC_BARRIER(ItemType.INSULATING_GLOVES, "Barrière électrique", ""),
+    ELECTRIC_BARRIER(ItemType.INSULATING_GLOVES, "Barrière électrique", "obstacleElectrique.png"),
 
     /** Champ de ronces coupable uniquement à l’aide d’une faucille. */
-    THORN_FIELD(ItemType.THORN_SICKLE, "Champ de ronces", ""),
+    THORN_FIELD(ItemType.THORN_SICKLE, "Champ de ronces", "obstacleRonce.png"),
 
     /** Sol instable qui s’effondre, nécessitant une cape anti-chute. */
-    COLLAPSING_FLOOR(ItemType.ANTI_FALL_CAPE, "Sol qui s'effondre", "");
+    COLLAPSING_FLOOR(ItemType.ANTI_FALL_CAPE, "Sol qui s'effondre", "obstacleTrou.png");
 
     private final ItemType requiredItem;
     private final String name;
