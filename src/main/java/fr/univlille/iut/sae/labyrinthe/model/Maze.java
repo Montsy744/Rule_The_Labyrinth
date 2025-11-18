@@ -459,22 +459,29 @@ public class Maze implements MazeObservable {
         Set<Position> visited = new HashSet<>();
         
         Position start = new Position(player.getX(), player.getY());
+        Position end = endPosition;
+        
         queue.add(start);
         visited.add(start);
         parent.put(start, null);
         
         int iterations = 0;
-        int maxIterations = 20000; // Limite de sécurité
         
-        while (!queue.isEmpty() && iterations < maxIterations) {
+        while (!queue.isEmpty()) {
             iterations++;
+            
+            // Sécurité : mais normalement ne devrait jamais être atteint
+            if (iterations > width * height * 2) {
+                return null;
+            }
+            
             Position current = queue.poll();
             
             // Sortie trouvée ?
-            if (current.equals(endPosition)) {
+            if (current.equals(end)) {
                 // Reconstruire le chemin
                 List<Position> path = new ArrayList<>();
-                Position p = endPosition;
+                Position p = end;
                 while (p != null) {
                     path.add(0, p);
                     p = parent.get(p);
@@ -483,13 +490,30 @@ public class Maze implements MazeObservable {
             }
             
             // Explorer les 4 voisins
-            ArrayList<Position> neighbors = MazeGenerator.getNeighborhood(current);
-            for (Position neighbor : neighbors) {
-                // Vérifications de base
-                if (!MazeGenerator.isInBound(grid, neighbor)) continue;
-                if (visited.contains(neighbor)) continue;
-                if (grid[neighbor.getY()][neighbor.getX()].getType().equals(Cellule.WALL_TYPE)) continue;
+            int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+            
+            for (int[] dir : directions) {
+                int newX = current.getX() + dir[0];
+                int newY = current.getY() + dir[1];
                 
+                // Vérifier les limites
+                if (newX < 0 || newX >= width || newY < 0 || newY >= height) {
+                    continue;
+                }
+                
+                Position neighbor = new Position(newX, newY);
+                
+                // Déjà visité ? IMPORTANT: vérifier AVANT d'ajouter à la queue
+                if (visited.contains(neighbor)) {
+                    continue;
+                }
+                
+                // Mur ?
+                if (grid[newY][newX].getType().equals(Cellule.WALL_TYPE)) {
+                    continue;
+                }
+                
+                // Marquer comme visité IMMÉDIATEMENT
                 visited.add(neighbor);
                 parent.put(neighbor, current);
                 queue.add(neighbor);
