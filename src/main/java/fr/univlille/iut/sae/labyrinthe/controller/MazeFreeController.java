@@ -21,11 +21,9 @@ import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
 import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
-import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos; // Import inutilisé après correction
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -35,7 +33,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority; // Import inutilisé après correction
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -166,20 +163,15 @@ public class MazeFreeController {
             e.consume(); // empêche le focus de descendre sur les boutons
         });
 
-        // --- CORRECTION DU DÉCALAGE ---
-        // 1. On ne crée plus de HBox wrapper.
-        // 2. On masque la carte interne au démarrage (mapSpace reste pour l'espace).
         windowVue.setVisible(false);
         windowVue.setManaged(false);
 
-        // On écoute les changements de l'état du CheckBox
+        // On écoute les changements d'état du CheckBox
         checkWindowVue.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {// Si coché, on rend le StackPane visible
                 checkWindowVue.setSelected(true);
                 checkVueMap.setSelected(false);
 
-                // CORRECTION : On manipule windowVue, pas le wrapper. mapSpace maintient
-                // l'espace.
                 windowVue.setVisible(newValue);
                 windowVue.setManaged(newValue); // Permet de libérer ou réserver l'espace dans le layout
 
@@ -204,7 +196,6 @@ public class MazeFreeController {
             } else { // Si décoché
                 checkWindowVue.setSelected(false);
 
-                // CORRECTION : On manipule windowVue.
                 windowVue.setVisible(false);
                 windowVue.setManaged(false); // Libère l'espace du contenu de la carte
                 gameArea.getChildren().clear();
@@ -407,9 +398,6 @@ public class MazeFreeController {
             statusLabel.setText(msgWin);
             timer.stop();
         }
-
-        int min = temps / 60;
-        int sec = temps % 60;
     }
 
     /**
@@ -571,8 +559,6 @@ public class MazeFreeController {
         labelY.setFont(FontController.getTexteFont());
 
         this.checkWindowVueLabel.setStyle("-fx-text-fill: #ffffff;");
-        // this.checkVueMapLabel.setFont(FontController.getTexteFont()); // Doublon
-        // corrigé
 
         this.checkVueMapLabel.setStyle("-fx-text-fill: #ffffff;");
         this.checkWindowVueLabel.setFont(FontController.getTexteFont());

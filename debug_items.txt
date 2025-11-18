@@ -1,7 +1,4 @@
 ========================================
 DÉBUT placeItemsAndObstacles()
-Taille: 51 x 51
-Taille OK
-Obstacles sélectionnés: [BROKEN_WALL, LOCKED_DOOR, THORN_FIELD]
-Recherche du chemin...
-ABANDON: Chemin trop court ou inexistant
+Taille: 31 x 31
+ABANDON: Labyrinthe trop petit

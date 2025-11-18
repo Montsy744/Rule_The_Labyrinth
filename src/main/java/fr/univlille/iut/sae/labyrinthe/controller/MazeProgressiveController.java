@@ -20,7 +20,6 @@ import fr.univlille.iut.sae.labyrinthe.view.StartView;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewMapFX;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
-import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -107,23 +106,6 @@ public class MazeProgressiveController {
     // Pour le timer
     private Timeline timer;
     private int temps = 0;
-
-    /**
-     * Vérifie si l'étape 2 est débloquée pour le joueur.
-     *
-     * @return true si l'étape 2 est débloquée
-     */
-    private boolean isStep2Unlocked() {
-        if (player == null || player.getHistorique() == null)
-            return false;
-        for (Map.Entry<Step, Boolean> e : player.getHistorique().entrySet()) {
-            Step s = e.getKey();
-            if (s.getStep() == 1 && Boolean.TRUE.equals(e.getValue())) {
-                return true;
-            }
-        }
-        return false;
-    }
 
     /**
      * Applique les verrous/déverrouillage des étapes selon la progression du joueur.
@@ -444,7 +426,6 @@ public class MazeProgressiveController {
 
             updateSelectedLabel(currentStep);
             applyLocks();
-            loadNextStep();
         }
     }
 
@@ -767,38 +748,5 @@ public class MazeProgressiveController {
 
         timer.setCycleCount(Animation.INDEFINITE);
         timer.play();
-    }
-
-    /**
-    * Charge l'étape suivante du même niveau de difficulté.
-    * Si aucune étape suivante n'est disponible, reste sur l'étape actuelle.
-    */
-    private void loadNextStep() {
-        int currentStepNum = currentStep.getStep();
-        int currentDiff = currentStep.getDiff();
-
-        Step nextStep = Step.fromLevelAndDifficulty(currentStepNum + 1, currentDiff);
-
-        if (nextStep != null) {
-            currentStep = nextStep;
-            pendingStep = currentStep;
-
-            this.model = new Maze(currentStep.getPercentWall(),
-                    currentStep.getWidth() / 2,
-                    currentStep.getHeight() / 2,
-                    this.player,
-                    this.type);
-            this.vue = new MazeViewFX(model);
-            this.gameArea.getChildren().setAll(vue);
-
-            if (txtNomEtape != null) {
-                txtNomEtape.setText("Étape actuelle : " + currentStep.getToString());
-            }
-
-            selectRadioFor(pendingStep);
-            updateSelectedLabel(pendingStep);
-            applyLocks();
-            applyStep(currentStep, false);
-        }
     }
 }
