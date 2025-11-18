@@ -174,7 +174,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 - **Hugo Straseele :**
   - refactorisation de nos code
   - v2 du code pour choisir son perso
-  - Code pour avoir des items et des obstacles dans le jeux
+  - Code pour avoir des items et des obstacles dans le jeux (model)
   - Création de design pour les obstacles et les coffres
 
 - **Valentino Paganin :**
@@ -188,5 +188,22 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 - **Sewan Hamida :**
   - ajout de tests de logique, de victoire, et de déblocage des niveaux
   - correction de bugs, blocage du joueur à la fin d'un niveau
+
+***
+
+# Semaine 9
+
+## Contributions de l’équipe
+
+- **Hugo Straseele :**
+  - Code pour avoir des items et des obstacles dans le jeux (view & model)
+
+- **Valentino Paganin :**
+  
+- **Martin Morenville :**
+
+
+- **Sewan Hamida :**
+
 
 ***
