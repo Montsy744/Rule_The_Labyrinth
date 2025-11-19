@@ -1,9 +1,0 @@
-Recherche de chemin:
-  Départ: (1, 1)
-  Arrivée: (49, 49)
-  Grille: 51 x 51
-  Type cellule départ: path
-  Type cellule arrivée: end
-ÉCHEC après 20000 itérations
-Cellules visitées: 44002
-La sortie est-elle accessible ?
