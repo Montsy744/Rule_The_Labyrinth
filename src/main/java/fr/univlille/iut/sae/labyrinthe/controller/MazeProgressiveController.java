@@ -246,6 +246,12 @@ public class MazeProgressiveController {
      */
     @FXML
     public void goHome(ActionEvent event) throws Exception {
+        if(timer != null) {
+            timer.stop();
+            if(audioPlayer != null) {
+                audioPlayer.stop();
+            }
+        }
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         StartView startView = new StartView();
         startView.show(stage);
