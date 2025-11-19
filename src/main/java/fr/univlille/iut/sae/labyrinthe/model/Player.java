@@ -24,6 +24,7 @@ public class Player implements Serializable{
     private HashMap<Step,Boolean> historique;
     private String characterImage;
     private Set<ItemType> inventory;
+    private int score;
 
     private Maze maze; // Référence au labyrinthe
 
@@ -40,6 +41,7 @@ public class Player implements Serializable{
         this.pos = new Position(0, 0);
         this.historique = new HashMap<>();
         this.inventory = new HashSet<>();
+        this.score = 0;
     }
 
     /**
@@ -78,6 +80,13 @@ public class Player implements Serializable{
     public Progress getProg() {return prog;}
 
     /**
+     * Retourne le score du joueur.
+     *
+     * @return le score en int
+     */
+    public int getScore() {return score;}
+
+    /**
      * Associe un labyrinthe au joueur.
      * <p>
      * Nécessaire pour notifier les observateurs lorsque le joueur se déplace.
@@ -87,6 +96,15 @@ public class Player implements Serializable{
      */
     public void setMaze(Maze maze) {
         this.maze = maze;
+    }
+
+    /**
+     * Remplace le score du joueur
+     *
+     * @param i le score à mettre
+     */
+    public void setScore(int i) {
+        this.score = i;
     }
 
     /**
