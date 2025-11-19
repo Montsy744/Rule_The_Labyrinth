@@ -26,13 +26,18 @@ import fr.univlille.iut.sae.labyrinthe.view.MazeObserver;
 /**
  * Représente un labyrinthe composé d'une grille de cellules.
  * <p>
- * Le labyrinthe peut être généré de différentes manières selon le type de génération choisi :
+ * Le labyrinthe peut être généré de différentes manières selon le type de
+ * génération choisi :
  * <ul>
- *     <li>{@link GenerationType#RANDOM} : génération aléatoire simple avec un pourcentage de murs défini.</li>
- *     <li>{@link GenerationType#PATH_MERGING} : génération par fusion de chemins garantissant la connectivité.</li>
- *     <li>{@link GenerationType#NOGENERATION} : aucune génération, utile pour les tests.</li>
+ * <li>{@link GenerationType#RANDOM} : génération aléatoire simple avec un
+ * pourcentage de murs défini.</li>
+ * <li>{@link GenerationType#PATH_MERGING} : génération par fusion de chemins
+ * garantissant la connectivité.</li>
+ * <li>{@link GenerationType#NOGENERATION} : aucune génération, utile pour les
+ * tests.</li>
  * </ul>
- * Le labyrinthe contient un joueur, une position de sortie et vérifie toujours la possibilité d’un chemin.
+ * Le labyrinthe contient un joueur, une position de sortie et vérifie toujours
+ * la possibilité d’un chemin.
  * </p>
  */
 public class Maze implements MazeObservable {
@@ -66,23 +71,24 @@ public class Maze implements MazeObservable {
     /** Type de génération utilisé. */
     private GenerationType generationType;
 
-    private List<Item> items;        
+    private List<Item> items;
     private List<Obstacle> obstacles;
 
     /**
-     * Constructeur principal permettant de générer un labyrinthe complet selon un type de génération choisi.
+     * Constructeur principal permettant de générer un labyrinthe complet selon un
+     * type de génération choisi.
      *
-     * @param percentWall     Pourcentage de murs à placer.
-     * @param width           Largeur du labyrinthe.
-     * @param height          Hauteur du labyrinthe.
-     * @param player          Joueur associé au labyrinthe.
-     * @param type            Type de génération ({@link GenerationType}).
+     * @param percentWall Pourcentage de murs à placer.
+     * @param width       Largeur du labyrinthe.
+     * @param height      Hauteur du labyrinthe.
+     * @param player      Joueur associé au labyrinthe.
+     * @param type        Type de génération ({@link GenerationType}).
      */
     public Maze(int percentWall, int width, int height, Player player, GenerationType type) {
         this.percentWall = percentWall;
         this.player = player;
 
-        //sassurer que le maze soit bien implenter au joueur pour les notify 
+        // sassurer que le maze soit bien implenter au joueur pour les notify
         this.player.setMaze(this);
 
         this.items = new ArrayList<>();
@@ -98,7 +104,7 @@ public class Maze implements MazeObservable {
             }
         }
 
-        int nb_essai = 0; // pour les tests 
+        int nb_essai = 0; // pour les tests
 
         switch (generationType) {
             case RANDOM:
@@ -134,7 +140,8 @@ public class Maze implements MazeObservable {
     }
 
     /**
-     * Constructeur par défaut : crée un labyrinthe aléatoire ({@link GenerationType#RANDOM}).
+     * Constructeur par défaut : crée un labyrinthe aléatoire
+     * ({@link GenerationType#RANDOM}).
      *
      * @param percentWall Pourcentage de murs.
      * @param width       Largeur du labyrinthe.
@@ -208,9 +215,11 @@ public class Maze implements MazeObservable {
         return grid;
     }
 
-    /**Modifie la valeur du grid 
+    /**
+     * Modifie la valeur du grid
+     * 
      * @param grid nouvelle grille
-    */
+     */
     public void setGrid(Cellule[][] grid) {
         this.grid = grid;
     }
@@ -218,7 +227,8 @@ public class Maze implements MazeObservable {
     /**
      * Ajoute un observateur au labyrinthe.
      * <p>
-     * L'observateur sera notifié à chaque modification du labyrinthe via {@link #notifyObservers()}.
+     * L'observateur sera notifié à chaque modification du labyrinthe via
+     * {@link #notifyObservers()}.
      * </p>
      *
      * @param observer l'observateur à ajouter
@@ -236,11 +246,11 @@ public class Maze implements MazeObservable {
      *
      * @param observer l'observateur à retirer
      */
-    @Override    
+    @Override
     public void removeObserver(MazeObserver observer) {
         observers.remove(observer);
     }
-    
+
     /**
      * Notifie tous les observateurs enregistrés d'une modification du labyrinthe.
      * <p>
@@ -346,50 +356,53 @@ public class Maze implements MazeObservable {
      *
      * @return une liste contenant tous les items
      */
-    public List<Item> getItems() { return items; }
+    public List<Item> getItems() {
+        return items;
+    }
 
     /**
      * Renvoie la liste complète des obstacles présents dans le labyrinthe.
      *
      * @return une liste contenant tous les obstacles
      */
-    public List<Obstacle> getObstacles() { return obstacles; }
+    public List<Obstacle> getObstacles() {
+        return obstacles;
+    }
 
     /**
-     * Place les items et obstacles de manière à garantir qu'on peut toujours progresser
+     * Place les items et obstacles de manière à garantir qu'on peut toujours
+     * progresser
      * SEULEMENT pour les labyrinthes de 50x50 ou plus grand
      */
     private void placeItemsAndObstacles() {
         try {
-            
-            if (this.width < 50 || this.height < 50) {
+
+            if (this.width < 20 || this.height < 20) {
                 return;
             }
-            
-            
+
             List<ObstacleType> availableObstacles = new ArrayList<>(Arrays.asList(ObstacleType.values()));
             Collections.shuffle(availableObstacles);
             List<ObstacleType> selectedObstacles = availableObstacles.subList(0, 3);
-            
-            
+
             List<Position> pathToExit = findSimplePathBFS();
-            
+
             if (pathToExit == null || pathToExit.size() < 10) {
                 return;
             }
 
             int zoneSize = pathToExit.size() / 4;
-            
+
             for (int i = 0; i < selectedObstacles.size(); i++) {
                 ObstacleType obstacleType = selectedObstacles.get(i);
                 ItemType itemType = obstacleType.getRequiredItem();
-                
+
                 int itemIndex = zoneSize * i + zoneSize / 2;
                 int obstacleIndex = zoneSize * (i + 2) + zoneSize / 2;
-                
+
                 itemIndex = Math.max(1, Math.min(itemIndex, pathToExit.size() - 2));
                 obstacleIndex = Math.max(1, Math.min(obstacleIndex, pathToExit.size() - 2));
-                
+
                 Position itemPos = findFreePositionNear(pathToExit.get(itemIndex), 10);
                 if (itemPos != null) {
                     Item item = new Item(itemType, itemPos);
@@ -407,7 +420,7 @@ public class Maze implements MazeObservable {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        
+
     }
 
     /**
@@ -417,26 +430,26 @@ public class Maze implements MazeObservable {
         Queue<Position> queue = new LinkedList<>();
         Map<Position, Position> parent = new HashMap<>();
         Set<Position> visited = new HashSet<>();
-        
+
         Position start = new Position(player.getX(), player.getY());
         Position end = endPosition;
-        
+
         queue.add(start);
         visited.add(start);
         parent.put(start, null);
-        
+
         int iterations = 0;
-        
+
         while (!queue.isEmpty()) {
             iterations++;
-            
+
             // Sécurité : mais normalement ne devrait jamais être atteint
             if (iterations > width * height * 2) {
                 return null;
             }
-            
+
             Position current = queue.poll();
-            
+
             // Sortie trouvée ?
             if (current.equals(end)) {
                 // Reconstruire le chemin
@@ -448,31 +461,31 @@ public class Maze implements MazeObservable {
                 }
                 return path;
             }
-            
+
             // Explorer les 4 voisins
-            int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
-            
+            int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
+
             for (int[] dir : directions) {
                 int newX = current.getX() + dir[0];
                 int newY = current.getY() + dir[1];
-                
+
                 // Vérifier les limites
                 if (newX < 0 || newX >= width || newY < 0 || newY >= height) {
                     continue;
                 }
-                
+
                 Position neighbor = new Position(newX, newY);
-                
+
                 // Déjà visité ? IMPORTANT: vérifier AVANT d'ajouter à la queue
                 if (visited.contains(neighbor)) {
                     continue;
                 }
-                
+
                 // Mur ?
                 if (grid[newY][newX].getType().equals(Cellule.WALL_TYPE)) {
                     continue;
                 }
-                
+
                 // Marquer comme visité IMMÉDIATEMENT
                 visited.add(neighbor);
                 parent.put(neighbor, current);
@@ -490,13 +503,13 @@ public class Maze implements MazeObservable {
         if (isPositionFreeForItem(target)) {
             return target;
         }
-        
+
         Random random = new Random();
-        
+
         // Chercher en élargissant le rayon
         for (int radius = 1; radius <= maxRadius; radius++) {
             List<Position> candidates = new ArrayList<>();
-            
+
             // Parcourir le carré de rayon 'radius'
             for (int dx = -radius; dx <= radius; dx++) {
                 for (int dy = -radius; dy <= radius; dy++) {
@@ -509,7 +522,7 @@ public class Maze implements MazeObservable {
                     }
                 }
             }
-            
+
             // Retourner une position aléatoire parmi les candidates
             if (!candidates.isEmpty()) {
                 return candidates.get(random.nextInt(candidates.size()));
@@ -526,29 +539,29 @@ public class Maze implements MazeObservable {
         if (!MazeGenerator.isInBound(grid, pos)) {
             return false;
         }
-        
+
         // Sur le bord ?
         if (pos.getX() == 0 || pos.getX() == width - 1 ||
-            pos.getY() == 0 || pos.getY() == height - 1) {
+                pos.getY() == 0 || pos.getY() == height - 1) {
             return false;
         }
-        
+
         // Sur le joueur ou la sortie ?
-        if (pos.equals(endPosition) || 
-            (pos.getX() == player.getX() && pos.getY() == player.getY())) {
+        if (pos.equals(endPosition) ||
+                (pos.getX() == player.getX() && pos.getY() == player.getY())) {
             return false;
         }
-        
+
         // Mur ?
         if (grid[pos.getY()][pos.getX()].getType().equals(Cellule.WALL_TYPE)) {
             return false;
         }
-        
+
         // Déjà occupé ?
         if (getItemAt(pos) != null || getObstacleAt(pos) != null) {
             return false;
         }
-        
+
         return true;
     }
 }
