@@ -45,6 +45,18 @@ public class ChooseSkinController {
 
         rbPlayer1.setSelected(true); //le premier rb est séléctionner par deffaut
 
+        pane1.setOnMouseClicked(event -> {
+            rbPlayer1.setSelected(true);
+        });
+
+        pane2.setOnMouseClicked(event -> {
+            rbPlayer2.setSelected(true);
+        });
+
+        pane3.setOnMouseClicked(event -> {
+            rbPlayer3.setSelected(true);
+        });
+
         dessinerPlayer();
 
     }
