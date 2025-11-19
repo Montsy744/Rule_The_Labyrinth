@@ -396,9 +396,9 @@ public class MazeProgressiveController {
             String msgWin = "GAGNÉ ! Labyrinthe complété en";
 
             int minutes = temps / 60;
-            if (minutes >= 120) {
+            if (minutes >= 2) {
                 msgWin = msgWin  + " " + minutes + " minutes";
-            } else if (minutes >= 60) {
+            } else if (minutes >= 1) {
                 msgWin = msgWin  + " " + minutes + " minute"; // 1 minute
             }
             
