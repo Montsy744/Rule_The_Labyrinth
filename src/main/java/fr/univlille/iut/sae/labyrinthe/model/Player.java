@@ -9,7 +9,6 @@ import java.util.Set;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
 import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ItemType;
 
-
 /**
  * Représente un joueur dans le jeu du labyrinthe.
  * <p>
@@ -18,6 +17,8 @@ import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ItemType;
  * </p>
  */
 public class Player implements Serializable{
+    private static final long serialVersionUID = 1L; // version fixe pour sérialisation
+
     private String username;
     private Position pos;
     private Progress prog;
@@ -26,7 +27,7 @@ public class Player implements Serializable{
     private Set<ItemType> inventory;
     private int score;
 
-    private Maze maze; // Référence au labyrinthe
+    private transient Maze maze; // Référence au labyrinthe (non sauvegardée)
 
     /**
      * Crée un joueur avec un nom d'utilisateur donné.

@@ -15,6 +15,7 @@ import fr.univlille.iut.sae.labyrinthe.model.AudioPlayer;
 import fr.univlille.iut.sae.labyrinthe.model.GenerationType;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Player;
+import fr.univlille.iut.sae.labyrinthe.model.PlayerLogin;
 import fr.univlille.iut.sae.labyrinthe.model.Position;
 import fr.univlille.iut.sae.labyrinthe.model.Step;
 import fr.univlille.iut.sae.labyrinthe.view.MazeViewFX;
@@ -431,6 +432,7 @@ public class MazeProgressiveController {
             // On enlève TOUT ce qui génère un nouveau labyrinthe
             if (player != null && player.getHistorique() != null) {
                 player.getHistorique().put(currentStep, true);
+                PlayerLogin.getInstance().updatePlayer(player);
             }
 
             updateSelectedLabel(currentStep);
