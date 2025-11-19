@@ -200,12 +200,6 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                     gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                 }
-
-                // Dessiner le joueur en temps que chemin
-                if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
-                    gc.setFill(Color.web("#68603B"));
-                    gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                }
             }
         }
     }
