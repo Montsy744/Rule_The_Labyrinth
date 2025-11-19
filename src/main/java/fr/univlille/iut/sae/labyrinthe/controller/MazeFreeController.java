@@ -330,6 +330,12 @@ public class MazeFreeController {
                 ++hitCount;
                 changerMessage();
             }
+            try {
+                audioPlayer.play("/fr/univlille/iut/sae/labyrinthe/audio/bruit/bruitCoup.mp3");
+            } catch (Exception e) {
+                System.out.println(e.getLocalizedMessage());
+            }
+            
             return;
         }
 
