@@ -428,7 +428,7 @@ public class MazeProgressiveController {
             
             boolean isStep4 = (currentStep != null && currentStep.getStep() == 4);
             if (isStep4) {
-                msgWin = "Limite de temps : 12 secondes, Temps effectué :  ";
+                msgWin = "Limite de temps : 10 secondes, Temps effectué :  ";
             } else {
                 msgWin = "GAGNÉ ! Labyrinthe complété en";
             }
@@ -456,7 +456,7 @@ public class MazeProgressiveController {
             }
             
             // Vérif si Step4 non valide
-            if(isStep4 && temps>12) {
+            if(isStep4 && temps>10) {
                 audioPlayer.play("loseSound.mp3");
                 return;
             }
