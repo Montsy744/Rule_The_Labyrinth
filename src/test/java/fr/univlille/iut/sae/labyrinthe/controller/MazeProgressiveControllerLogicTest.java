@@ -1,4 +1,3 @@
-/*
 package fr.univlille.iut.sae.labyrinthe.controller;
 
 
@@ -21,7 +20,7 @@ import fr.univlille.iut.sae.labyrinthe.TestFXInit;
 
 /**
  * Tests de logique de MazeProgressiveController sans passer par FXML.
-
+ */
 
 
 public class MazeProgressiveControllerLogicTest {
@@ -134,4 +133,3 @@ public class MazeProgressiveControllerLogicTest {
     }
 }
 
- */
