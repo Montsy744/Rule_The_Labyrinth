@@ -1,5 +1,6 @@
 package fr.univlille.iut.sae.labyrinthe.controller;
 
+import fr.univlille.iut.sae.labyrinthe.model.AudioPlayer;
 import fr.univlille.iut.sae.labyrinthe.view.LoginView;
 import fr.univlille.iut.sae.labyrinthe.view.MazeFreeView;
 import fr.univlille.iut.sae.labyrinthe.view.NewProgressiveView;
@@ -35,6 +36,9 @@ public class StartController {
                                 "-fx-border-color: #000000;" +
                                 "-fx-border-radius: 10px;" +
                                 "-fx-border-width: 2px;";
+    
+    private AudioPlayer audioPlayer = new AudioPlayer();
+    private static boolean introJouee = false;
 
     /**
      * Initialise le contrôleur.
@@ -45,6 +49,11 @@ public class StartController {
      */                            
     @FXML
     private void initialize() {
+        if(!introJouee){
+            audioPlayer.stopAndPlay("intro.mp3");
+            introJouee = true;
+        }
+        
         panePrincipal.setStyle("-fx-background-color: #0D0E0D;"
                                 + "-fx-background-image: url('/fr/univlille/iut/sae/labyrinthe/asset/fondAcceuil.jpg');"
                                 + "-fx-background-repeat: no-repeat;"
