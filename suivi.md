@@ -184,6 +184,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 - **Martin Morenville :**
   - v1 du code pour choisir son perso
+  - ajout de test pour les items 
 
 - **Sewan Hamida :**
   - ajout de tests de logique, de victoire, et de déblocage des niveaux
@@ -207,7 +208,8 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
   - Ajout Limite de temps pour la Step 4
   
 - **Martin Morenville :**
-
+- ajout du changement de niveau automatique après avoir terminé un niveau (supprimer)
+- correction des problèmes de la sérialisation 
 
 - **Sewan Hamida :**
 - réglage de tests pour la validation des pipelines
