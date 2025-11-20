@@ -424,7 +424,14 @@ public class MazeProgressiveController {
             movementBlocked = true;
             timer.stop();
 
-            String msgWin = "GAGNÉ ! Labyrinthe complété en";
+            String msgWin;
+            
+            boolean isStep4 = (currentStep != null && currentStep.getStep() == 4);
+            if (isStep4) {
+                msgWin = "Limite de temps : 12 secondes, Temps effectué :  ";
+            } else {
+                msgWin = "GAGNÉ ! Labyrinthe complété en";
+            }
 
             int minutes = temps / 60;
             if (minutes >= 2) {
@@ -448,9 +455,9 @@ public class MazeProgressiveController {
                 statusLabel.setText(msgWin);
             }
             
+            // Vérif si Step4 non valide
+            if(isStep4 && temps>12) return;
 
-
-            // On enlève TOUT ce qui génère un nouveau labyrinthe
             if (player != null && player.getHistorique() != null) {
                 player.getHistorique().put(currentStep, true);
                 PlayerLogin.getInstance().updatePlayer(player);
