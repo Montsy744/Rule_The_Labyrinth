@@ -36,6 +36,7 @@ public class MazeProgressiveControllerLogicTest {
        setPrivateField("gameArea", new StackPane());
        setPrivateField("statusLabel", new Label());
        setPrivateField("selectedLevelLabel", new Label());
+       setPrivateField("timerLabel", new Label());
 
        Player p = new Player("TestPlayer");
        p.setHistorique(new HashMap<>());
