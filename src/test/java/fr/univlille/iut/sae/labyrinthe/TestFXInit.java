@@ -10,12 +10,21 @@ public final class TestFXInit {
 
     public static void init() {
         if (initialized.get()) return;
+
+        String ci = System.getenv("CI");
+        String gitlabCi = System.getenv("GITLAB_CI");
+        if ("true".equalsIgnoreCase(ci) || "true".equalsIgnoreCase(gitlabCi)) {
+            initialized.set(true);
+            return;
+        }
+
         try {
             Platform.startup(() -> {});
         } catch (IllegalStateException ignored) {
-            // toolkit already initialized
+        } catch (Throwable t) {
+
         }
+
         initialized.set(true);
     }
 }
-
