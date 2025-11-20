@@ -179,23 +179,9 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
                     dessinerMur(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    if (doorImage != null) {
-                        gc.setFill(Color.web("#000000"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
-                    } else { 
-                        gc.setFill(Color.web("#78DAED"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    }
+                    dessinerEnd(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.ITEM_TYPE)) {
-                    if (chestImage != null) {
-                        gc.setFill(Color.web("#68603B"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
-                    } else { 
-                        gc.setFill(Color.GOLD);
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    }
+                    dessinerChest(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
                     ObstacleCellule obsCell = (ObstacleCellule) cellule;
                     Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
@@ -237,6 +223,17 @@ public class MazeViewFX extends Canvas implements MazeObserver {
             gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
         } else { 
             gc.setFill(Color.web("#78DAED"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+        }
+    }
+
+    public void dessinerChest(GraphicsContext gc, double posX, double posY, double tailleCellule) {
+        if (chestImage != null) {
+            gc.setFill(Color.web("#68603B"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
+        } else { 
+            gc.setFill(Color.GOLD);
             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
         }
     }
