@@ -22,19 +22,22 @@ public class AudioPlayer {
     private Thread playbackThread;
     private boolean looping = false;
 
+
     /**
      * Lit un fichier MP3 une seule fois de manière non bloquante.
-     * Si le chemin fourni n'est pas complet, le chemin par défaut
-     * "/fr/univlille/iut/sae/labyrinthe/audio/" est utilisé.
+     * Le chemin complet n'est pas nécessaire
      *
      * @param filePath Le chemin du fichier MP3 à lire.
      */
     public void play(String filePath) {
-        stop(); 
-
         String finalPath; // Obligé sinon problème avec la lambda
         if (!isPath(filePath)) {
-            finalPath = "/fr/univlille/iut/sae/labyrinthe/audio/facts/" + filePath;
+            if(isFact(filePath)){
+                finalPath = "/fr/univlille/iut/sae/labyrinthe/audio/facts/" + filePath;
+            } else {
+                finalPath = "/fr/univlille/iut/sae/labyrinthe/audio/bruit/" + filePath;
+            }
+            
         } else {
             finalPath = filePath;
         }
@@ -51,6 +54,19 @@ public class AudioPlayer {
         });
 
         playbackThread.start();
+    }
+
+    /**
+     *  Arrête le fichier en train d'être lu (s'il y en a un) 
+     *  Lit ensuite un fichier MP3 une seule fois de manière non bloquante.
+     *
+     * (Le chemin complet n'est pas nécessaire)
+     *
+     * @param filePath Le chemin du fichier MP3 à lire.
+     */
+    public void stopAndPlay(String filePath) {
+        stop(); 
+        play(filePath);
     }
 
     /**
@@ -115,7 +131,7 @@ public class AudioPlayer {
             randomFactFiles.add("Fact" + i + ".mp3");
         }
 
-        play(randomFactFiles.get(random.nextInt(randomFactFiles.size())));
+        stopAndPlay(randomFactFiles.get(random.nextInt(randomFactFiles.size())));
     }
 
     /**
@@ -144,5 +160,9 @@ public class AudioPlayer {
             System.out.println("Erreur pour obtenir le nombre de facts : " + e.getMessage());
             return 0;
         }
+    }
+
+    private boolean isFact(String file){
+        return file.contains("Fact");
     }
 }

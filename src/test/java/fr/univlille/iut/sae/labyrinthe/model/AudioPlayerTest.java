@@ -14,7 +14,7 @@ class AudioPlayerTest {
     @Test
     public void test_play_stop_audio() {
         AudioPlayer audioPlayer = new AudioPlayer();
-        assertDoesNotThrow(() -> audioPlayer.play("Fact1.mp3"));
+        assertDoesNotThrow(() -> audioPlayer.stopAndPlay("Fact1.mp3"));
         try { Thread.sleep(100); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         assertDoesNotThrow(() -> audioPlayer.stop());
     }
@@ -24,9 +24,9 @@ class AudioPlayerTest {
         AudioPlayer audioPlayer = new AudioPlayer();
 
         assertDoesNotThrow(() -> {
-            audioPlayer.play("Fact1.mp3");
+            audioPlayer.stopAndPlay("Fact1.mp3");
             try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-            audioPlayer.play("Fact1.mp3");
+            audioPlayer.stopAndPlay("Fact1.mp3");
             try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
             audioPlayer.stop();
         });
