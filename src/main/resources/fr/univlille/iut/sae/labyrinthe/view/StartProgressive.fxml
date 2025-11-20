@@ -39,10 +39,17 @@
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
 
-            <!-- Label pour afficher le pseudo du joueur -->
+            <!-- HBox pour pseudo + score -->
             <Label fx:id="pseudoLabel" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="Pseudo">
                <font>
                   <Font size="30.0" />
+               </font>
+            </Label>
+
+            <!-- Label pour afficher le score du joueur -->
+            <Label fx:id="scoreLabel" alignment="CENTER" text="Score: 0">
+               <font>
+                  <Font size="18.0" />
                </font>
             </Label>
 
