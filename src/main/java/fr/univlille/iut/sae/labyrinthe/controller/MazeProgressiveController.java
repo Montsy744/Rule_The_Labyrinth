@@ -547,21 +547,10 @@ public class MazeProgressiveController {
             model.getPlayer().collectItem(item);
             audioPlayer.play("pickup.mp3");
             statusLabel.setText(" Item collecté : " + item.getType().getName() + " " + item.getType().getSymbol());
-            // Mettre à jour l'affichage du score en jeu
-            refreshPlayerScore();
         }
 
         hitCount = 0;
         checkWin();
-    }
-
-    /**
-     * Rafraîchit l'affichage du score du joueur (label dans la vue).
-     */
-    private void refreshPlayerScore() {
-        if (this.player != null && this.playerScoreLabel != null) {
-            this.playerScoreLabel.setText("Score: " + this.player.getScore());
-        }
     }
 
     /** Génère un nouveau labyrinthe pour l'étape actuelle. */
