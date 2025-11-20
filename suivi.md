@@ -209,6 +209,8 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 
 - **Sewan Hamida :**
-
+- réglage de tests pour la validation des pipelines
+- ajout du score de joueur, et application dans les différentes vues
+- 
 
 ***
