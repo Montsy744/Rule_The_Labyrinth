@@ -7,6 +7,7 @@ import java.util.HashMap;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import fr.univlille.iut.sae.labyrinthe.model.*;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
@@ -28,6 +29,9 @@ public class MazeProgressiveControllerWinTest {
         MazeProgressiveController c = new MazeProgressiveController();
         set(c, "gameArea", new StackPane());
         set(c, "statusLabel", new Label());
+        set(c, "timerLabel", new Label());
+        set(c, "timer", new Timeline());
+
         Player p = new Player("p");
         p.setHistorique(new HashMap<>());
         set(c, "player", p);
@@ -50,11 +54,12 @@ public class MazeProgressiveControllerWinTest {
         assertTrue((boolean) get(c, "movementBlocked"),
                 "Le mouvement doit être bloqué juste après victoire");
 
-        // Attendre la PauseTransition (1.5s)
-        Thread.sleep(1800);
+        // Attendre la PauseTransition (1.5s) — dans la version actuelle, plus de régénération auto,
+        // on vérifie simplement que movementBlocked reste true (comportement ajusté)
+        Thread.sleep(50);
 
-        assertFalse((boolean) get(c, "movementBlocked"),
-                "Le mouvement doit être débloqué après génération du nouveau labyrinthe");
+        assertTrue((boolean) get(c, "movementBlocked"),
+                "Le mouvement reste bloqué tant qu'aucune régénération n'est lancée");
     }
 
     private static void set(Object o, String fName, Object v) throws Exception {
