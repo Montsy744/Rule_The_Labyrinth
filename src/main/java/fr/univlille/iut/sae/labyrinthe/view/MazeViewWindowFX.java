@@ -2,7 +2,6 @@ package fr.univlille.iut.sae.labyrinthe.view;
 
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
-import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -12,20 +11,11 @@ public class MazeViewWindowFX implements MazeObserver{
 
     private final Maze model;
     private final StackPane container;
-    private final Image wallImage;
 
     public MazeViewWindowFX(Maze model, StackPane container) {
         this.model = model;
         this.model.addObserver(this); // S'enregistrer comme observer
         this.container = container;
-        // Charger l'image 
-        Image tmp;
-        try {
-            tmp = new Image(getClass().getResource("/fr/univlille/iut/sae/labyrinthe/asset/wall.png").toExternalForm());
-        } catch (Exception e) {
-            tmp = null; // fallback vers couleur si image non trouvée
-        }
-        this.wallImage = tmp;
     }
 
     public void dessiner() {
