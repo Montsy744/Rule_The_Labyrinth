@@ -113,8 +113,13 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                     
                 } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
                     ObstacleCellule obsCell = (ObstacleCellule) cellule;
-                    Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
-                    dessinerObstacle(gc, posX, posY, tailleCellule);
+                    obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
+                    if(obsCell.getObstacle().isTraversed()) {
+                        gc.setFill(Color.web("#68603B"));
+                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    } else {
+                        dessinerObstacle(gc, posX, posY, tailleCellule);
+                    }
                 } else {
                     // Dessiner un passage normal
                     gc.setFill(Color.web("#68603B"));

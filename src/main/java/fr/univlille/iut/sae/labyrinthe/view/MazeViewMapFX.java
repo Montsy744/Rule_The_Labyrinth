@@ -6,6 +6,7 @@ import java.util.Stack;
 import fr.univlille.iut.sae.labyrinthe.model.Maze;
 import fr.univlille.iut.sae.labyrinthe.model.Position;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.Cellule;
+import fr.univlille.iut.sae.labyrinthe.model.cellule.ItemCellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.ObstacleCellule;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -21,6 +22,9 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
     private Image doorImage;
     private Image mistImage;
     private Image chestImage;
+    private Image chestOpenImage;
+    private Image doorOpenImage;
+    private Image obsImage;
 
     private final ImageLoader imageLoader = new ImageLoader();
 
@@ -37,11 +41,14 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
         setHeight(this.model.getHeight() * TAILLE_CELLULE * coef_taille);
 
         // Charger les images
+        this.mistImage   = imageLoader.getImage("brume.png");
         this.wallImage   = imageLoader.getImage("wall.png");
         this.playerImage = imageLoader.getImage("player1.png");
         this.doorImage   = imageLoader.getImage("door.png");
-        this.mistImage   = imageLoader.getImage("brume.png");
-        this.chestImage  = imageLoader.getImage("chestClose.png");
+        this.doorOpenImage = imageLoader.getImage("doorOpen.png");
+        this.chestImage = imageLoader.getImage("chestClose.png");
+        this.chestOpenImage = imageLoader.getImage("chestOpen.png");
+        
 
         initiateModel();
         update();
@@ -71,46 +78,45 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                 Cellule cellule = model.getGrid()[y][x];
                 if (cellule.isMarqued()) {
                     if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                        if (wallImage != null) {
-                            gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
-                        } else {
-                            gc.setFill(Color.web("#403618"));
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        }
+                        dessinerMur(gc, posX, posY, tailleCellule);
                     } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                        if (doorImage != null) {
-                            gc.setFill(Color.web("#000000"));
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                            gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
-                        } else { 
-                            gc.setFill(Color.web("#78DAED"));
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
+                            if (doorImage != null) {
+                                gc.setFill(Color.web("#000000"));
+                                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                                gc.drawImage(doorOpenImage, posX, posY, tailleCellule, tailleCellule);
+                            } else { 
+                                gc.setFill(Color.web("#78DAED"));
+                                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                            }
+                        } else  {
+                            dessinerEnd(gc, posX, posY, tailleCellule);
                         }
                     } else if (cellule.getType().equals(Cellule.ITEM_TYPE)) {
-                        if (chestImage != null) {
+                        ItemCellule temp = (ItemCellule) cellule;
+                        if (temp.getItemName().isCollected()){
                             gc.setFill(Color.web("#68603B"));
                             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                            gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
-                        } else { 
-                            gc.setFill(Color.GOLD);
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        }else if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
+                            if(chestOpenImage != null) {
+                                gc.setFill(Color.web("#68603B"));
+                                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                                gc.drawImage(chestOpenImage, posX, posY, tailleCellule, tailleCellule);
+                            } else { 
+                                gc.setFill(Color.GOLD);
+                                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                            }
+                        } else {
+                            dessinerChest(gc, posX, posY, tailleCellule);
                         }
                     } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
                         ObstacleCellule obsCell = (ObstacleCellule) cellule;
-                        Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
-                        if (obsImage != null) {
-                            gc.setFill(Color.web("#00271F"));
+                        obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
+                        if(obsCell.getObstacle().isTraversed()) {
+                            gc.setFill(Color.web("#68603B"));
                             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                            
-                            // Augmenter la taille de l'image 
-                            double facteur = 1.2; 
-                            double nouvelletaille = tailleCellule * facteur;
-                            double offset = (tailleCellule - nouvelletaille) / 2; // Pour centrer l'image
-                            
-                            gc.drawImage(obsImage, posX + offset, posY + offset, nouvelletaille, nouvelletaille);
-                        } else { 
-                            gc.setFill(Color.RED);
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        } else {
+                            dessinerObstacle(gc, posX, posY, tailleCellule);
                         }
                     }else {
                         gc.setFill(Color.web("#68603B"));
@@ -192,5 +198,53 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
             }
             i++;
         }
+    }
+
+        public void dessinerMur(GraphicsContext gc, double posX, double posY, double tailleCellule) {
+        if (wallImage != null) {
+            gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
+        } else {
+            gc.setFill(Color.web("#403618"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+        }
+    }
+
+    public void dessinerEnd(GraphicsContext gc, double posX, double posY, double tailleCellule) {
+        if (doorImage != null) {
+            gc.setFill(Color.web("#000000"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
+        } else { 
+            gc.setFill(Color.web("#78DAED"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+        }
+    }
+
+    public void dessinerChest(GraphicsContext gc, double posX, double posY, double tailleCellule) {
+        if (chestImage != null) {
+            gc.setFill(Color.web("#68603B"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
+        } else { 
+            gc.setFill(Color.GOLD);
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+        }
+    }
+
+    public void dessinerObstacle(GraphicsContext gc, double posX, double posY, double tailleCellule)  {
+        if (obsImage != null) {
+            gc.setFill(Color.web("#00271F"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        
+            // Augmenter la taille de l'image 
+            double facteur = 1.2; 
+            double nouvelletaille = tailleCellule * facteur;
+            double offset = (tailleCellule - nouvelletaille) / 2; // Pour centrer l'image
+                        
+            gc.drawImage(obsImage, posX + offset, posY + offset, nouvelletaille, nouvelletaille);
+            } else { 
+                gc.setFill(Color.RED);
+                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            }
     }
 }
