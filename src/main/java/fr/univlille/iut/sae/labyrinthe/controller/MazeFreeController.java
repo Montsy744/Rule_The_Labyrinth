@@ -330,7 +330,7 @@ public class MazeFreeController {
                 ++hitCount;
                 changerMessage();
             }
-            
+
             audioPlayer.play("bruitCoup.mp3");
             return;
         }
@@ -384,6 +384,7 @@ public class MazeFreeController {
         int y = model.getPlayer().getY();
         if (Cellule.END_TYPE.equals(model.getGrid()[y][x].getType())) {
             movementBlocked = true;
+            audioPlayer.play("winSound.mp3");
             String msgWin = "GAGNÉ ! Labyrinthe complété en";
 
             int minutes = temps / 60;

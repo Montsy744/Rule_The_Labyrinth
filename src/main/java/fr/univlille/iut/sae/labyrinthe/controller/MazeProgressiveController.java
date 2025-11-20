@@ -456,7 +456,11 @@ public class MazeProgressiveController {
             }
             
             // Vérif si Step4 non valide
-            if(isStep4 && temps>12) return;
+            if(isStep4 && temps>12) {
+                audioPlayer.play("loseSound.mp3");
+                return;
+            }
+            audioPlayer.play("winSound.mp3");
 
             if (player != null && player.getHistorique() != null) {
                 player.getHistorique().put(currentStep, true);
