@@ -19,8 +19,10 @@ public class MazeViewFX extends Canvas implements MazeObserver {
     private  Image doorImage;
     private Image chestImage;
     private Image chestOpenImage;
+    private Image doorOpenImage;
 
     private final ImageLoader imageLoader = new ImageLoader();
+    
     
 
     public MazeViewFX(Maze model, boolean isVueWindow) {
@@ -41,6 +43,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
         this.wallImage   = imageLoader.getImage("wall.png");
         this.playerImage = imageLoader.getImage("player1.png");
         this.doorImage   = imageLoader.getImage("door.png");
+        this.doorOpenImage = imageLoader.getImage("doorOpen.png");
         this.chestImage = imageLoader.getImage("chestClose.png");
         this.chestOpenImage = imageLoader.getImage("chestOpen.png");
 
@@ -76,13 +79,17 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
                     dessinerMur(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
-                    if (doorImage != null) {
-                        gc.setFill(Color.web("#000000"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
-                    } else { 
-                        gc.setFill(Color.web("#78DAED"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                    if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
+                        if (doorImage != null) {
+                            gc.setFill(Color.web("#000000"));
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                            gc.drawImage(doorOpenImage, posX, posY, tailleCellule, tailleCellule);
+                        } else { 
+                            gc.setFill(Color.web("#78DAED"));
+                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        }
+                    } else  {
+                        dessinerEnd(gc, posX, posY, tailleCellule);
                     }
                 } else if (cellule.getType().equals(Cellule.ITEM_TYPE)) {
                     ItemCellule temp = (ItemCellule) cellule;
@@ -219,6 +226,17 @@ public class MazeViewFX extends Canvas implements MazeObserver {
             gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
         } else {
             gc.setFill(Color.web("#403618"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+        }
+    }
+
+    public void dessinerEnd(GraphicsContext gc, double posX, double posY, double tailleCellule) {
+        if (doorImage != null) {
+            gc.setFill(Color.web("#000000"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            gc.drawImage(doorImage, posX, posY, tailleCellule, tailleCellule);
+        } else { 
+            gc.setFill(Color.web("#78DAED"));
             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
         }
     }
