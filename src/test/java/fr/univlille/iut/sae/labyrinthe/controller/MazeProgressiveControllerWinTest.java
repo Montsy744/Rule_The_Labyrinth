@@ -12,6 +12,7 @@ import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import fr.univlille.iut.sae.labyrinthe.TestFXInit;
+import org.junit.jupiter.api.Assumptions;
 
 /**
  * Test du flux de victoire: passage à END -> blocage -> régénération.
@@ -20,7 +21,10 @@ import fr.univlille.iut.sae.labyrinthe.TestFXInit;
 public class MazeProgressiveControllerWinTest {
 
     @BeforeAll
-    static void initFX() {
+    static void setupClass() {
+        boolean isCI = "true".equalsIgnoreCase(System.getenv("CI"));
+        Assumptions.assumeFalse(isCI, "Tests JavaFX désactivés en CI (pas d'affichage dispo)");
+
         TestFXInit.init();
     }
 
