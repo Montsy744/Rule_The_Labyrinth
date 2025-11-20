@@ -20,8 +20,10 @@ public class MazeViewFX extends Canvas implements MazeObserver {
     private Image chestImage;
     private Image chestOpenImage;
     private Image doorOpenImage;
+    private Image obsImage;
 
     private final ImageLoader imageLoader = new ImageLoader();
+    
     
     
 
@@ -106,33 +108,13 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                             gc.fillRect(posX, posY, tailleCellule, tailleCellule);
                         }
                     } else {
-                        if (chestImage != null) {
-                            gc.setFill(Color.web("#68603B"));
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                            gc.drawImage(chestImage, posX, posY, tailleCellule, tailleCellule);
-                        } else { 
-                            gc.setFill(Color.GOLD);
-                            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        }
+                        dessinerChest(gc, posX, posY, tailleCellule);
                     }
                     
                 } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
                     ObstacleCellule obsCell = (ObstacleCellule) cellule;
                     Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
-                    if (obsImage != null) {
-                        gc.setFill(Color.web("#00271F"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        
-                        // Augmenter la taille de l'image 
-                        double facteur = 1.2; 
-                        double nouvelletaille = tailleCellule * facteur;
-                        double offset = (tailleCellule - nouvelletaille) / 2; // Pour centrer l'image
-                        
-                        gc.drawImage(obsImage, posX + offset, posY + offset, nouvelletaille, nouvelletaille);
-                    } else { 
-                        gc.setFill(Color.RED);
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    }
+                    dessinerObstacle(gc, posX, posY, tailleCellule);
                 } else {
                     // Dessiner un passage normal
                     gc.setFill(Color.web("#68603B"));
@@ -184,21 +166,8 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                     dessinerChest(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.OBSTACLE_TYPE)) {
                     ObstacleCellule obsCell = (ObstacleCellule) cellule;
-                    Image obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
-                    if (obsImage != null) {
-                        gc.setFill(Color.web("#00271F"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                        
-                        // Augmenter la taille de l'image 
-                        double facteur = 1.2; 
-                        double nouvelletaille = tailleCellule * facteur;
-                        double offset = (tailleCellule - nouvelletaille) / 2; // Pour centrer l'image
-                        
-                        gc.drawImage(obsImage, posX + offset, posY + offset, nouvelletaille, nouvelletaille);
-                    } else { 
-                        gc.setFill(Color.RED);
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    }
+                    obsImage = imageLoader.getImage(obsCell.getObstacle().getType().getSymbol());
+                    dessinerObstacle(gc, posX, posY, tailleCellule);
                 } else {
                     gc.setFill(Color.web("#68603B"));
                     gc.fillRect(posX, posY, tailleCellule, tailleCellule);
@@ -238,6 +207,22 @@ public class MazeViewFX extends Canvas implements MazeObserver {
         }
     }
 
+    public void dessinerObstacle(GraphicsContext gc, double posX, double posY, double tailleCellule)  {
+        if (obsImage != null) {
+            gc.setFill(Color.web("#00271F"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+                        
+            // Augmenter la taille de l'image 
+            double facteur = 1.2; 
+            double nouvelletaille = tailleCellule * facteur;
+            double offset = (tailleCellule - nouvelletaille) / 2; // Pour centrer l'image
+                        
+            gc.drawImage(obsImage, posX + offset, posY + offset, nouvelletaille, nouvelletaille);
+            } else { 
+                gc.setFill(Color.RED);
+                gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            }
+    }
 
     @Override
     public void update() {
