@@ -12,6 +12,8 @@ import fr.univlille.iut.sae.labyrinthe.model.cellule.FinCellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.ItemCellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.MurCellule;
 import fr.univlille.iut.sae.labyrinthe.model.cellule.ObstacleCellule;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.Item;
+import fr.univlille.iut.sae.labyrinthe.model.item_obstacle.ItemType;
 
 class CelluleTest {
 
@@ -65,12 +67,15 @@ class CelluleTest {
 
     @Test
     public void test_item_cellule() {
-        ItemCellule item = new ItemCellule(1, "key");
+        Item keyItem = new Item(ItemType.KEY, new Position(0, 0));
+        ItemCellule item = new ItemCellule(1, keyItem);
         assertEquals(Cellule.ITEM_TYPE, item.getType());
-        assertEquals("key", item.getItemName());
+        assertEquals(keyItem, item.getItemName());
 
-        item.setItemName("potion");
-        assertEquals("potion", item.getItemName());
+        Item potionItem = new Item(ItemType.HAMMER, new Position(1, 1));
+        item.setItemName(potionItem);
+        assertEquals(potionItem, item.getItemName());
+        assertEquals(ItemType.HAMMER, item.getItemName().getType());
     }
 
     // Tests pour CelluleFactory
@@ -102,13 +107,15 @@ class CelluleTest {
         Cellule path = CelluleFactory.createPath(2);
         Cellule end = CelluleFactory.createEnd(3);
         Cellule obstacle = CelluleFactory.createObstacle(4);
-        Cellule item = CelluleFactory.createItem(5, "key");
+        Item keyItem = new Item(ItemType.KEY, new Position(2, 2));
+        Cellule item = CelluleFactory.createItem(5, keyItem);
 
         assertEquals(Cellule.WALL_TYPE, wall.getType());
         assertEquals(Cellule.PATH_TYPE, path.getType());
         assertEquals(Cellule.END_TYPE, end.getType());
         assertEquals(Cellule.OBSTACLE_TYPE, obstacle.getType());
         assertEquals(Cellule.ITEM_TYPE, item.getType());
-        assertEquals("key", ((ItemCellule) item).getItemName());
+        assertEquals(keyItem, ((ItemCellule) item).getItemName());
+        assertEquals(ItemType.KEY, ((ItemCellule) item).getItemName().getType());
     }
 }
