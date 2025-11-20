@@ -797,7 +797,7 @@ Temps (ms)
 
 ---
 
-## 3. Comparaison globale : Aléatoire vs Parfait
+## Comparaison globale : Aléatoire vs Parfait
 
 ### Comparaison directe : 30\% murs
 
@@ -822,3 +822,127 @@ L'algorithme **aléatoire** peut être utilisé pour des petits labyrinthes simp
 ***
 
 # Complément et Bilan
+
+## Complément : Optimisations réalisées
+
+### Optimisation de la génération de labyrinthes 
+
+**Algorithme Path Merging (`Maze.java`)**
+
+- *Implémentation :* Utilisation d'une Stack<Cellule> pour créer le Maze permettant de garantir un chemin entre la position de départ et la sortie contrairement a l'algorithme aléatoire qui ne le garantaissait pas.
+- *Bénéfice :* Permet de générer des labyrinthes de grande taille (100×200) sans risque de StackOverflowError
+- *Localisation :* Méthode `public static Cellule[][] generateByPathMerging(int w, int h)` dans `MazeGenerator.java`
+- *Résultat :* Temps de génération prévisible et linéaire O(n×m)
+
+**Abandon de la génération aléatoire pour la production**
+
+- *Décision :* Utilisation exclusive de l'algorithme parfait pour les labyrinthes de jeu
+- *Raison :* Les benchmarks ont démontré que l'algorithme aléatoire devient impraticable au-delà de 20×40 cellules
+- *Impact :* Garantie d'un temps de génération < 2 secondes pour tous les niveaux
+
+### Structure de données optimisée
+
+**Pattern Factory pour les cellules (`CelluleFactory.java`)**
+
+- *Implémentation :* Création centralisée des objets Cellule avec IDs uniques
+- *Bénéfice :*
+    - Réduction des allocations mémoire redondantes
+    - Facilite le suivi des cellules pour l'algorithme Path Merging
+    - Simplifie la maintenance du code
+
+- *Localisation :* `CelluleFactory.java`
+
+**Utilisation d'HashSet pour les vérifications (`Maze.java`)**
+
+- *Implémentation :* `HashSet<Cellule>` pour les cellules visitées dans les algorithmes de parcours
+- *Bénéfice :* Complexité O(1) pour les recherches au lieu de O(n) avec des listes
+- *Localisation :* Méthode `private List<Position> findSimplePathBFS()` dans `Maze.java`
+
+###  Optimisation du pathfinding
+
+**DFS optimisé (`Maze.java`)**
+
+- *Implémentation :* Algorithme de recherche en profondeur avec marquage des cellules visitées
+- *Bénéfice :* Vérification rapide de l'existence d'un chemin en O(n×m)
+- *Localisation :* Méthodes `private List<Position> findSimplePathBFS()` et `public static boolean estPossible(Maze lab)` dans Maze.java
+- *Usage :* Validation des labyrinthes aléatoires, vérification de connectivité et recherche de chemin
+
+## Bilan : Difficultés, limites et améliorations
+
+### Difficultés rencontrées
+
+**Performance de l'algorithme aléatoire**
+- *Problème* : L'algorithme de génération aléatoire s'est révélé catastrophiquement inefficace pour certaines configurations, nécessitant jusqu'à 3,5 millions d'essais pour un labyrinthe 30×60 avec 50\% de murs.
+
+- *Solution adoptée* : Abandon de cet algorithme pour la production et limitation aux petits labyrinthes de test uniquement.
+
+**Validation des labyrinthes**
+*Problème* : Nécessité de vérifier qu'un chemin existe entre l'entrée et la sortie, particulièrement coûteux pour l'algorithme aléatoire.
+
+*Solution* : Implémentation d'un DFS optimisé avec `HashSet` pour la vérification en O(n×m).
+
+*Limite* : Cette vérification doit être exécutée après chaque génération aléatoire, multipliant le coût total.
+
+### Limites actuelles
+
+**Taille maximale des labyrinthes**
+- *Limite* : Au-delà de 200×400 cellules, le temps de génération dépasse 2 secondes, ce qui affecte l'expérience utilisateur.
+- *Cause* : Complexité O(n×m) de l'algorithme Path Merging et overhead de la structure `Cellule[][]`.
+- *Impact* : Impossible de générer des labyrinthes "infinis" ou très grands dynamiquement.
+
+**Prévisibilité des labyrinthes parfaits**
+- *Limite* : L'algorithme Path Merging produit des labyrinthes très prévisibles avec une structure "en arbre".
+- *Conséquence* : Les joueurs expérimentés peuvent rapidement identifier des patterns et optimiser leurs stratégies.
+- *Alternative envisagée* : Ajout de boucles contrôlées après génération pour créer plus de chemins alternatifs.
+
+**Pas de génération procédurale en temps réel**
+- *Limite* : Les labyrinthes doivent être générés entièrement avant d'être jouables (pas de "streaming" de contenu).
+- *Impact* : Temps de chargement visible pour les grands niveaux.
+
+**Consommation mémoire pour les très grands labyrinthes**
+- *Limite* : Un labyrinthe 500×500 consommerait environ 12 MB de RAM juste pour la structure de données.
+- *Conséquence* : Non adapté aux plateformes avec contraintes mémoire strictes (mobile, embedded).
+
+### Améliorations envisageables
+
+**Génération hybride**
+- *Proposition* : Combiner Path Merging avec des boucles aléatoires contrôlées.
+- *Avantages* :
+    - Conserve la garantie de connectivité
+    - Ajoute de la variété et réduit la prévisibilité
+    - Crée plusieurs chemins possibles
+
+- *Implémentation* : Après génération du labyrinthe parfait, supprimer aléatoirement 10-20\% des murs non-critiques.
+- *Localisation* : Nouvelle méthode `addRandomLoops()` dans `MazeGenerator.java`
+
+**Génération par chunks**
+- *Proposition* : Générer le labyrinthe par sections (chunks de 50×50) au fur et à mesure de la progression du joueur.
+
+- *Avantages* :
+    - Permet des labyrinthes "infinis"
+    - Réduit le temps de chargement initial
+    - Limite la consommation mémoire instantanée
+
+- *Défis* :
+    - Assurer la connectivité entre chunks
+    - Gérer le cache des chunks déjà visités
+    - Synchroniser avec le rendu graphique
+
+- *Localisation* : Nouvelle classe `ChunkedMazeGenerator.java`
+
+***
+## Conclusion
+
+Malgré les limites identifiées, notre implémentation actuelle représente un bon compromis entre **performance**, **maintenabilité** et **flexibilité** pour un projet de jeu de labyrinthe. 
+
+Les benchmarks ont été essentiels pour :
+- Identifier l'inadéquation de l'algorithme aléatoire
+- Valider le choix de la structure `Cellule[][]`
+- Établir les limites de taille des labyrinthes
+
+Les améliorations proposées pourraient être implémentées selon les priorités :
+- **Court terme** : Génération hybride avec boucles
+- **Moyen terme** : Structure compacte pour grands labyrinthes
+- **Long terme** : Génération par chunks pour labyrinthes infinis
+
+Le projet a permis d'apprendre que **mesurer plutôt qu'assumer** est fondamental en optimisation logicielle.
