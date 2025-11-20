@@ -74,12 +74,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                 Cellule cellule = model.getGrid()[y][x];
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                    if (wallImage != null) {
-                        gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
-                    } else {
-                        gc.setFill(Color.web("#403618"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    }
+                    dessinerMur(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
                     if (doorImage != null) {
                         gc.setFill(Color.web("#000000"));
@@ -175,12 +170,7 @@ public class MazeViewFX extends Canvas implements MazeObserver {
                 Cellule cellule = model.getGrid()[y][x];
 
                 if (cellule.getType().equals(Cellule.WALL_TYPE)) {
-                    if (wallImage != null) {
-                        gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
-                    } else {
-                        gc.setFill(Color.web("#403618"));
-                        gc.fillRect(posX, posY, tailleCellule, tailleCellule);
-                    }
+                    dessinerMur(gc, posX, posY, tailleCellule);
                 } else if (cellule.getType().equals(Cellule.END_TYPE)) {
                     if (doorImage != null) {
                         gc.setFill(Color.web("#000000"));
@@ -223,6 +213,16 @@ public class MazeViewFX extends Canvas implements MazeObserver {
             }
         }
     }
+
+    public void dessinerMur(GraphicsContext gc, double posX, double posY, double tailleCellule) {
+        if (wallImage != null) {
+            gc.drawImage(wallImage, posX, posY, tailleCellule, tailleCellule);
+        } else {
+            gc.setFill(Color.web("#403618"));
+            gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+        }
+    }
+
 
     @Override
     public void update() {
