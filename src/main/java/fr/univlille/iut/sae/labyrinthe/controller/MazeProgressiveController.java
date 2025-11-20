@@ -79,12 +79,16 @@ public class MazeProgressiveController {
     private Label timerLabel;
     @FXML
     private Label fixTimerLabel;
+    @FXML
+    private Label playerScoreLabel; // Affiche le score du joueur
 
     private int hitCount = 0;
 
     private boolean isVueWindow = false;
 
     private String defaultStatusText;
+
+    private String cssLabel = "-fx-text-fill: #FFFFFF;";
     
     //pour la génération des phrases de colisions avec un mur stocké dans le csv
     private List<String> phrases = new ArrayList<>();
@@ -204,6 +208,13 @@ public class MazeProgressiveController {
 
         if (this.player.getHistorique() == null) {
             this.player.setHistorique(new java.util.HashMap<Step, Boolean>());
+        }
+
+        // Mettre à jour le score en provenance de l'historique
+        this.player.updateScoreFromHistorique();
+
+        if (playerScoreLabel != null) {
+            playerScoreLabel.setText("Score: " + this.player.getScore());
         }
 
         int hist = highestCompletedStepFromHistorique();
@@ -334,6 +345,16 @@ public class MazeProgressiveController {
             rbS2Hard.setFocusTraversable(false);
         applyLocks();
         ajoutCss();
+
+        // Affichage par défaut du score (avant setPlayer)
+        if (this.playerScoreLabel != null) {
+            this.playerScoreLabel.setText("Score: 0");
+        }
+
+        if (playerScoreLabel != null) {
+            playerScoreLabel.setStyle(cssLabel);
+            try { playerScoreLabel.setFont(FontController.getTexteFont(14)); } catch (Exception ignored) {}
+        }
     }
 
     /**
@@ -437,6 +458,11 @@ public class MazeProgressiveController {
 
             updateSelectedLabel(currentStep);
             applyLocks();
+            // mettre à jour affichage du score après complétion
+            if (playerScoreLabel != null && player != null) {
+                player.updateScoreFromHistorique();
+                playerScoreLabel.setText("Score: " + player.getScore());
+            }
         }
     }
 
@@ -518,10 +544,21 @@ public class MazeProgressiveController {
         if (item != null && !item.isCollected()) {
             model.getPlayer().collectItem(item);
             statusLabel.setText(" Item collecté : " + item.getType().getName() + " " + item.getType().getSymbol());
+            // Mettre à jour l'affichage du score en jeu
+            refreshPlayerScore();
         }
 
         hitCount = 0;
         checkWin();
+    }
+
+    /**
+     * Rafraîchit l'affichage du score du joueur (label dans la vue).
+     */
+    private void refreshPlayerScore() {
+        if (this.player != null && this.playerScoreLabel != null) {
+            this.playerScoreLabel.setText("Score: " + this.player.getScore());
+        }
     }
 
     /** Génère un nouveau labyrinthe pour l'étape actuelle. */
