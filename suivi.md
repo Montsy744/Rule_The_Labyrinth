@@ -197,6 +197,8 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
 
 - **Hugo Straseele :**
   - Code pour avoir des items et des obstacles dans le jeux (view & model)
+  - Ecriture du rapport de la sae
+  - Test deu temps de génération de chaque type de génération de Maze.
 
 - **Valentino Paganin :**
   
