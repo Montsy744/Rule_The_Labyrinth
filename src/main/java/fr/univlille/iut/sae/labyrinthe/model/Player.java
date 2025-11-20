@@ -109,6 +109,32 @@ public class Player implements Serializable{
     }
 
     /**
+     * Ajoute une valeur au score actuel
+     *
+     * @param delta la valeur à ajouter (peut être négative)
+     */
+    public void addScore(int delta) {
+        this.score += delta;
+    }
+
+    /**
+     * Met à jour le score du joueur en recalculant à partir de l'historique des étapes.
+     * Règle simple : pour chaque étape complétée, on ajoute (numéroÉtape * difficulté * 10)
+     */
+    public void updateScoreFromHistorique() {
+        int total = 0;
+        if (this.historique != null) {
+            for (Map.Entry<Step, Boolean> e : this.historique.entrySet()) {
+                if (Boolean.TRUE.equals(e.getValue()) && e.getKey() != null) {
+                    Step s = e.getKey();
+                    total += s.getStep() * s.getDiff() * 10;
+                }
+            }
+        }
+        this.score = total;
+    }
+
+    /**
      * Permert de donner une nouvelle position au joueur
      * 
      * @param x position en x
@@ -170,12 +196,11 @@ public class Player implements Serializable{
         } else {
             this.historique = new HashMap<>(historique); // copie défensive
         }
+        updateScoreFromHistorique();
     }
 
     /**
      * Retourne le chemin de l'image associée au personnage.
-     *
-     * @return le chemin de l'image du personnage
      */
     public String getCharacterImage() {
         return characterImage;
@@ -233,6 +258,8 @@ public class Player implements Serializable{
                 historique = new HashMap<>();
             }
             historique.put(step, true);
+            // mettre à jour le score après avoir complété une étape
+            updateScoreFromHistorique();
         }
     }
 }

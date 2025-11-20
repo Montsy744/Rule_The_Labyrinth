@@ -25,6 +25,8 @@ public class StartProgressiveController {
     @FXML
     private Label pseudoLabel, title;
     @FXML
+    private Label scoreLabel; // nouveau label pour afficher le score
+    @FXML
     private Button btnLancerPartie, btnDeconnexion;
     @FXML
     private BorderPane backgroundPane;
@@ -72,6 +74,11 @@ public class StartProgressiveController {
         
         btnLancerPartie.setStyle(cssButton);
         btnLancerPartie.setFont(FontController.getTexteFont());
+
+        if (scoreLabel != null) {
+            scoreLabel.setStyle(cssLabel);
+            try { scoreLabel.setFont(FontController.getTexteFont(14)); } catch (Exception ignored) {}
+        }
     }
 
     /**
@@ -83,6 +90,11 @@ public class StartProgressiveController {
         this.player = player;
         if (pseudoLabel != null) {
             pseudoLabel.setText(player.getUsername());
+        }
+        if (scoreLabel != null) {
+            // s'assurer que le score est à jour depuis l'historique
+            player.updateScoreFromHistorique();
+            scoreLabel.setText("Score: " + player.getScore());
         }
     }
     

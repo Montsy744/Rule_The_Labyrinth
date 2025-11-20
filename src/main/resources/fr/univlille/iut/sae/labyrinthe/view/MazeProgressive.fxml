@@ -35,8 +35,11 @@
                </children>
             </HBox>
 
-
-
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
+                <children>
+                    <Label fx:id="playerScoreLabel" alignment="CENTER" text="Score: 0" />
+                </children>
+            </HBox>
                 <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity" text="Bon courage à toi aventurier" wrapText="true" />
             <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0">
                <children>
@@ -71,8 +74,8 @@
                                           </children>
                                       </VBox>
       
-                              
-                              
+
+
                                                               <!-- Section des options de difficulté -->
                                       <VBox alignment="CENTER_RIGHT" spacing="10.0">
                                           <children>
@@ -169,11 +172,11 @@
       
                                                                   </children>
                                       </VBox>
-      
+
                                                           </children>
                               </HBox>
                           </children>
-      
+
                                                   <padding>
                               <Insets bottom="6.0" left="16.0" right="16.0" top="6.0" />
                           </padding>

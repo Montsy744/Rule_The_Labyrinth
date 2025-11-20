@@ -331,7 +331,7 @@ public class MazeFreeController {
                 changerMessage();
             }
             try {
-                audioPlayer.stopAndPlay("/fr/univlille/iut/sae/labyrinthe/audio/bruit/bruitCoup.mp3");
+                audioPlayer.play("bruitCoup.mp3");
             } catch (Exception e) {
                 System.out.println(e.getLocalizedMessage());
             }
@@ -371,6 +371,7 @@ public class MazeFreeController {
         Item item = model.getItemAt(newPos);
         if (item != null && !item.isCollected()) {
             model.getPlayer().collectItem(item);
+            audioPlayer.play("pickup.mp3");
             statusLabel.setText(" Item collecté : " + item.getType().getName() + " " + item.getType().getSymbol());
         }
 
