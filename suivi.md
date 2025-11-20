@@ -204,6 +204,7 @@ Durant cette semaine nous nous sommes notamment concentré sur la réalisation d
   - Modifications mineures sur AudioPlayer (meilleure gestion du chemin fichier)
   - Ajout et Implémentation de nouveaux fichiers sonores mp3
   - Mise au point des derniers éléments à implémenter
+  - Ajout Limite de temps pour la Step 4
   
 - **Martin Morenville :**
 
