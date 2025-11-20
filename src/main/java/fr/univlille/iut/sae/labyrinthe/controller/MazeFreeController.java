@@ -330,12 +330,8 @@ public class MazeFreeController {
                 ++hitCount;
                 changerMessage();
             }
-            try {
-                audioPlayer.play("bruitCoup.mp3");
-            } catch (Exception e) {
-                System.out.println(e.getLocalizedMessage());
-            }
             
+            audioPlayer.play("bruitCoup.mp3");
             return;
         }
 

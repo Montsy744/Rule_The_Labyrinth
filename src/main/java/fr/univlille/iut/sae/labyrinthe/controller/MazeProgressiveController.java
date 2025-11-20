@@ -508,6 +508,8 @@ public class MazeProgressiveController {
                 ++hitCount;
                 changerMessage();
             }
+
+            audioPlayer.play("bruitCoup.mp3");
             return;
         }
 
@@ -543,6 +545,7 @@ public class MazeProgressiveController {
         Item item = model.getItemAt(newPos);
         if (item != null && !item.isCollected()) {
             model.getPlayer().collectItem(item);
+            audioPlayer.play("pickup.mp3");
             statusLabel.setText(" Item collecté : " + item.getType().getName() + " " + item.getType().getSymbol());
             // Mettre à jour l'affichage du score en jeu
             refreshPlayerScore();
