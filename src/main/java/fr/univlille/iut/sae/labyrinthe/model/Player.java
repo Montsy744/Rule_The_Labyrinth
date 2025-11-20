@@ -119,7 +119,8 @@ public class Player implements Serializable{
 
     /**
      * Met à jour le score du joueur en recalculant à partir de l'historique des étapes.
-     * Règle simple : pour chaque étape complétée, on ajoute (numéroÉtape * difficulté * 10)
+     * Règle : chaque niveau complété rapporte un montant fixe selon la difficulté :
+     * EASY -> 1000, MEDIUM -> 1250, HARD -> 1500 (indépendamment du numéro de Step)
      */
     public void updateScoreFromHistorique() {
         int total = 0;
@@ -127,7 +128,12 @@ public class Player implements Serializable{
             for (Map.Entry<Step, Boolean> e : this.historique.entrySet()) {
                 if (Boolean.TRUE.equals(e.getValue()) && e.getKey() != null) {
                     Step s = e.getKey();
-                    total += s.getStep() * s.getDiff() * 10;
+                    int diff = s.getDiff();
+                    int value;
+                    if (diff <= 1) value = 1000;
+                    else if (diff == 2) value = 1250;
+                    else value = 1500;
+                    total += value;
                 }
             }
         }
