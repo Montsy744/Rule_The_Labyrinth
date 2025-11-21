@@ -218,10 +218,17 @@ public class MazeProgressiveController {
         }
 
         int hist = highestCompletedStepFromHistorique();
-        this.currentStep =
-                (hist >= 2) ? Step.STEP3_EASY :
-                        (hist >= 1) ? Step.STEP2_EASY :
-                                Step.STEP1_EASY;
+        int nextStepNumber = Math.min(hist + 1, 6);
+        Step nextStep = switch (nextStepNumber) {
+            case 1 -> Step.STEP1_EASY;
+            case 2 -> Step.STEP2_EASY;
+            case 3 -> Step.STEP3_EASY;
+            case 4 -> Step.STEP4_EASY;
+            case 5 -> Step.STEP5_EASY;
+            case 6 -> Step.STEP6_EASY;
+            default -> Step.STEP1_EASY;
+        };
+        this.currentStep = nextStep;
         this.pendingStep = this.currentStep;
 
         this.model = new Maze(this.currentStep.getPercentWall(),
