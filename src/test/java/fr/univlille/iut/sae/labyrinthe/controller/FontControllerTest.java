@@ -3,7 +3,7 @@ package fr.univlille.iut.sae.labyrinthe.controller;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.api.Disabled;
 import javafx.scene.text.Font;
 
 public class FontControllerTest {
