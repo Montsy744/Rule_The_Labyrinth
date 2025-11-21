@@ -184,7 +184,7 @@ Le travail s’effectue en **équipe agile**, avec deux jalons de rendu et une *
 
 ---
 
-## Lancer le projet
+## Lancer le projet (pensez à monter votre son promis c'est rigolo)
 
 Le projet utilise **Maven** pour la compilation et l’exécution.
 
