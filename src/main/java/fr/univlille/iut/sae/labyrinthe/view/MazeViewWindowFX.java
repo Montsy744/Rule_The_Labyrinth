@@ -110,7 +110,24 @@ public class MazeViewWindowFX implements MazeObserver {
                 
                 // Dessiner le joueur
                 if (x == px && y == py) {
-                    dessinerJoueur(gc, posX, posY);
+                    double joueurTaille = TAILLE_CELLULE * 0.75;
+                    if(cellule.getType().equals(Cellule.END_TYPE)) {
+                        Image playerBack;
+                        if(model.getPlayer().getCharacterImage().contains("player1")) {
+                            playerBack = imageLoader.getImage("player1Back.png");
+                        } else if (model.getPlayer().getCharacterImage().contains("player2")) {
+                            playerBack = imageLoader.getImage("player2Back.png");
+                        } else {
+                            playerBack = imageLoader.getImage("player3Back.png");
+                        } 
+                        if(playerBack != null) {
+                            gc.drawImage(playerBack, posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
+                        } else  {
+                            dessinerPlayer(gc, posX, posY, TAILLE_CELLULE, joueurTaille);
+                        }
+                    } else {
+                        dessinerPlayer(gc, posX, posY, TAILLE_CELLULE   , joueurTaille);
+                    }
                 }
             }
         }
@@ -186,26 +203,18 @@ public class MazeViewWindowFX implements MazeObserver {
         }
     }
     
-    private void dessinerJoueur(GraphicsContext gc, double posX, double posY) {
+    public void dessinerPlayer(GraphicsContext gc, double posX, double posY, double tailleCellule, double joueurTaille) {
         String playerImagePath = model.getPlayer().getCharacterImage();
         if (playerImagePath != null) {
-            Image customPlayerImage = imageLoader.getImage(playerImagePath);
-            if (customPlayerImage != null) {
-                gc.drawImage(customPlayerImage, posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
-                return;
-            }
-        }
-        
-        if (playerImage != null) {
-            gc.drawImage(playerImage, posX, posY, TAILLE_CELLULE, TAILLE_CELLULE);
+            playerImage = imageLoader.getImage(playerImagePath);
+            gc.drawImage(playerImage, posX, posY, tailleCellule, tailleCellule);
         } else {
-            double joueurTaille = TAILLE_CELLULE * 0.75;
             gc.setFill(Color.web("#0D4C2B"));
-            gc.fillOval(posX + (TAILLE_CELLULE - joueurTaille) / 2,
-                       posY + (TAILLE_CELLULE - joueurTaille) / 2,
-                       joueurTaille,
-                       joueurTaille);
-        }
+            gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
+                        posY + (tailleCellule - joueurTaille) / 2,
+                        joueurTaille,
+                        joueurTaille);
+            }
     }
 
     @Override

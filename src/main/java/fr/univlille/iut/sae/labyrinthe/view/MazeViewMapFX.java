@@ -133,17 +133,24 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
                 // Dessiner le joueur
                 if (model.getPlayer().getX() == x && model.getPlayer().getY() == y) {
                     double joueurTaille = tailleCellule * 0.75;
-                    String playerImagePath = model.getPlayer().getCharacterImage();
-                    if (playerImagePath != null) {
-                        playerImage = imageLoader.getImage(playerImagePath);
-                        gc.drawImage(playerImage, posX, posY, tailleCellule, tailleCellule);
+                    if(cellule.getType().equals(Cellule.END_TYPE)) {
+                        Image playerBack;
+                        if(model.getPlayer().getCharacterImage().contains("player1")) {
+                            playerBack = imageLoader.getImage("player1Back.png");
+                        } else if (model.getPlayer().getCharacterImage().contains("player2")) {
+                            playerBack = imageLoader.getImage("player2Back.png");
+                        } else {
+                            playerBack = imageLoader.getImage("player3Back.png");
+                        } 
+                        if(playerBack != null) {
+                            gc.drawImage(playerBack, posX, posY, tailleCellule, tailleCellule);
+                        } else  {
+                            dessinerPlayer(gc, posX, posY, tailleCellule, joueurTaille);
+                        }
                     } else {
-                        gc.setFill(Color.web("#0D4C2B"));
-                        gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
-                                posY + (tailleCellule - joueurTaille) / 2,
-                                joueurTaille,
-                                joueurTaille);
+                        dessinerPlayer(gc, posX, posY, tailleCellule, joueurTaille);
                     }
+
 
                 }
             }
@@ -245,6 +252,20 @@ public class MazeViewMapFX extends Canvas implements MazeObserver {
             } else { 
                 gc.setFill(Color.RED);
                 gc.fillRect(posX, posY, tailleCellule, tailleCellule);
+            }
+    }
+
+    public void dessinerPlayer(GraphicsContext gc, double posX, double posY, double tailleCellule, double joueurTaille) {
+        String playerImagePath = model.getPlayer().getCharacterImage();
+        if (playerImagePath != null) {
+            playerImage = imageLoader.getImage(playerImagePath);
+            gc.drawImage(playerImage, posX, posY, tailleCellule, tailleCellule);
+        } else {
+            gc.setFill(Color.web("#0D4C2B"));
+            gc.fillOval(posX + (tailleCellule - joueurTaille) / 2,
+                        posY + (tailleCellule - joueurTaille) / 2,
+                        joueurTaille,
+                        joueurTaille);
             }
     }
 }
