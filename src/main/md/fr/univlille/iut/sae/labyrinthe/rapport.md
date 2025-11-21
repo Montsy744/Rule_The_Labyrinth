@@ -7,7 +7,7 @@ date: 2025
 
 # Investissement dans le projet
 
-Le groupe *I6* est composé de **STRASEELE Hugo**, **PAGANIN Valentino**, **MORENVILLE Martin**, **HAMIDA sewan**. Pour ce qui est de l'investissement de chaque membre, il est respectivement de 52% pour **STRASEELE Hugo**, 29% pour **PAGANIN Valentino**, 12% pour **MORENVILLE Martin** et 7% pour **HAMIDA sewan**. Pour calculer ces pourcentages, nous avons utilisé le nombre de pushs de chacun ainsi que le nombre de pushs totaux, qui sont récupérables avec la commande `git shortlog -s -n`. Ces pourcentages peuvent être éronnés de quelques pourcents car nos commits peuvent être de tailles différentes.
+Le groupe *I6* est composé de **STRASEELE Hugo**, **PAGANIN Valentino**, **MORENVILLE Martin**, **HAMIDA sewan**. Pour ce qui est de l'investissement de chaque membre, il est respectivement de 50% pour **STRASEELE Hugo**, 28% pour **PAGANIN Valentino**, 12% pour **MORENVILLE Martin** et 10% pour **HAMIDA sewan**. Pour calculer ces pourcentages, nous avons utilisé le nombre de pushs de chacun ainsi que le nombre de pushs totaux, qui sont récupérables avec la commande `git shortlog -s -n`. Ces pourcentages peuvent être éronnés de quelques pourcents car nos commits peuvent être de tailles différentes.
 
 ***
 
